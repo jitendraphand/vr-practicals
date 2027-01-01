@@ -1,6 +1,7 @@
 // Loads the pictures in src/assets. Their names carry a fingerprint after the build, so a saved copy is always right.
 import * as THREE from 'three';
 import light from '../assets/light.webp';
+import lightSlides from '../assets/light-slides.webp';
 import teak from '../assets/teak.webp';
 import beech from '../assets/beech.webp';
 import walnut from '../assets/walnut.webp';
@@ -10,7 +11,7 @@ import plaster from '../assets/plaster.webp';
 import sandpaper from '../assets/sandpaper.webp';
 import garden from '../assets/garden.webp';
 
-export const PICTURES = { light, teak, beech, walnut, benchtop, stone, plaster, sandpaper, garden };
+export const PICTURES = { light, lightSlides, teak, beech, walnut, benchtop, stone, plaster, sandpaper, garden };
 export type Pictures = Record<keyof typeof PICTURES, THREE.Texture>;
 
 export async function loadPictures(): Promise<Pictures> {
@@ -19,7 +20,7 @@ export async function loadPictures(): Promise<Pictures> {
     Object.entries(PICTURES).map(async ([name, url]) => {
       const t = await loader.loadAsync(url);
       t.colorSpace = THREE.SRGBColorSpace;
-      if (name === 'light') {
+      if (name.startsWith('light')) {
         t.generateMipmaps = false;
         t.minFilter = THREE.LinearFilter;
         t.channel = 1;

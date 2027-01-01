@@ -73,6 +73,11 @@ export class Narrator {
     if (this.since - dt < SETTLE && this.speaking !== id && this.clip(id, true) && this.player.playing()) this.player.stop();
     if (!this.done && this.on) this.speak();
   }
+  /** Whether this line has been read to its end. null: the voice is off, or there is no clip for it. */
+  over(id: string): boolean | null {
+    if (!this.on || !this.clip(id, true)) return null;
+    return this.id === id && this.done && this.since >= SETTLE && !(this.speaking === id && this.player.playing());
+  }
   /** Hear the current step again, in full. */
   again() {
     this.on = true;

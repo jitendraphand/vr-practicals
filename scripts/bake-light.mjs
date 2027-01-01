@@ -1,4 +1,5 @@
-// Works out how daylight falls in the laboratory and saves it as one picture, src/assets/light.webp.
+// Works out how daylight falls in the laboratory and saves it as one picture: src/assets/light.webp with the
+// student's bench in the room, or src/assets/light-slides.webp with the slides.
 // The headset then only has to multiply two pictures, so the room looks soft and real at almost no cost.
 // Run it again after changing src/base/lab/layout.ts:   npm run light   (takes about three minutes, needs ffmpeg)
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
@@ -13,7 +14,8 @@ const SKY = (y) => (y > 0.02 ? [1.5 + 0.9 * (1 - y), 1.75 + 0.75 * (1 - y), 2.15
 /** The brightest value the picture can hold. */
 const TOP = 4;
 
-const list = boxes();
+const setting = process.argv[3] ?? 'bench';
+const list = boxes(setting);
 const atlas = faces(list);
 const { width: W, height: H } = atlas;
 const N = W * H;
@@ -212,7 +214,7 @@ if (!isMainThread) {
   const shared = (bytes) => new SharedArrayBuffer(bytes);
   const D = shared(N * 12), L = shared(N * 12), I = shared(N * 12), V = shared(N);
   const dir = new Float32Array(D), light = new Float32Array(L), ind = new Float32Array(I), ok = new Uint8Array(V);
-  const crew = cpus().map(() => new Worker(fileURLToPath(import.meta.url), { workerData: { D, L, I, V } }));
+  const crew = cpus().map(() => new Worker(fileURLToPath(import.meta.url), { argv: process.argv.slice(2), workerData: { D, L, I, V } }));
   const run = (job, rays = 0) => {
     const bags = [];
     let bag = [], size = 0;
@@ -307,9 +309,9 @@ if (!isMainThread) {
   const bytes = Buffer.alloc(N * 3);
   const s = (v) => (v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055);
   for (let i = 0; i < N * 3; i++) bytes[i] = Math.round(255 * Math.min(1, s(Math.min(1, rgb[i] / TOP)) + (Math.random() - 0.5) / 255 > 0 ? Math.min(1, Math.max(0, s(Math.min(1, rgb[i] / TOP)))) : 0));
-  const file = fileURLToPath(new URL('../src/assets/light.webp', import.meta.url));
+  const file = fileURLToPath(new URL(`../src/assets/light${setting === 'bench' ? '' : `-${setting}`}.webp`, import.meta.url));
   const r = spawnSync('ffmpeg', ['-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', `${W}x${H}`, '-i', '-', '-c:v', 'libwebp', '-quality', '93', '-compression_level', '6', file], { input: bytes, maxBuffer: 1e9 });
   if (r.status) throw new Error(String(r.stderr));
-  writeFileSync(new URL('../src/base/lab/light.json', import.meta.url), JSON.stringify({ stamp: stamp(atlas), top: TOP }) + '\n');
+  writeFileSync(new URL(`../src/base/lab/light${setting === 'bench' ? '' : `-${setting}`}.json`, import.meta.url), JSON.stringify({ stamp: stamp(atlas), top: TOP }) + '\n');
   console.log(`saved ${W} x ${H} in ${((Date.now() - t) / 1000).toFixed(0)} s`);
 }

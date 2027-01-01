@@ -2,7 +2,8 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { buildLab, type Lab } from './lab/room.ts';
-import { ROOM, TABLE_Y } from './lab/layout.ts';
+import { ROOM, TABLE_Y, type Setting } from './lab/layout.ts';
+import { furnish } from './lab/floor.ts';
 import type { Pictures } from './pictures.ts';
 
 export { TABLE_Y };
@@ -26,6 +27,8 @@ export interface View {
   from: [number, number, number];
   w: number;
   h: number;
+  /** Looks from further along this way on a tall screen. Left out, it is worked out. */
+  tall?: number;
 }
 
 export class Stage {
@@ -42,6 +45,8 @@ export class Stage {
   onSession: (on: boolean) => void = () => {};
   /** Where the eyes are, in the bench's own space. Touch panels are placed from here. */
   eye = new THREE.Vector3(0, TABLE_Y + 0.46, 0.6);
+  /** What stands in the middle of the room. */
+  setting: Setting = 'bench';
   /** For tests: a fixed time step, and drawing switched off while nobody is looking. */
   test = { dt: 0, draw: true };
   /** How much of the flat screen is covered by panels, in pixels. */
@@ -88,6 +93,25 @@ export class Stage {
     new ResizeObserver(() => this.resize()).observe(host);
     this.resize();
     r.setAnimationLoop((t, frame) => this.tick(t, frame ?? null));
+  }
+
+  /** Changes what stands in the middle of the room, and the lights that go with it. */
+  arrange(setting: Setting) {
+    this.setting = setting;
+    furnish(setting);
+    this.lab.use(setting);
+    const big = setting === 'slides';
+    const { sun } = this;
+    if (big) sun.position.set(-2.3, 3.2, 0.6);
+    else sun.position.set(-1.1, TABLE_Y + 1.5, 0.95);
+    sun.target.position.set(0, big ? 0.7 : TABLE_Y, big ? -1.2 : 0);
+    Object.assign(sun.shadow.camera, big ? { left: -1.7, right: 1.7, top: 1.5, bottom: -1.5, near: 0.6, far: 6 } : { left: -0.72, right: 0.72, top: 0.55, bottom: -0.45, near: 0.6, far: 3 });
+    sun.shadow.camera.updateProjectionMatrix();
+    sun.shadow.bias = big ? -0.0009 : -0.0006;
+    sun.shadow.normalBias = big ? 0.006 : 0.0012;
+    this.controls.maxDistance = big ? 6 : 3.6;
+    this.bench.position.y = big || !this.inVR ? 0 : this.bench.position.y;
+    if (this.inVR) this.needPlace = true;
   }
 
   get inVR() {
@@ -160,15 +184,26 @@ export class Stage {
     const W = this.host.clientWidth || 1;
     const H = this.host.clientHeight || 1;
     const { top, bottom, left, right } = this.cover;
-    const tan = Math.tan((this.camera.fov * Math.PI) / 360);
+    // Five slides side by side need a wider lens on a tall screen, or the camera would have to leave the room.
+    const fov = this.setting === 'slides' ? THREE.MathUtils.clamp((2 * Math.atan(0.27 / (W / H)) * 180) / Math.PI, 42, 64) : 42;
+    if (fov !== this.camera.fov) {
+      this.camera.fov = fov;
+      this.camera.updateProjectionMatrix();
+    }
+    const tan = Math.tan((fov * Math.PI) / 360);
     const fw = Math.max(0.3, (W - left - right) / W);
     const fh = Math.max(0.25, (H - top - bottom) / H);
     const dist = Math.max(v.h / 2 / tan / fh, v.w / 2 / tan / this.camera.aspect / fw);
     const look = new THREE.Vector3(...v.at);
     // On a tall screen, look from higher up, so that the bench fills it instead of the floor.
     const tall = v.w > 0.6 ? THREE.MathUtils.clamp(1 - (this.camera.aspect * fw) / fh, 0, 0.7) : 0;
-    const from = new THREE.Vector3(v.from[0], v.from[1] + tall * 0.75, v.from[2]);
-    const pos = look.clone().addScaledVector(from.normalize(), dist);
+    const from = new THREE.Vector3(v.from[0], v.from[1] + tall * (v.tall ?? 0.75), v.from[2]);
+    from.normalize();
+    // Keep under the ceiling: from a lower place the distance stays the same.
+    const most = (ROOM.y - 0.31 - look.y) / dist;
+    if (from.y > most) from.set(from.x, 0, from.z).setLength(Math.sqrt(1 - most * most)).setY(most);
+    const pos = look.clone().addScaledVector(from, dist);
+    pos.z = Math.min(pos.z, ROOM.zFront - 0.31);
     if (jump) {
       this.glide = null;
       this.camera.position.copy(pos);
@@ -244,11 +279,12 @@ export class Stage {
     const { position: p, orientation: o } = pose.transform;
     const ahead = new THREE.Vector3(0, 0, -1).applyQuaternion(new THREE.Quaternion(o.x, o.y, o.z, o.w));
     const yaw = Math.atan2(-ahead.x, -ahead.z);
-    const top = THREE.MathUtils.clamp(p.y - 0.46, 0.6, 1.08);
+    const slides = this.setting === 'slides';
+    const top = slides ? TABLE_Y : THREE.MathUtils.clamp(p.y - 0.46, 0.6, 1.08);
     this.bench.rotation.y = this.room.rotation.y = this.scene.environmentRotation.y = yaw;
     this.bench.position.set(p.x - Math.sin(yaw) * 0.6, top - TABLE_Y, p.z - Math.cos(yaw) * 0.6);
     this.room.position.set(this.bench.position.x, 0, this.bench.position.z);
-    this.eye.set(0, TABLE_Y + THREE.MathUtils.clamp(p.y - top, 0.34, 0.6), 0.6);
+    this.eye.set(0, slides ? THREE.MathUtils.clamp(p.y, 0.9, 1.9) : TABLE_Y + THREE.MathUtils.clamp(p.y - top, 0.34, 0.6), 0.6);
     this.needPlace = false;
   }
 
@@ -295,6 +331,7 @@ export class Stage {
       const c = this.camera.position;
       c.set(THREE.MathUtils.clamp(c.x, -ROOM.x + 0.3, ROOM.x - 0.3), THREE.MathUtils.clamp(c.y, 0.3, ROOM.y - 0.3), THREE.MathUtils.clamp(c.z, ROOM.zBack + 0.8, ROOM.zFront - 0.3));
     }
+    this.lab.fan.visible = this.inVR || this.setting === 'bench';
     this.lab.tick(this.time);
     this.scene.updateMatrixWorld();
     this.onFrame(dt, frame);

@@ -1,6 +1,6 @@
 {
   "name": "vr-practicals",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -9,7 +9,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host",
     "test": "node --test tests/unit/*.test.ts",
-    "light": "node scripts/bake-light.mjs 1024",
+    "light": "node scripts/bake-light.mjs 1024 bench && node scripts/bake-light.mjs 1024 slides",
     "test:headset": "node tests/headset/run.mjs"
   },
   "dependencies": { "three": "0.187.0" },

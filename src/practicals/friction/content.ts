@@ -20,7 +20,9 @@ export const TEXT = {
       ['3', 'questions'],
       ['10', 'marks'],
     ] as [string, string][],
+    picture: 'slope' as const,
     next: 'Begin',
+    other: ['go:lesson', 'Go to the slide race lesson'] as [string, string],
   },
 
   steps: [

@@ -67,3 +67,6 @@ export function voice(files: Record<string, string>): Player & { files: string[]
     },
   };
 }
+
+/** Turns the files found by import.meta.glob into a list of clips by name. */
+export const clips = (found: Record<string, string>) => Object.fromEntries(Object.entries(found).map(([path, url]) => [path.split('/').pop()!.replace('.mp3', ''), url]));

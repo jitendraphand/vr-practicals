@@ -1,20 +1,22 @@
 // Joins the apparatus (bench), the record sheet (session) and the words (content) into one practical.
-import type { Action, Sheet } from '../../base/sheet.ts';
-import type { Practical } from '../../base/practical.ts';
+import type { Action, Kind, Sheet } from '../../base/sheet.ts';
+import type { Grabbable, Interactor } from '../../base/input.ts';
+import type { Places, Practical } from '../../base/practical.ts';
 import type { Stage, View } from '../../base/stage.ts';
 import { TABLE_Y } from '../../base/lab/layout.ts';
 import { sound } from '../../base/sound.ts';
 import { Bench, scaleView } from './bench.ts';
 import { TEXT } from './content.ts';
-import { Petals } from './petals.ts';
+import { Petals } from '../../base/petals.ts';
+import { clips } from '../../base/voice.ts';
 import type { Rand } from './physics.ts';
 import { FrictionSession } from './session.ts';
-
-const clips = (found: Record<string, string>) => Object.fromEntries(Object.entries(found).map(([path, url]) => [path.split('/').pop()!.replace('.mp3', ''), url]));
 
 const WIDE: View = { at: [-0.035, TABLE_Y + 0.185, 0.05], from: [0, 0.5, 1], w: 1.02, h: 0.72 };
 
 export class FrictionPractical implements Practical {
+  setting = 'bench' as const;
+  places: Places = { guide: { at: [-0.2, TABLE_Y + 0.44, -0.46], scale: 1 }, register: true, moving: { at: [-0.66, TABLE_Y + 0.1, -0.1], scale: 1 } };
   bench: Bench;
   session: FrictionSession;
   private stage: Stage;
@@ -37,7 +39,22 @@ export class FrictionPractical implements Practical {
       b.slip();
     };
     b.model.onStop = (v) => sound.thud(v);
-    stage.look(WIDE, true);
+  }
+  get begun() {
+    return this.session.begun;
+  }
+  get busy() {
+    return !!this.bench.lifting;
+  }
+  set holder(f: (item: Grabbable) => Interactor | null) {
+    this.bench.holder = (i) => f(i as unknown as Grabbable);
+  }
+  get holder() {
+    return this.bench.holder as unknown as (item: Grabbable) => Interactor | null;
+  }
+  show(on: boolean) {
+    this.bench.group.visible = on;
+    this.petals.mesh.visible = false;
   }
   get things() {
     return this.bench.things;
@@ -69,7 +86,8 @@ export class FrictionPractical implements Practical {
     else if (s.now.tone === 'warn' && s.now.title !== warn && !this.bench.lifting) sound.oops();
     else if (kind === 'welcome' && c?.kind !== 'welcome') sound.begin();
   }
-  update(dt: number) {
+  update(dt: number, kind: Kind) {
+    this.session.kind = kind;
     const s = this.sheet();
     this.bench.cue = s.cue;
     this.bench.triangle = this.session.canRead || (this.session.phase === 'readings' && s.card?.kind === 'keypad');
@@ -85,7 +103,7 @@ export class FrictionPractical implements Practical {
       if (!this.stage.inVR) this.look(close ? 'scale' : 'bench');
     }
   }
-  look(where: 'bench' | 'scale') {
+  look(where: string) {
     this.stage.look(where === 'scale' ? scaleView(this.bench.hCm) : WIDE);
   }
   sheet(): Sheet {

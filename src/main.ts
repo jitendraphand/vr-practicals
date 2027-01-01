@@ -9,6 +9,9 @@ import { wallTexture } from './base/textures.ts';
 import { MODELS } from './base/hands.ts';
 import { sound, wakeSound } from './base/sound.ts';
 import { FrictionPractical } from './practicals/friction/index.ts';
+import { SlidesPractical } from './practicals/slides/index.ts';
+import { STEPS } from './practicals/slides/content.ts';
+import type { Practical } from './base/practical.ts';
 import { seeded } from './base/random.ts';
 import { Walk } from './base/walk.ts';
 import { Narrator } from './base/narrator.ts';
@@ -29,15 +32,37 @@ async function start() {
   const [pictures] = await Promise.all([loadPictures(), loadFonts()]);
   const stage = new Stage($('view'), pictures, wallTexture());
   const seed = query.get('seed');
-  const practical = new FrictionPractical(stage, seeded(seed ? Number(seed) : crypto.getRandomValues(new Uint32Array(1))[0]));
+  const rand = seeded(seed ? Number(seed) : crypto.getRandomValues(new Uint32Array(1))[0]);
+  // The lesson and the measuring practical share the room, the panels and the voice. Each is built when it is first opened.
+  type Name = 'lesson' | 'measure';
+  const built: Partial<Record<Name, Practical>> = {};
+  const build = (n: Name): Practical => (n === 'lesson' ? new SlidesPractical(stage) : new FrictionPractical(stage, rand));
+  let practical!: Practical;
   const headset = new Headset(stage);
   const walk = new Walk(stage);
-  const clips = voice(FrictionPractical.narration);
+  const clips = voice({ ...FrictionPractical.narration, ...SlidesPractical.narration });
   const narrator = new Narrator(clips);
   narrator.on = prefs.voice;
   sounds.voice = clips.files.length > 0;
 
+  const open = (n: Name) => {
+    if (practical === built[n] && practical) return;
+    practical?.show(false);
+    practical = built[n] ??= build(n);
+    practical.holder = (item) => [input.pointer, ...input.hands].find((i) => i.held === item) ?? null;
+    stage.arrange(practical.setting);
+    practical.show(true);
+    headset.use(practical.places);
+    narrator.forget();
+    document.body.dataset.lab = n;
+    practical.look('bench');
+    if (lab) lab.practical = practical;
+  };
   const act = (a: string) => {
+    if (a.startsWith('go:')) {
+      sound.key();
+      return walk.jump(() => open(a.slice(3) as Name));
+    }
     if (a === 'recentre') return walk.home();
     if (a === 'again') {
       if (!prefs.voice) flip('voice');
@@ -49,25 +74,26 @@ async function start() {
       if (a === 'voice') narrator.set(prefs.voice);
       return;
     }
-    practical.session.kind = input.kind;
     if (practical.act(a)) sound.key();
   };
   const dom = new PanelDom($('sheet'), act);
   const input = new Input(stage, () => practical.things, () => headset.panels, act, wakeSound);
-  practical.bench.holder = (item) => [input.pointer, ...input.hands].find((i) => i.held === item) ?? null;
   input.onEmpty = (i) => void walk.go(i);
   dom.onCover = (c) => stage.covered(c);
 
+  let lab: Record<string, unknown> | null = null;
+  const first = query.get('open');
+  open(first === 'measure' ? 'measure' : 'lesson');
+
   stage.onFrame = (dt) => {
-    walk.update(dt, input.hands, !!practical.bench.lifting);
+    walk.update(dt, input.hands, practical.busy);
     input.update();
     walk.point(dt, input.hands, (i) => input.idle.has(i));
-    practical.session.kind = input.kind;
-    practical.update(dt);
+    practical.update(dt, input.kind, (say) => narrator.over(say));
     headset.away = stage.inVR && walk.away;
     const s = practical.sheet();
     // The first screen of a phone has its own words, and may not make a sound before it is touched.
-    if (stage.inVR || practical.session.begun) narrator.update(s.now.say, input.kind, dt);
+    if (stage.inVR || practical.begun) narrator.update(s.now.say, input.kind, dt);
     headset.update(s, practical.scale, stage.inVR, dt);
     if (!stage.inVR) dom.draw(s);
   };
@@ -90,30 +116,31 @@ async function start() {
   };
   const enter = $<HTMLButtonElement>('enter');
   const enter2 = $<HTMLButtonElement>('enter2');
-  const begin = $<HTMLButtonElement>('begin');
+  const begins = [...document.querySelectorAll<HTMLButtonElement>('button[data-begin]')];
   enter.addEventListener('click', go);
   enter2.addEventListener('click', go);
-  begin.addEventListener('click', () => {
-    wakeSound();
-    act('begin');
-  });
+  for (const b of begins)
+    b.addEventListener('click', () => {
+      wakeSound();
+      open(b.dataset.begin as Name);
+      act('begin');
+    });
   const looks = [...document.querySelectorAll<HTMLButtonElement>('button[data-look]')];
   for (const b of looks)
     b.addEventListener('click', () => {
-      practical.look(b.dataset.look as 'bench' | 'scale');
+      practical.look(b.dataset.look!);
       for (const x of looks) x.hidden = x === b;
     });
 
   const ok = await stage.canEnterVR();
   enter.hidden = enter2.hidden = !ok;
-  begin.disabled = false;
-  begin.textContent = ok ? 'Use this screen' : 'Begin';
-  begin.classList.toggle('second', ok);
+  for (const b of begins) b.disabled = false;
+  document.body.classList.toggle('has-vr', ok);
   hint.textContent = ok ? 'Sit or stand with your arms free, then press Enter VR.' : 'For VR, open this page in the browser of a Meta\u00a0Quest\u00a03.';
   // Installed on the headset as an app, it should open straight into VR.
   if (ok && 'getDigitalGoodsService' in window) void go();
 
-  if (query.has('emulate') || query.has('test')) Object.assign(window, { lab: { input, stage, practical, headset, walk, narrator, clips, prefs, device, THREE, TABLE_Y } });
+  if (query.has('emulate') || query.has('test')) Object.assign(window, { lab: (lab = { input, stage, practical, headset, walk, narrator, clips, prefs, device, THREE, TABLE_Y, open }), STEPS: STEPS.map((x) => x.id) });
   document.body.classList.add('ready');
   if (import.meta.env.PROD && 'serviceWorker' in navigator && !query.has('emulate') && !query.has('test')) void keepOffline(clips.files);
 }
@@ -121,7 +148,7 @@ async function start() {
 start().catch((e) => {
   console.error(e);
   $('hint').textContent = 'The 3D view could not start in this browser. Try Chrome, or the Quest 3 browser.';
-  $('begin').hidden = true;
+  for (const b of document.querySelectorAll<HTMLElement>('button[data-begin]')) b.hidden = true;
 });
 
 /** Keeps everything the practical needs on the device, including the hands and controllers that load only in VR. */

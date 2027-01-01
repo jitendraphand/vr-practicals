@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Static friction practical</title>
-    <meta name="description" content="A hands-on practical for Class 9: find the coefficient of static friction with an inclined plane, in a VR headset or on a phone." />
+    <title>QuestLearn VR Lab: friction</title>
+    <meta name="description" content="Friction for Class 9, in a VR headset or on a phone: race five balls down five slides, then measure the coefficient of static friction yourself." />
     <meta name="theme-color" content="#0d2326" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./icon-192.png" />
@@ -19,17 +19,21 @@
     <main id="sheet"></main>
     <section id="landing">
       <div>
-        <p class="kicker">Class 9 physics practical</p>
-        <h1>When does the block slip?</h1>
-        <p class="lead">Tilt the plane until the block just starts to slide, and find the coefficient of static friction for yourself.</p>
-        <ul>
-          <li><b>6</b> readings</li>
-          <li><b>3</b> questions</li>
-          <li><b>10</b> marks</li>
-        </ul>
+        <p class="kicker">QuestLearn VR Lab</p>
+        <h1>Uncover the secret of friction</h1>
         <div class="go">
           <button id="enter" type="button" class="strong" hidden>Enter VR</button>
-          <button id="begin" type="button" class="strong" disabled>Opening the lab</button>
+        </div>
+        <p class="or">Or use this screen</p>
+        <div class="picks">
+          <button type="button" data-begin="lesson" disabled>
+            <b>The slide race</b>
+            <span>Lesson. Five slides, five balls, and a Final Quiz of five cases.</span>
+          </button>
+          <button type="button" data-begin="measure" disabled>
+            <b>When does the block slip?</b>
+            <span>Practical. Measure the coefficient of static friction, out of 10 marks.</span>
+          </button>
         </div>
         <p id="hint"></p>
       </div>

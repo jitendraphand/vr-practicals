@@ -1,6 +1,6 @@
 // The same Sheet on a phone or laptop: the lab fills the screen, with one instruction above it and a card that
 // slides up only when there is something to type, answer or read.
-import type { Action, Result, Sheet, Tone } from '../sheet.ts';
+import type { Action, Compare, Ideas, Result, Sheet, Tone } from '../sheet.ts';
 import { numberLine, sounds } from './faces.ts';
 import { prefs } from '../prefs.ts';
 import { glyphs, Pen } from './theme.ts';
@@ -41,6 +41,8 @@ export class PanelDom {
   private card = el('section', 'card');
   private register = el('aside', 'register');
   private openTable: HTMLButtonElement;
+  private back: HTMLButtonElement;
+  private next: HTMLButtonElement;
   private act: (a: Action) => void;
 
   constructor(root: HTMLElement, act: (a: Action) => void) {
@@ -49,7 +51,9 @@ export class PanelDom {
     this.register.setAttribute('aria-label', 'Observation table');
     this.openTable = this.button('table', '', 'chip');
     this.openTable.append(icon('table'), el('span', '', 'Table'));
-    document.getElementById('tools')!.prepend(this.openTable);
+    this.back = this.button('back', 'Back', 'chip nav');
+    this.next = this.button('next', 'Next', 'chip nav on');
+    document.getElementById('tools')!.prepend(this.openTable, this.back, this.next);
     root.append(this.guide, this.card, this.register);
     addEventListener('click', (e) => {
       const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-a]');
@@ -81,7 +85,10 @@ export class PanelDom {
     const wide = innerWidth >= 900;
     const land = document.querySelector('#landing > div')!.getBoundingClientRect();
     if (document.body.dataset.card === 'welcome') return this.onCover(wide ? { top: 20, bottom: 20, left: land.right * 0.72, right: 0 } : { top: 20, bottom: innerHeight - land.top - 10, left: 0, right: 0 });
-    this.onCover({ top: wide ? 70 : Math.min(140, box.top + 128), bottom: card && !wide ? card.height : 12, left: 0, right: card && wide ? card.width + 24 : 0 });
+    // The lesson's caption differs in length from step to step; a steady allowance keeps the picture from shifting with it.
+    const lesson = document.body.dataset.lab === 'lesson';
+    const caption = card ? 12 : Math.min(250, Math.max(wide ? 140 : 168, box.top + this.guide.offsetHeight));
+    this.onCover({ top: lesson ? caption : wide ? 70 : Math.min(140, box.top + 128), bottom: card && !wide ? card.height : lesson && !card ? 74 : 12, left: 0, right: card && wide ? card.width + 24 : 0 });
   }
 
   private button(a: Action, text: string, cls = '', on = true) {
@@ -100,7 +107,7 @@ export class PanelDom {
 
   draw(s: Sheet) {
     const c = s.card;
-    if (this.fresh('now', [s.now, s.progress, prefs.voice])) this.drawGuide(s);
+    if (this.fresh('now', [s.now, s.progress, prefs.voice, s.nav])) this.drawGuide(s);
     if (this.fresh('card', [c, s.canRedo, s.redo])) this.drawCard(s);
     if (this.fresh('table', [s.table, s.steps, s.canRedo])) this.drawRegister(s);
     const kind = c?.kind ?? 'none';
@@ -121,6 +128,9 @@ export class PanelDom {
     row.append(el('span', '', s.now.label), dots);
     words.append(row, el('h2', '', s.now.title), el('p', '', s.now.detail));
     this.guide.replaceChildren(dot, words);
+    this.guide.classList.toggle('long', !!s.now.long);
+    this.back.disabled = !s.nav?.back;
+    if (s.nav) this.next.textContent = s.nav.next;
     if (!sounds.voice) return;
     const keys = el('div', 'sound');
     for (const [a, name, label] of [
@@ -183,6 +193,8 @@ export class PanelDom {
         out.push(why, this.button('next', c.next, 'strong wide'));
       }
     } else if (c.kind === 'result') out.push(...this.result(c));
+    else if (c.kind === 'compare') out.push(...this.compare(c));
+    else if (c.kind === 'ideas') out.push(...this.ideas(c));
     box.replaceChildren(...out);
     if (had) box.querySelector<HTMLElement>(`[data-a="${had}"]`)?.focus({ preventScroll: true });
     this.measure();
@@ -214,6 +226,51 @@ export class PanelDom {
     return [head, line, marks, this.button('next', c.next, 'strong wide')];
   }
 
+  private pair(...b: HTMLButtonElement[]) {
+    const d = el('div', 'pair');
+    d.append(...b);
+    return d;
+  }
+  private compare(c: Compare) {
+    const list = el('div', 'bars');
+    const head = el('div', 'head');
+    head.append(...c.cols.map((t) => el('span', '', t)));
+    list.append(head);
+    const [v, t] = [Math.max(...c.rows.map((r) => r.value)), Math.max(...c.rows.map((r) => r.time))];
+    for (const r of c.rows) {
+      const row = el('div');
+      const bar = (text: string, part: number, color: string) => {
+        const d = el('span', '', text);
+        const i = el('i');
+        i.style.setProperty('--part', String(part));
+        i.style.setProperty('--c', color);
+        d.append(i);
+        return d;
+      };
+      row.append(el('span', '', r.name), bar(r.value.toFixed(2), r.value / v, 'var(--coral)'), bar(`${r.time.toFixed(2)} s`, r.time / t, 'var(--mint)'));
+      list.append(row);
+    }
+    return [el('h3', '', c.title), list, this.pair(this.button('again:race', c.again, 'other'), this.button('next', c.next, 'strong'))];
+  }
+  private ideas(c: Ideas) {
+    const head = el('div', 'entry');
+    const words = el('div');
+    words.append(el('p', 'kicker', c.kicker), el('h3', 'big', c.title), el('p', 'help', c.summary));
+    const ring = el('div', 'ring');
+    ring.style.setProperty('--part', String(c.score / c.of));
+    ring.append(el('b', '', String(c.score)), el('small', '', `out of ${c.of}`));
+    head.append(words, ring);
+    const list = el('div', 'ideas');
+    for (const d of c.ideas) {
+      const row = el('div', d.right ? 'yes' : 'no');
+      const mark = el('span');
+      mark.append(icon(d.right ? 'good' : 'warn'));
+      row.append(mark, el('b', '', d.name), el('small', '', d.note));
+      list.append(row);
+    }
+    return [head, list, this.button('next', c.next, 'strong wide'), this.button(c.other[0], c.other[1], 'other wide')];
+  }
+
   private drawRegister(s: Sheet) {
     const head = el('header');
     const shut = this.button('table', '', 'round');
@@ -228,7 +285,7 @@ export class PanelDom {
     const body = el('tbody');
     s.table.rows.forEach((r, n) => {
       const row = el('tr', n === s.table.now ? 'now' : '');
-      r.forEach((v, i) => row.append(el('td', i === 3 || i === 5 ? 'pen' : '', v)));
+      r.forEach((v, i) => row.append(el('td', s.table.cols.length > 3 && (i === 3 || i === 5) ? 'pen' : '', v)));
       body.append(row);
     });
     table.append(thead, body);

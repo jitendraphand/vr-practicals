@@ -1,8 +1,9 @@
 // Turns the laboratory's list of boxes into a few big meshes with baked daylight, and adds the round things.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { boxes, faces, BENCH, PROPS, ROOM, TABLE_Y, WINDOWS, type Face, type Mat } from './layout.ts';
+import { boxes, faces, BENCH, PROPS, ROOM, TABLE_Y, WINDOWS, type Face, type Mat, type Setting } from './layout.ts';
 import light from './light.json';
+import lightSlides from './light-slides.json';
 import { PICTURES, type Pictures } from '../pictures.ts';
 
 /** What each material is tinted with, over its picture. */
@@ -44,8 +45,7 @@ const SPAN: Record<Sheet, [number, number]> = { paint: [1.6, 1.6], stone: [1.2, 
 
 const len = (v: number[]) => v[0] + v[1] + v[2];
 
-function geometry(list: Face[], W: number, H: number, own: boolean) {
-  const all = boxes();
+function geometry(list: Face[], W: number, H: number, own: boolean, all = boxes()) {
   const groups = new Map<Sheet, { p: number[]; n: number[]; uv: number[]; lm: number[]; c: number[]; i: number[] }>();
   const colour = new THREE.Color();
   list.forEach((f, k) => {
@@ -102,34 +102,50 @@ export interface Lab {
   /** The student's own bench. Its top takes real shadows from the apparatus. */
   bench: THREE.Group;
   top: THREE.Mesh;
+  /** Seen from above on a phone, it would hang in front of the camera. */
+  fan: THREE.Object3D;
   /** Light beams and dust, which a struggling headset can do without. */
   extras: THREE.Object3D[];
+  /** Chooses what stands in the middle of the room. */
+  use(setting: Setting): void;
+  /** Lowers the lights of the room, from 1 to 0. At 0 the room is gone. */
+  dim(k: number): void;
   tick(t: number): void;
 }
 
 export function buildLab(pic: Pictures, chalk: THREE.Texture): Lab {
   const room = new THREE.Group();
   const bench = new THREE.Group();
-  const atlas = faces();
-  const lightMap = pic.light;
-  const maps: Record<Sheet, THREE.Texture> = { paint: pic.plaster, stone: pic.stone, wood: pic.teak, top: pic.benchtop, board: chalk };
   let top!: THREE.Mesh;
-  for (const own of [false, true])
-    for (const { name, geo } of geometry(atlas.faces, atlas.width, atlas.height, own)) {
-      const look = { map: maps[name], lightMap, lightMapIntensity: light.top * Math.PI, vertexColors: true };
-      const m =
-        own && name === 'top'
-          ? new THREE.MeshStandardMaterial({ ...look, lightMapIntensity: light.top * Math.PI * 0.6, roughness: 0.4, metalness: 0, envMapIntensity: 0.42 })
-          : new THREE.MeshBasicMaterial(look);
-      const mesh = new THREE.Mesh(geo, m);
-      mesh.matrixAutoUpdate = own;
-      (own ? bench : room).add(mesh);
-      if (own && name === 'top') {
-        mesh.receiveShadow = true;
-        mesh.name = 'table';
-        top = mesh;
+  /** The walls, floor and furniture, once for each setting, because the light on them differs. */
+  const shells = {} as Record<Setting, THREE.Group>;
+  const shell = (setting: Setting) => {
+    const g = new THREE.Group();
+    const list = boxes(setting);
+    const atlas = faces(list);
+    const lightMap = setting === 'bench' ? pic.light : pic.lightSlides;
+    const glow = (setting === 'bench' ? light : lightSlides).top * Math.PI;
+    const maps: Record<Sheet, THREE.Texture> = { paint: pic.plaster, stone: pic.stone, wood: pic.teak, top: pic.benchtop, board: chalk };
+    for (const own of [false, true])
+      for (const { name, geo } of geometry(atlas.faces, atlas.width, atlas.height, own, list)) {
+        const look = { map: maps[name], lightMap, lightMapIntensity: glow, vertexColors: true };
+        const m =
+          own && name === 'top'
+            ? new THREE.MeshStandardMaterial({ ...look, lightMapIntensity: glow * 0.6, roughness: 0.4, metalness: 0, envMapIntensity: 0.42 })
+            : new THREE.MeshBasicMaterial(look);
+        const mesh = new THREE.Mesh(geo, m);
+        mesh.matrixAutoUpdate = own;
+        (own ? bench : g).add(mesh);
+        if (own && name === 'top') {
+          mesh.receiveShadow = true;
+          mesh.name = 'table';
+          top = mesh;
+        }
       }
-    }
+    room.add(g);
+    return g;
+  };
+  shells.bench = shell('bench');
 
   // The garden, seen through the windows.
   const garden = new THREE.Mesh(new THREE.PlaneGeometry(26, 9), new THREE.MeshBasicMaterial({ map: pic.garden, color: new THREE.Color(1.5, 1.5, 1.45) }));
@@ -146,10 +162,26 @@ export function buildLab(pic: Pictures, chalk: THREE.Texture): Lab {
   const dust = motes();
   room.add(dust);
   return {
+    fan,
     room,
     bench,
     top,
     extras: [shafts, dust],
+    use(setting) {
+      shells[setting] ??= shell(setting);
+      for (const [name, g] of Object.entries(shells)) g.visible = name === setting;
+      bench.visible = setting === 'bench';
+    },
+    dim(k) {
+      room.visible = k > 0.001;
+      room.traverse((o) => {
+        const m = (o as THREE.Mesh).material as THREE.MeshBasicMaterial | undefined;
+        if (!m?.color) return;
+        m.userData.full ??= m.color.clone();
+        m.color.copy(m.userData.full as THREE.Color).multiplyScalar(k);
+      });
+      shafts.visible = dust.visible = k > 0.6;
+    },
     tick(t) {
       (dust.material as THREE.ShaderMaterial).uniforms.t.value = t;
     },

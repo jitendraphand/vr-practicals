@@ -68,11 +68,13 @@ export class Walk {
   /** Far enough from the bench to want a quick way back. */
   get away() {
     const p = this.where();
+    if (this.stage.setting === 'slides') return Math.hypot(p.x, p.z - 0.6) > 1.1;
     return Math.hypot(Math.max(0, Math.abs(p.x) - 0.85), Math.max(0, Math.abs(p.z) - 0.42)) > 0.95;
   }
 
   /** A short fade hides a jump, which is gentler than seeing it. */
-  private jump(go: () => void) {
+  jump(go: () => void) {
+    if (!this.stage.inVR) return go();
     if (!this.blink) this.blink = { t: 0, go, done: false };
   }
   home() {

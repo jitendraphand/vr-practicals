@@ -1,12 +1,22 @@
 // Where a person can stand. It uses the same list of boxes as the room, so new furniture blocks the way by itself.
-import { boxes, ROOM, type Box } from './layout.ts';
+import { boxes, ROOM, type Box, type Setting } from './layout.ts';
 
-const all = boxes();
-const thing = (b: Box) => !['plaster', 'dado', 'line', 'ceiling', 'floor', 'books', 'proxy', 'board', 'chart'].includes(b.mat);
+const thing = (b: Box) => b.solid || !['plaster', 'dado', 'line', 'ceiling', 'floor', 'books', 'proxy', 'board', 'chart'].includes(b.mat);
 /** Everything between shin and head height, seen from above: [x from, x to, z from, z to, room to leave around it]. */
-const blocks = all
-  .filter((b) => thing(b) && b.c[1] + b.s[1] / 2 > 0.12 && b.c[1] - b.s[1] / 2 < 1.7)
-  .map((b): [number, number, number, number, number] => [b.c[0] - b.s[0] / 2, b.c[0] + b.s[0] / 2, b.c[2] - b.s[2] / 2, b.c[2] + b.s[2] / 2, b.own ? 0.16 : 0.24]);
+const plan = (setting: Setting) => {
+  const all = boxes(setting);
+  return {
+    all,
+    blocks: all
+      .filter((b) => thing(b) && b.c[1] + b.s[1] / 2 > 0.12 && b.c[1] - b.s[1] / 2 < 1.7)
+      .map((b): [number, number, number, number, number] => [b.c[0] - b.s[0] / 2, b.c[0] + b.s[0] / 2, b.c[2] - b.s[2] / 2, b.c[2] + b.s[2] / 2, b.own || b.solid ? 0.16 : 0.24]),
+  };
+};
+let { all, blocks } = plan('bench');
+/** Call this when something else is put in the middle of the room. */
+export function furnish(setting: Setting) {
+  ({ all, blocks } = plan(setting));
+}
 const WALL = 0.34;
 
 /** How deep into something a standing person would be at this spot, in metres. Zero means there is room. */
@@ -47,7 +57,7 @@ export function floorAt(o: [number, number, number], d: [number, number, number]
   const t = -o[1] / d[1];
   if (t <= 0 || t > far) return null;
   for (const b of all) {
-    if (b.mat === 'floor' || b.mat === 'proxy') continue;
+    if (b.mat === 'floor' || (b.mat === 'proxy' && !b.solid)) continue;
     let near = -Infinity;
     let away = Infinity;
     for (let k = 0; k < 3; k++) {

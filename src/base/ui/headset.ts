@@ -4,6 +4,7 @@
 //   Card:      within arm's reach and facing the eyes, only while there is something to press.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import type { Places } from '../practical.ts';
 import type { Sheet } from '../sheet.ts';
 import type { Stage } from '../stage.ts';
 import { TABLE_Y } from '../lab/layout.ts';
@@ -23,6 +24,8 @@ export class Headset {
   panels = [this.guide, this.register, this.card, this.moving, this.back];
   /** Set when the student has walked off. */
   away = false;
+  /** Where this practical wants its panels. */
+  places: Places = { guide: { at: [-0.2, TABLE_Y + 0.44, -0.46], scale: 1 }, register: true, moving: { at: [-0.66, TABLE_Y + 0.1, -0.1], scale: 1 } };
   private stage: Stage;
   private stand = new THREE.Group();
   private lens: THREE.Group | null = null;
@@ -51,16 +54,25 @@ export class Headset {
     o.rotation.set(-Math.atan2(d.y, Math.hypot(d.x, d.z)), Math.atan2(d.x, d.z), 0, 'YXZ');
   }
 
+  /** Sets the panels out for another practical. */
+  use(places: Places) {
+    this.places = places;
+    this.place();
+  }
+
   /** Everything is set out from where the eyes are, so it suits a tall student and a short one. */
   place() {
     const e = this.stage.eye;
     this.from.copy(e);
-    this.face(this.guide.group, new THREE.Vector3(-0.2, Math.max(TABLE_Y + 0.44, e.y + 0.02), -0.46), e);
+    const g = this.places.guide;
+    this.face(this.guide.group, new THREE.Vector3(g.at[0], g.scale > 1 ? g.at[1] : Math.max(g.at[1], e.y + 0.02), g.at[2]), e);
+    this.guide.group.scale.setScalar(g.scale);
     const book = new THREE.Vector3(0.53, TABLE_Y + 0.235, -0.31);
     this.face(this.register.group, book, e);
     this.stand.position.copy(this.register.group.position);
     this.stand.rotation.copy(this.register.group.rotation);
-    this.face(this.moving.group, new THREE.Vector3(-0.66, TABLE_Y + 0.1, -0.1), e);
+    this.face(this.moving.group, new THREE.Vector3(...this.places.moving.at), e);
+    this.moving.group.scale.setScalar(this.places.moving.scale);
     this.reach();
   }
 
@@ -70,7 +82,7 @@ export class Headset {
     this.stand0.copy(e);
     const turn = Math.atan2(e.x - 0, e.z + 0.02);
     // The keypad sits just under the place where the red line meets the scale, a little to the right.
-    const at: Record<string, [number, number, number]> = { welcome: [0, -0.12, -0.43], keypad: [0.14, -0.3, -0.315], choice: [-0.085, -0.06, -0.43], result: [-0.085, -0.13, -0.43] };
+    const at: Record<string, [number, number, number]> = { welcome: [0, -0.12, -0.43], keypad: [0.14, -0.3, -0.315], choice: [-0.085, -0.06, -0.43], result: [-0.085, -0.13, -0.43], compare: [0, -0.12, -0.43], ideas: [0, -0.1, -0.43] };
     const dir = new THREE.Vector3(...(at[this.kind] ?? at.choice));
     // A question grows downwards when its answer appears, so that the options stay where they were.
     if (this.kind === 'choice') dir.y -= this.card.h / 2000;
@@ -80,7 +92,8 @@ export class Headset {
   /** The student's eyes in the bench's space, or the usual place when they are not beside the bench. */
   private standing() {
     const p = this.now;
-    const d = Math.hypot(p.x, p.z);
+    const d = Math.hypot(p.x, this.places.register ? p.z : p.z - 0.55);
+    if (!this.places.register) return d < 1 && Math.abs(p.y - this.stage.eye.y) < 0.5 ? p.clone() : this.stage.eye.clone();
     return d > 0.3 && d < 1.45 && Math.abs(p.y - this.stage.eye.y) < 0.5 ? p.clone() : this.stage.eye.clone();
   }
 
@@ -160,9 +173,10 @@ export class Headset {
       this.kind = s.card?.kind ?? this.kind;
       this.place();
     }
-    this.stand.visible = on;
+    const book = on && this.places.register;
+    this.stand.visible = book;
     if (on) this.follow(dt);
-    for (const p of this.panels) p.update(s, on && (p !== this.back || this.away), dt);
+    for (const p of this.panels) p.update(s, p === this.back ? on && this.away : p === this.register ? book : on, dt);
     if (scale) this.window(scale);
     if (this.lens) this.lens.visible = s.card?.kind === 'keypad' && s.card.lens;
   }

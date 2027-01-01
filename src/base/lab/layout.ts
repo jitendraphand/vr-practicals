@@ -32,7 +32,16 @@ export interface Box {
   tint?: [number, number, number];
   /** Part of the student's own bench, which is raised or lowered to suit them. */
   own?: boolean;
+  /** A stand-in that people cannot walk through. */
+  solid?: boolean;
 }
+
+/** What stands in the middle of the room: the student's bench, or the five slides. */
+export type Setting = 'bench' | 'slides';
+/** The five slides, side by side. They run down towards the student. tilt is in radians. */
+export const SLIDES = { n: 5, pitch: 0.4, w: 0.32, back: -2.35, front: -0.15, low: 0.5, tilt: (13 * Math.PI) / 180 };
+/** Height of the sliding surface at this z. */
+export const slideY = (z: number) => SLIDES.low + (SLIDES.front - z) * Math.tan(SLIDES.tilt);
 
 export const ROOM = { x: 4, y: 3.3, zBack: -3.4, zFront: 3.6 };
 export const TABLE_Y = 0.76;
@@ -46,7 +55,7 @@ function norm(v: [number, number, number]): [number, number, number] {
   return [v[0] / l, v[1] / l, v[2] / l];
 }
 
-export function boxes(): Box[] {
+export function boxes(setting: Setting = 'bench'): Box[] {
   const out: Box[] = [];
   const add = (mat: Mat, c: Box['c'], s: Box['s'], d: number, tint?: Box['tint']) => out.push({ mat, c, s, d, tint });
   /** From corner to corner, which is easier for walls. */
@@ -98,16 +107,30 @@ export function boxes(): Box[] {
   // Ceiling beams.
   for (const bz of [-2.3, -0.35, 1.6]) add('dark', [0, Y - 0.1, bz], [2 * X, 0.2, 0.16], 14);
 
-  // The student's bench. Its plinth runs below the floor, so it can be raised without floating.
-  const by = TABLE_Y;
-  const first = out.length;
-  add('bench', [0, by - 0.022, BENCH.z], [BENCH.w, 0.044, BENCH.d], 170);
-  add('teak', [0, by - 0.09, BENCH.z], [BENCH.w - 0.14, 0.092, BENCH.d - 0.12], 40);
-  for (const sx of [-1, 1]) {
-    add('teak', [sx * (BENCH.w / 2 - 0.25), by - 0.36, BENCH.z - 0.06], [0.42, 0.46, BENCH.d - 0.22], 40);
-    add('dark', [sx * (BENCH.w / 2 - 0.25), by - 0.84, BENCH.z - 0.06], [0.38, 0.56, BENCH.d - 0.3], 30);
+  if (setting === 'bench') {
+    // The student's bench. Its plinth runs below the floor, so it can be raised without floating.
+    const by = TABLE_Y;
+    const first = out.length;
+    add('bench', [0, by - 0.022, BENCH.z], [BENCH.w, 0.044, BENCH.d], 170);
+    add('teak', [0, by - 0.09, BENCH.z], [BENCH.w - 0.14, 0.092, BENCH.d - 0.12], 40);
+    for (const sx of [-1, 1]) {
+      add('teak', [sx * (BENCH.w / 2 - 0.25), by - 0.36, BENCH.z - 0.06], [0.42, 0.46, BENCH.d - 0.22], 40);
+      add('dark', [sx * (BENCH.w / 2 - 0.25), by - 0.84, BENCH.z - 0.06], [0.38, 0.56, BENCH.d - 0.3], 30);
+    }
+    for (const b of out.slice(first)) b.own = true;
+    add('proxy', [0, TABLE_Y + 0.01, -0.06], [0.8, 0.02, 0.2], 8);
+  } else {
+    // The slides are drawn with their own materials. These stand in for them, so that the room gets their shadow.
+    const half = (SLIDES.n * SLIDES.pitch) / 2;
+    const parts = 11;
+    for (let i = 0; i < parts; i++) {
+      const step = (SLIDES.front - SLIDES.back) / parts;
+      const z = SLIDES.back + step * (i + 0.5);
+      add('proxy', [0, slideY(z) - 0.045, z], [half * 2, 0.06, step], 8);
+    }
+    for (const z of [SLIDES.back + 0.08, SLIDES.front - 0.2]) for (const x of [-half + 0.06, half - 0.06]) add('proxy', [x, slideY(z) / 2 - 0.05, z], [0.06, slideY(z) - 0.1, 0.06], 8);
+    for (const b of out) if (b.mat === 'proxy') b.solid = true;
   }
-  for (const b of out.slice(first)) b.own = true;
 
   // Counter along the back wall, kept plain in the middle so that the apparatus stands out.
   add('bench', [0.1, 0.89, B + 0.3], [4.5, 0.04, 0.62], 60);
@@ -179,7 +202,6 @@ export function boxes(): Box[] {
 
   // Stand-ins for round things on the counter, so that they still cast soft shadows.
   for (const [px, ph, pw] of PROPS.map((p) => [p.x, p.h, p.w])) add('proxy', [px, 0.91 + ph / 2, B + 0.28], [pw, ph, pw], 8);
-  add('proxy', [0, TABLE_Y + 0.01, -0.06], [0.8, 0.02, 0.2], 8);
   return out;
 }
 

@@ -22,7 +22,7 @@ jobs:
       - run: sudo apt-get update -q && sudo apt-get install -yq espeak-ng ffmpeg
       - run: pip install -q torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
       - run: pip install -q kokoro==0.9.4 soundfile faster-whisper==1.2.1
-      - run: python scripts/narration/record.py src/practicals/friction/narration.en.json recorded/en
+      - run: python scripts/narration/record.py src/practicals/slides/narration.en.json recorded/slides
       - name: Save the clips
         if: ${{ !cancelled() }}
         run: |

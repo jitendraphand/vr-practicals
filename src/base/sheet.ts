@@ -15,6 +15,8 @@ export interface Now {
   tone: Tone;
   /** The name of the clip to read aloud. */
   say: string;
+  /** Show the whole text, as captions, instead of a short hint. */
+  long?: boolean;
 }
 
 /** What should glow on the bench, and where it should go. The practical decides what the names mean. */
@@ -29,7 +31,11 @@ export interface Welcome {
   title: string;
   text: string;
   facts: [string, string][];
+  /** Which small drawing goes with it. */
+  picture: 'slope' | 'slides';
   next: string;
+  /** Another practical to go to instead: its action and its name. */
+  other: [Action, string];
 }
 export interface Keypad {
   kind: 'keypad';
@@ -52,6 +58,7 @@ export interface Choice {
   correct: number | null;
   verdict: string;
   explain: string;
+  /** Empty when the lesson goes on by itself. */
   next: string;
 }
 export interface Result {
@@ -66,7 +73,28 @@ export interface Result {
   summary: string;
   next: string;
 }
-export type Card = Welcome | Keypad | Choice | Result;
+/** Several things measured the same way, as bars side by side. */
+export interface Compare {
+  kind: 'compare';
+  title: string;
+  cols: [string, string, string];
+  rows: { name: string; color: string; value: number; time: number }[];
+  again: string;
+  next: string;
+}
+/** How a quiz went, idea by idea. */
+export interface Ideas {
+  kind: 'ideas';
+  kicker: string;
+  title: string;
+  summary: string;
+  score: number;
+  of: number;
+  ideas: { name: string; note: string; right: boolean }[];
+  next: string;
+  other: [Action, string];
+}
+export type Card = Welcome | Keypad | Choice | Result | Compare | Ideas;
 
 export interface Sheet {
   title: string;
@@ -81,6 +109,8 @@ export interface Sheet {
   canRedo: boolean;
   redo: string;
   recentre: string;
+  /** For a lesson that plays by itself: ways to go back a step or on to the next one. */
+  nav?: { back: boolean; next: string };
 }
 
 /** Everything a button can ask for: 'begin', 'key:7', 'key:del', 'key:ok', 'pick:1', 'next', 'redo'. The base adds 'recentre', 'again', 'voice', 'smooth' and 'shade'. */

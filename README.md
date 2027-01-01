@@ -4,9 +4,16 @@
 
 **Open it: <https://jitendraphand.github.io/vr-practicals/>**
 
-Hands-on science practicals for Meta Quest 3, opened from a web link. The first one is **Coefficient of static friction** by the inclined plane method, for Class 9 (Dr. Homi Bhabha Balvaidnyanik practice).
+Hands-on science for Meta Quest 3, opened from a web link, for Class 9 (Dr. Homi Bhabha Balvaidnyanik practice). Two activities share one laboratory:
 
-The student puts a block on a plane, raises the plane by its handle until the block slips, reads the height on a scale, fills a six-row observation table, works out μ = h ÷ b, and answers three questions. It is marked out of 10.
+- **The slide race** is a guided lesson about friction, about ten minutes long. Five balls roll down five surfaces, a Friction Lens shows why some are slower, three short scenes show friction at work, and a Final Quiz of five cases shows which ideas to look at again.
+- **When does the block slip?** is a practical: measure the coefficient of static friction by the inclined plane method.
+
+![The five slides, with arrows for gravity and friction](docs/lesson.webp)
+
+The link opens on the lesson. Add `?open=measure` to open on the practical.
+
+In the practical, the student puts a block on a plane, raises the plane by its handle until the block slips, reads the height on a scale, fills a six-row observation table, works out μ = h ÷ b, and answers three questions. It is marked out of 10.
 
 The same link works in three ways:
 
@@ -20,9 +27,9 @@ The same link works in three ways:
 ```
 npm ci
 npm run dev            # http://localhost:5173
-npm test               # physics and record-sheet tests
+npm test               # physics, lesson and record-sheet tests
 npm run build
-CHROME=/usr/bin/google-chrome npm run test:headset   # plays the whole practical in a pretend Quest 3
+CHROME=/usr/bin/google-chrome npm run test:headset   # plays the lesson and the practical in a pretend Quest 3
 ```
 
 Add `?emulate=1` to the address to try the headset version on a computer, and `?seed=5` to repeat the same bench.
@@ -48,14 +55,21 @@ Add `?emulate=1` to the address to try the headset version on a computer, and `?
 | `src/practicals/friction/physics.ts` | The science, with no graphics | New file |
 | `src/practicals/friction/session.ts` | Readings, checks, marks, and the one next step | New file |
 | `src/practicals/friction/apparatus.ts`, `bench.ts`, `cues.ts` | How the apparatus looks, behaves and glows | New files |
+| `src/practicals/slides` | The lesson, in the same parts: `content`, `physics`, `session`, then `track`, `lens` and `scenes` for what is seen | |
 
 A practical gives the base two things: what can be picked up, and a `Sheet` (the next step, a table, and a card when there is something to type or answer). The base draws that sheet on panels in the headset and as a web page on a phone.
 
-After moving furniture in `src/base/lab/layout.ts`, run `npm run light` to work out the daylight again. `scripts/make-pictures.py` draws the wood, stone and garden.
+After moving furniture in `src/base/lab/layout.ts`, run `npm run light` to work out the daylight again for both activities. `scripts/make-pictures.py` draws the wood, stone and garden.
+
+### The friction values in the lesson
+
+A ball that rolls is held back by rolling resistance, so a slide's friction value is its rolling value *k*: the ball gains speed at (5/7) g (sin θ − k cos θ). The slides are tilted 13° and 2 m long, and every time on the board is worked out from that. These values are much smaller than the μ of a sliding block, which the practical measures.
+
+Answers are shown to the student at the end and are not stored or sent anywhere.
 
 ### The voice
 
-The words are in `narration.en.json`. To change them, edit that file on the `narration` branch: GitHub records the clips again with Kokoro, checks each one by transcribing it, and saves them under `recorded/` on that branch. Copy them to `src/assets/voice/en`. Another language is another script and another folder with the same clip names.
+The words are in each activity's `narration.en.json`. To change them, edit that file on the `narration` branch: GitHub records the clips again with Kokoro, checks each one by transcribing it, and saves them under `recorded/` on that branch. Copy them to `src/assets/voice/en` (the practical) or `src/assets/voice/slides` (the lesson).
 
 ## Made with
 

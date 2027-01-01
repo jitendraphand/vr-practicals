@@ -1,6 +1,6 @@
 // What is drawn on each panel: the guide, the register with the table, and the touch card.
 // Sizes are in millimetres.
-import type { Choice, Keypad, Result, Sheet, Tone, Welcome } from '../sheet.ts';
+import type { Choice, Compare, Ideas, Keypad, Result, Sheet, Tone, Welcome } from '../sheet.ts';
 import { C, glyphs, HAND, Pen, TONE } from './theme.ts';
 import { prefs } from '../prefs.ts';
 import type { Face, Panel } from './panel.ts';
@@ -41,11 +41,36 @@ function replay(p: Pen, x: number, y: number, r: number, color: string) {
   p.line([[a - r * 0.1, b - r * 0.62], [a, b], [a + r * 0.62, b - r * 0.02]], color, r * 0.24);
 }
 
+/** For measuring words before there is a panel to draw them on. */
+const ruler = new Pen(document.createElement('canvas').getContext('2d')!, 1);
+const CAPTION = { size: 25, width: 556, lead: 1.27 };
+/** A lesson that plays by itself: its title, every word that is spoken, and the keys to go back, hear again and go on. */
+const caption = (s: Sheet) => ruler.lines(s.now.detail, CAPTION.size, CAPTION.width, 420);
+function lesson(panel: Panel, s: Sheet) {
+  const p = panel.pen;
+  p.text(s.now.label, 42, 46, 19, { color: s.now.tone === 'good' ? C.mint : C.soft, weight: 500 });
+  dots(p, s, 640 - 42, 39, 4.6, 16);
+  let size = 44;
+  while (p.measure(s.now.title, size, 650) > CAPTION.width) size -= 1;
+  p.text(s.now.title, 42, 96, size, { weight: 650 });
+  const end = p.text(s.now.detail, 42, 134, CAPTION.size, { color: '#e6eee9', width: CAPTION.width, weight: 420, lead: CAPTION.lead });
+  const y = Math.max(end, 134 + CAPTION.size * CAPTION.lead) - 6;
+  const key = (id: string, x: number, w: number, strong: boolean, paint: (cx: number, cy: number) => void) => panel.button(id, x, y, w, 54, { fill: strong ? C.marigold : C.ink2, r: 14, paint: () => paint(x + w / 2, y + 27) });
+  const word = (t: string, color: string) => (cx: number, cy: number) => p.text(t, cx, cy + 7.5, 21, { align: 'center', weight: 650, color });
+  if (s.nav?.back) key('back', 42, 104, false, word('Back', C.white));
+  if (sounds.voice) {
+    key('again', 158, 168, false, (cx, cy) => (replay(p, cx - 58, cy, 9.5, C.soft), p.text('Hear again', cx - 38, cy + 7, 20, { weight: 600 })));
+    key('voice', 338, 140, false, (cx, cy) => (speaker(p, cx - 42, cy, 10.5, C.soft, prefs.voice), p.text(prefs.voice ? 'Voice on' : 'Voice off', cx - 22, cy + 7, 20, { weight: 600 })));
+  }
+  if (s.nav) key('next', 490, 108, true, word(s.nav.next, C.ink));
+}
+
 /** Behind the apparatus: the one thing to do now. */
 export const guide: Face = {
-  size: (s) => (s.card && s.card.kind !== 'keypad' ? null : [640, sounds.voice ? 274 : 210]),
-  key: (s) => [s.now, s.progress, prefs.voice],
+  size: (s) => (s.card && s.card.kind !== 'keypad' ? null : s.now.long ? [640, Math.round(212 + Math.max(1, caption(s)) * CAPTION.size * CAPTION.lead)] : [640, sounds.voice ? 274 : 210]),
+  key: (s) => [s.now, s.progress, prefs.voice, s.nav],
   paint(panel, s) {
+    if (s.now.long) return lesson(panel, s);
     const p = panel.pen;
     badge(p, 66, 105, 34, s.now.tone);
     const two = p.lines(s.now.detail, 24.5, 492, 420) > 1;
@@ -74,12 +99,12 @@ function dots(p: Pen, s: Sheet, right: number, y: number, r: number, step: numbe
 
 /** On the bench at the left: how to get about, and how it should feel. */
 export const moving: Face = {
-  size: () => [300, 196],
-  key: () => [prefs.smooth, prefs.shade, prefs.voice],
-  paint(panel) {
+  size: (s) => (s.nav ? [300, 240] : [300, 196]),
+  key: (s) => [prefs.smooth, prefs.shade, prefs.voice, !!s.nav, s.recentre],
+  paint(panel, s) {
     const p = panel.pen;
     p.text('Moving about', 18, 32, 18, { weight: 650 });
-    const rows: [string, string][] = [['Left stick', 'walk'], ['Right stick', 'turn'], ['Press a stick', 'back to the bench'], ['Bare hands', 'point at the floor and pinch']];
+    const rows: [string, string][] = [['Left stick', 'walk'], ['Right stick', 'turn'], ['Press a stick', s.nav ? 'back to the slides' : 'back to the bench'], ['Bare hands', 'point at the floor and pinch']];
     rows.forEach(([a, b], i) => {
       p.text(a, 18, 55 + i * 17, 13, { weight: 650 });
       p.text(b, 108, 55 + i * 17, 13, { color: C.soft, weight: 450 });
@@ -97,15 +122,17 @@ export const moving: Face = {
         },
       });
     });
+    // Without the register on its stand, the way to face the apparatus again is here.
+    if (s.nav) panel.button('recentre', 18, 190, 264, 36, { r: 10, paint: () => label(p, s.recentre, 150, 208, 14, C.white, 650) });
   },
 };
 
 /** Follows a student who has walked away. */
 export const wayBack: Face = {
   size: () => [220, 64],
-  key: () => 0,
-  paint(panel) {
-    strong(panel, 'recentre', 'Back to the bench', 8, 8, 204, 48);
+  key: (s) => s.nav ? 1 : 0,
+  paint(panel, s) {
+    strong(panel, 'recentre', s.nav ? 'Back to the slides' : 'Back to the bench', 8, 8, 204, 48);
   },
 };
 
@@ -162,7 +189,23 @@ export const touchCard: Face = {
   size: (s) => {
     const c = s.card;
     if (!c) return null;
-    return c.kind === 'welcome' ? [330, 232] : c.kind === 'keypad' ? [c.lens ? 262 : 232, 216] : c.kind === 'choice' ? [340, c.picked === null ? 190 : 252] : [370, 268];
+    switch (c.kind) {
+      case 'welcome':
+        return [330, 272];
+      case 'keypad':
+        return [c.lens ? 262 : 232, 216];
+      case 'choice': {
+        const q = ruler.lines(c.question, 13.6, 300, 650);
+        const why = c.picked === null ? 0 : Math.max(50, 30 + ruler.lines(c.explain, 8.6, 196) * 11.2);
+        return [340, Math.round(46 + q * 13.6 * 1.24 - 6 + c.options.length * 37 + 6 + why)];
+      }
+      case 'result':
+        return [370, 268];
+      case 'compare':
+        return [380, 262];
+      case 'ideas':
+        return [380, 300];
+    }
   },
   key: (s) => [s.card, s.canRedo, s.redo],
   paint(panel, s) {
@@ -170,6 +213,8 @@ export const touchCard: Face = {
     if (c.kind === 'welcome') welcome(panel, c);
     else if (c.kind === 'keypad') keypad(panel, c, s);
     else if (c.kind === 'choice') choice(panel, c);
+    else if (c.kind === 'compare') compare(panel, c);
+    else if (c.kind === 'ideas') ideas(panel, c);
     else result(panel, c);
   },
 };
@@ -183,13 +228,81 @@ function welcome(panel: Panel, c: Welcome) {
   p.text(c.kicker, 20, 29, 8.6, { color: C.marigold, weight: 600 });
   p.text(c.title, 20, 53, 21, { weight: 700 });
   p.text(c.text, 20, 76, 9.8, { color: '#dfe9e4', width: 160, lead: 1.36 });
-  slope(p, 196, 66, 114, 96);
+  if (c.picture === 'slope') slope(p, 196, 66, 114, 96);
+  else race(p, 196, 62, 114, 102);
   c.facts.forEach(([n, w], i) => {
     const x = 20 + i * 52;
     const a = p.text(n, x, 160, 18, { weight: 700 }) && p.measure(n, 18, 700);
     p.text(w, x + a + 3, 160, 8.6, { color: C.soft, weight: 500 });
   });
   strong(panel, 'begin', c.next, 20, 180, 290, 36);
+  quiet(panel, c.other, 20, 226, 290, 30);
+}
+function quiet(panel: Panel, [id, text]: [string, string], x: number, y: number, w: number, h: number) {
+  panel.button(id, x, y, w, h, { fill: C.ink3, r: 8, paint: () => label(panel.pen, text, x + w / 2, y + h / 2, h * 0.37, C.white, 600) });
+}
+
+/** Five slides seen from above, with the balls part of the way down. */
+function race(p: Pen, x: number, y: number, w: number, h: number) {
+  p.box(x, y, w, h, 7, 'rgba(0,0,0,.22)');
+  const tones = ['#e4e3de', '#d9b27c', '#54807a', '#9a6a34', '#8d8175'];
+  const at = [0.8, 0.68, 0.55, 0.42, 0.28];
+  const lane = (w - 24) / 5;
+  tones.forEach((t, i) => {
+    const cx = x + 12 + lane * (i + 0.5);
+    p.box(cx - lane * 0.38, y + 11, lane * 0.76, h - 22, 3, t);
+    p.line([[cx, y + 15], [cx, y + 11 + (h - 22) * at[i] - 7]], 'rgba(13,35,38,.35)', 1.2);
+    p.disc(cx, y + 11 + (h - 22) * at[i], 5.4, C.marigold, C.ink, 1);
+  });
+}
+
+/** The five values and times side by side. */
+function compare(panel: Panel, c: Compare) {
+  const p = panel.pen;
+  p.text(c.title, 20, 32, 17, { weight: 700 });
+  const longest = Math.max(...c.rows.map((r) => r.time));
+  const most = Math.max(...c.rows.map((r) => r.value));
+  p.text(c.cols[0], 20, 52, 8.6, { color: C.soft, weight: 500 });
+  p.text(c.cols[1], 128, 52, 8.6, { color: C.soft, weight: 500 });
+  p.text(c.cols[2], 246, 52, 8.6, { color: C.soft, weight: 500 });
+  c.rows.forEach((r, i) => {
+    const y = 60 + i * 29;
+    p.box(14, y, 352, 25, 6, i % 2 ? 'rgba(255,255,255,.035)' : 'rgba(255,255,255,.075)');
+    p.text(r.name, 20, y + 16.4, 10.6, { weight: 600 });
+    const bar = (x: number, w: number, part: number, text: string, color: string) => {
+      p.box(x, y + 7.5, w, 10, 5, 'rgba(0,0,0,.3)');
+      p.box(x, y + 7.5, Math.max(10, w * part), 10, 5, color);
+      p.text(text, x + w + 6, y + 16.6, 11, { weight: 700 });
+    };
+    bar(128, 74, r.value / most, r.value.toFixed(2), C.coral);
+    bar(246, 74, r.time / longest, `${r.time.toFixed(2)} s`, C.mint);
+  });
+  quiet(panel, ['again:race', c.again], 14, 214, 118, 36);
+  strong(panel, 'next', c.next, 142, 214, 224, 36);
+}
+
+/** How the Final Quiz went, one line for each idea. */
+function ideas(panel: Panel, c: Ideas) {
+  const p = panel.pen;
+  p.text(c.kicker, 20, 28, 8.6, { color: C.marigold, weight: 600 });
+  p.text(c.title, 20, 50, 18, { weight: 700 });
+  p.text(c.summary, 20, 65, 8.8, { color: '#dfe9e4', width: 236, lead: 1.32 });
+  ring(p, 322, 50, 32, c.score / c.of);
+  p.text(String(c.score), 322, 55, 25, { align: 'center', weight: 750 });
+  p.text(`out of ${c.of}`, 322, 66, 7.4, { align: 'center', color: C.soft, weight: 500 });
+  c.ideas.forEach((d, i) => {
+    const y = 94 + i * 29;
+    p.box(14, y, 352, 25, 6, 'rgba(255,255,255,.06)');
+    p.disc(28, y + 12.5, 7.4, d.right ? C.mint : C.coral);
+    if (d.right) p.line([[24.6, y + 12.8], [27, y + 15.3], [31.6, y + 9.8]], C.ink, 1.5);
+    else p.line([[28, y + 8.9], [28, y + 12.9]], C.ink, 1.6), p.disc(28, y + 15.9, 0.95, C.ink);
+    p.text(d.name, 42, y + 16.2, 10.4, { weight: 650 });
+    let size = 9;
+    while (p.measure(d.note, size, 500) > 168) size -= 0.2;
+    p.text(d.note, 358, y + 16, size, { align: 'right', color: d.right ? C.mint : '#ffb7a4', weight: 500 });
+  });
+  quiet(panel, c.other, 14, 250, 166, 36);
+  strong(panel, 'next', c.next, 190, 250, 176, 36);
 }
 
 /** The idea of the whole practical in one drawing. */
@@ -284,7 +397,7 @@ function choice(panel: Panel, c: Choice) {
       if (good) p.line([[31, y + 15.4], [34.2, y + 18.6], [40, y + 11.8]], C.ink, 1.7);
       else if (bad) (p.line([[32, y + 11.6], [39, y + 18.4]], C.ink, 1.7), p.line([[39, y + 11.6], [32, y + 18.4]], C.ink, 1.7));
       else p.disc(35.5, y + 15, 4.4, null, tint, 1);
-      p.text(o, 50, y + 18.6, 10.6, { weight: 600, color: good || bad ? C.ink : done ? '#8fa8a5' : C.white });
+      p.text(o, 50, y + 18.6, Math.min(10.6, (10.6 * 262) / p.measure(o, 10.6, 600)), { weight: 600, color: good || bad ? C.ink : done ? '#8fa8a5' : C.white });
     };
     if (done) {
       p.box(20, y, 300, h, 7, good ? C.mint : bad ? C.coral : 'rgba(255,255,255,.05)');

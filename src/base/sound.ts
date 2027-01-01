@@ -2,6 +2,8 @@
 let ctx: AudioContext | null = null;
 let out: GainNode | null = null;
 let noise: AudioBuffer | null = null;
+let roll: { g: GainNode; f: BiquadFilterNode } | null = null;
+let rolled = 0;
 
 /** Browsers allow sound only after a press, so this is called from one. */
 export function wakeSound() {
@@ -119,9 +121,41 @@ export const sound = {
     burst(0.06, 260, 0.13, { q: 0.7 });
     burst(0.05, 1500, 0.025, { delay: 0.018 });
   },
+  /** A shoe that slips. */
+  skid: () => burst(0.5, 2100, 0.1, { attack: 0.08, to: 900, q: 2.2, delay: 0.5 }),
   turn: () => burst(0.07, 520, 0.06, { attack: 0.02, to: 900 }),
   /** A pen on paper. */
   write: () => [0, 0.09, 0.17, 0.27].forEach((d, i) => burst(0.07, 4200 + (i % 2) * 900, 0.05, { delay: d, attack: 0.015, q: 1.4 })),
+  /** The brass gate drops and lets the balls go. */
+  gate: () => {
+    burst(0.09, 900, 0.34, { to: 300 });
+    for (const [f, a, d] of [[1480, 0.05, 0.4], [2610, 0.03, 0.3]]) tone(f, d, a);
+  },
+  /** A ball is home. Earlier ones ring higher. */
+  home: (n: number) => bar([880, 784, 659, 587, 523][n] ?? 523, 0.17),
+  /** Balls rolling: 0 is silence. Call it every frame. */
+  rumble: (k: number) => {
+    const c = live();
+    if (!c || (!roll && k <= 0)) return;
+    if (!roll) {
+      burst(0.01, 200, 0.0001);
+      const src = c.createBufferSource();
+      src.buffer = noise;
+      src.loop = true;
+      const f = c.createBiquadFilter();
+      f.type = 'lowpass';
+      f.frequency.value = 260;
+      const g = c.createGain();
+      g.gain.value = 0;
+      src.connect(f).connect(g).connect(out!);
+      src.start();
+      roll = { g, f };
+    }
+    if (Math.abs(k - rolled) < 0.004 && k > 0) return;
+    rolled = k;
+    roll.g.gain.setTargetAtTime(k * 0.55, c.currentTime, 0.05);
+    roll.f.frequency.setTargetAtTime(180 + k * 420, c.currentTime, 0.05);
+  },
   good: () => (bar(587, 0.15), bar(880, 0.15, 0.1)),
   oops: () => (bar(392, 0.11), bar(349, 0.11, 0.13)),
   done: () => [523, 659, 784, 1047].forEach((f, i) => bar(f, 0.15, i * 0.11)),
