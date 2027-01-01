@@ -158,7 +158,7 @@
  "unload": {
   "text": "Take the weight off. This reading needs less load on the block.",
   "phonemes": "tˈAk ðə wˈAt ˈɒf. ðˌɪs ɹˈiːdɪŋ nˈiːdz lˈɛs lˈQd ˌɒn ðə blˈɒk.",
-  "seconds": 4.73,
+  "seconds": 4.71,
   "speed": 0.92,
   "mew": null,
   "heard": "Take the weight off. This reading needs less load on the block.",
@@ -278,14 +278,17 @@
  "read": {
   "text": "Read the height h. Find where the red line meets the scale, and type it in.",
   "phonemes": "ɹˈiːd ðə hˈIt ˈAʧ fˈInd wˌɛː ðə ɹˈɛd lˈIn mˈiːts ðə skˈAl, and tˈIp ɪt ˈɪn.",
-  "seconds": 5.2,
-  "speed": 0.95,
+  "seconds": 5.45,
+  "speed": 0.87,
   "mew": null,
-  "heard": "Read the height h, find where the red line meets the scale and type it in.",
-  "same": true,
+  "heard": "Read the height age, find where the red line meets the scale and type it in.",
+  "same": false,
   "tried": [
    "Read the height age, find where the red line meets the scale and type it in.",
-   "Read the height h, find where the red line meets the scale and type it in."
+   "Read the height age, find where the red line meets the scale and type it in.",
+   "Read the height age, find where the red line meets the scale and type it in.",
+   "Read the height age, find where the red line meets the scale and type it in.",
+   "Read the height age, find where the red line meets the scale and type it in."
   ]
  },
  "read.short": {
@@ -302,15 +305,17 @@
  },
  "mu": {
   "text": "Now work out {mu}. Divide h by fifty, and give your answer to two decimal places.",
-  "phonemes": "nˈW wˈɜːk ˈWt mjˈuː. dɪvˈId ˈAʧ bI fˈɪfti, and ɡˈɪv jɔː ˈɑːnsə tə tˈuː dˈɛsɪmᵊl plˈAsɪz.",
-  "seconds": 6.05,
-  "speed": 0.98,
-  "mew": null,
+  "phonemes": "nˈW wˈɜːk ˈWt mjˈu. dɪvˈId ˈAʧ bI fˈɪfti, and ɡˈɪv jɔː ˈɑːnsə tə tˈuː dˈɛsɪmᵊl plˈAsɪz.",
+  "seconds": 6.41,
+  "speed": 0.92,
+  "mew": "mjˈu",
   "heard": "Now work out mu. Divide h by 50 and give your answer to two decimal places.",
   "same": true,
   "tried": [
-   "Now work out new. Divide h by 50 and give your answer to two decimal places.",
    "Now work out mule. Divide h by 50 and give your answer to two decimal places.",
+   "Now work out mule. Divide h by 50 and give your answer to two decimal places.",
+   "Now work out mule. Divide h by 50 and give your answer to two decimal places.",
+   "Now work out new. Divide h by 50 and give your answer to two decimal places.",
    "Now work out mule. Divide h by 50 and give your answer to two decimal places.",
    "Now work out mu. Divide h by 50 and give your answer to two decimal places."
   ]
@@ -321,16 +326,16 @@
   "seconds": 2.44,
   "speed": 0.92,
   "mew": null,
-  "heard": "Now divide h by 50.",
+  "heard": "Now divide H by 50.",
   "same": true,
   "tried": [
-   "Now divide h by 50."
+   "Now divide H by 50."
   ]
  },
  "mean": {
   "text": "All six readings are done. Now find the mean. Average the first five values of {mu}.",
   "phonemes": "ˈɔːl sˈɪks ɹˈiːdɪŋz ɑː dˈʌn. nˈW fˈInd ðə mˈiːn. ˈavəɹɪʤ ðə fˈɜːst fˈIv vˈaljuːz ɒv mjˈuː.",
-  "seconds": 6.36,
+  "seconds": 6.38,
   "speed": 0.92,
   "mew": null,
   "heard": "All six readings are done. Now find the mean. Average the first five values of mu.",
@@ -357,22 +362,21 @@
   "seconds": 8.35,
   "speed": 0.92,
   "mew": null,
-  "heard": "Almost, but check the setup. The surface or the load does not match this reading. Lower the plane and set it up again.",
+  "heard": "Almost but check the setup. The surface or the load does not match this reading. Lower the plane and set it up again.",
   "same": true,
   "tried": [
-   "Almost, but check the setup. The surface or the load does not match this reading. Lower the plane and set it up again."
+   "Almost but check the setup. The surface or the load does not match this reading. Lower the plane and set it up again."
   ]
  },
  "past": {
   "text": "The plane has moved on from where the block slipped. Lower it, and try once more.",
   "phonemes": "ðə plˈAn haz mˈuːvd ˌɒn fɹɒm wˌɛː ðə blˈɒk slˈɪpt. lˈQəɹ ɪt, and tɹˈI wˈʌns mˈɔː.",
-  "seconds": 5.01,
-  "speed": 0.95,
+  "seconds": 5.11,
+  "speed": 0.92,
   "mew": null,
   "heard": "The plane has moved on from where the block slipped. Lower it and try once more.",
   "same": true,
   "tried": [
-   "The plane has moved on from where the block slipped. Learn it and try once more.",
    "The plane has moved on from where the block slipped. Lower it and try once more."
   ]
  },
@@ -391,7 +395,7 @@
  "muAgain": {
   "text": "Not quite. Try again. Here is a tip: double h, then divide by one hundred.",
   "phonemes": "nˌɒt kwˈIt. tɹˈI əɡˈɛn. hˈɪə ɪz ɐ tˈɪp: dˈʌbᵊl ˈAʧ, ðˈɛn dɪvˈId bI wˈʌn hˈʌndɹəd.",
-  "seconds": 6.67,
+  "seconds": 6.68,
   "speed": 0.92,
   "mew": null,
   "heard": "Not quite. Try again. Here is a tip, double H, then divide by 100.",
@@ -415,7 +419,7 @@
  "meanAgain": {
   "text": "Not quite. Try again. Divide the sum of the five values by five.",
   "phonemes": "nˌɒt kwˈIt. tɹˈI əɡˈɛn. dɪvˈId ðə sˈʌm ɒv ðə fˈIv vˈaljuːz bI fˈIv.",
-  "seconds": 5.88,
+  "seconds": 5.89,
   "speed": 0.92,
   "mew": null,
   "heard": "Not quite. Try again. Divide the sum of the five values by five.",
@@ -463,16 +467,14 @@
  "question1": {
   "text": "Question one. You added fifty grams, and then one hundred grams, to the block. What happened to {mu}?",
   "phonemes": "kwˈɛsʧᵊn wˈʌn. jˌuː ˈadɪd fˈɪfti ɡɹˈamz, and ðˈɛn wˈʌn hˈʌndɹəd ɡɹˈamz, tə ðə blˈɒk. wˌɒt hˈapᵊnd tə mjˈuː?",
-  "seconds": 7.02,
-  "speed": 0.98,
+  "seconds": 7.09,
+  "speed": 0.95,
   "mew": null,
-  "heard": "Question 1. You added 50 grams and then 100 grams to the block. What happened to mu?",
+  "heard": "Question 1. You added 50 grams and then 100 grams to the block. What happened to Mu?",
   "same": true,
   "tried": [
    "Question 1. You added 50 grams and then 100 grams to the block. What happened to mule?",
-   "Question 1. You added 50 grams and then 100 grams to the block. What happened to mule?",
-   "Question 1. You added 50 grams and then 100 grams to the block. What happened to MuL?",
-   "Question 1. You added 50 grams and then 100 grams to the block. What happened to mu?"
+   "Question 1. You added 50 grams and then 100 grams to the block. What happened to Mu?"
   ]
  },
  "question2": {
@@ -490,7 +492,7 @@
  "question3": {
   "text": "Question three. When the block just begins to slip, limiting friction is equal to which force?",
   "phonemes": "kwˈɛsʧᵊn θɹˈiː. wˌɛn ðə blˈɒk ʤˈʌst bɪɡˈɪnz tə slˈɪp, lˈɪmɪtɪŋ fɹˈɪkʃᵊn ɪz ˈiːkwᵊl tə wˌɪʧ fˈɔːs?",
-  "seconds": 6.47,
+  "seconds": 6.48,
   "speed": 0.92,
   "mew": null,
   "heard": "Question 3. When the block just begins to slip, limiting friction is equal to which force?",
@@ -505,26 +507,22 @@
   "seconds": 8.77,
   "speed": 0.92,
   "mew": null,
-  "heard": "Correct. Load raises the normal reaction and the limiting friction in the same proportion, so their ratio does not change.",
+  "heard": "Correct! Load raises the normal reaction and the limiting friction in the same proportion, so their ratio does not change.",
   "same": true,
   "tried": [
-   "Correct. Load raises the normal reaction and the limiting friction in the same proportion, so their ratio does not change."
+   "Correct! Load raises the normal reaction and the limiting friction in the same proportion, so their ratio does not change."
   ]
  },
  "wrong1": {
-  "text": "Not this one. Load raises the normal reaction and the limiting friction in the same proportion, so their ratio does not change.",
-  "phonemes": "nˈɒt ðɪs wˈʌn. lˈQd ɹˈAzɪz ðə nˈɔːmᵊl ɹɪˈakʃᵊn and ðə lˈɪmɪtɪŋ fɹˈɪkʃᵊn ɪn ðə sˈAm pɹəpˈɔːʃᵊn, sˌQ ðɛː ɹˈAʃɪQ dˈʌz nˌɒt ʧˈAnʤ.",
-  "seconds": 9.06,
-  "speed": 0.87,
+  "text": "Not quite. Load raises the normal reaction and the limiting friction in the same proportion, so their ratio does not change.",
+  "phonemes": "nˌɒt kwˈIt. lˈQd ɹˈAzɪz ðə nˈɔːmᵊl ɹɪˈakʃᵊn and ðə lˈɪmɪtɪŋ fɹˈɪkʃᵊn ɪn ðə sˈAm pɹəpˈɔːʃᵊn, sˌQ ðɛː ɹˈAʃɪQ dˈʌz nˌɒt ʧˈAnʤ.",
+  "seconds": 8.91,
+  "speed": 0.92,
   "mew": null,
-  "heard": "Note this one, load raises the normal reaction and the limiting friction in the same proportion, so their ratio does not change.",
-  "same": false,
+  "heard": "Not quite. Load raises the normal reaction and the limiting friction in the same proportion, so their ratio does not change.",
+  "same": true,
   "tried": [
-   "Note this one, load raises the normal reaction and the limiting friction in the same proportion, so their ratio does not change.",
-   "Note this one, load raises the normal reaction and the limiting friction in the same proportion, so their ratio does not change.",
-   "Note this one, load raises the normal reaction and the limiting friction in the same proportion, so their ratio does not change.",
-   "Note this one, load raises the normal reaction and the limiting friction in the same proportion, so their ratio does not change.",
-   "Note this one, load raises the normal reaction and the limiting friction in the same proportion, so their ratio does not change."
+   "Not quite. Load raises the normal reaction and the limiting friction in the same proportion, so their ratio does not change."
   ]
  },
  "right2": {
@@ -540,15 +538,15 @@
   ]
  },
  "wrong2": {
-  "text": "Not this one. The rougher surface needed a steeper plane before the block slipped, so it was the sandpaper.",
-  "phonemes": "nˈɒt ðɪs wˈʌn. ðə ɹˈʌfə sˈɜːfɪs nˈiːdɪd ɐ stˈiːpə plˈAn bɪfˈɔː ðə blˈɒk slˈɪpt, sˌQ ɪt wɒz ðə sˈandpˌApə.",
-  "seconds": 7.17,
+  "text": "Not quite. The rougher surface needed a steeper plane before the block slipped, so it was the sandpaper.",
+  "phonemes": "nˌɒt kwˈIt. ðə ɹˈʌfə sˈɜːfɪs nˈiːdɪd ɐ stˈiːpə plˈAn bɪfˈɔː ðə blˈɒk slˈɪpt, sˌQ ɪt wɒz ðə sˈandpˌApə.",
+  "seconds": 7.03,
   "speed": 0.92,
   "mew": null,
-  "heard": "Not this one, the rougher surface needed a steeper plane before the block slipped, so it was the sandpaper.",
+  "heard": "Not quite. The rougher surface needed a steeper plane before the block slipped, so it was the sandpaper.",
   "same": true,
   "tried": [
-   "Not this one, the rougher surface needed a steeper plane before the block slipped, so it was the sandpaper."
+   "Not quite. The rougher surface needed a steeper plane before the block slipped, so it was the sandpaper."
   ]
  },
  "right3": {
@@ -557,28 +555,28 @@
   "seconds": 9.84,
   "speed": 0.92,
   "mew": null,
-  "heard": "Correct. At that angle, the part of the weight along the plane has just reached the limiting friction. That is why mu equals tan theta.",
+  "heard": "Correct! At that angle, the part of the weight along the plane has just reached the limiting friction. That is why mu equals tan theta.",
   "same": true,
   "tried": [
-   "Correct. At that angle, the part of the weight along the plane has just reached the limiting friction. That is why mu equals tan theta."
+   "Correct! At that angle, the part of the weight along the plane has just reached the limiting friction. That is why mu equals tan theta."
   ]
  },
  "wrong3": {
-  "text": "Not this one. At that angle, the part of the weight along the plane has just reached the limiting friction. That is why {mu} equals tan {theta}.",
-  "phonemes": "nˈɒt ðɪs wˈʌn. ˌat ðˈat ˈaŋɡᵊl, ðə pˈɑːt ɒv ðə wˈAt əlˈɒŋ ðə plˈAn haz ʤˈʌst ɹˈiːʧt ðə lˈɪmɪtɪŋ fɹˈɪkʃᵊn. ðˈat ɪz wˌI mjˈuː ˈiːkwᵊlz tˈan θˈiːtə.",
-  "seconds": 10.12,
+  "text": "Not quite. At that angle, the part of the weight along the plane has just reached the limiting friction. That is why {mu} equals tan {theta}.",
+  "phonemes": "nˌɒt kwˈIt. ˌat ðˈat ˈaŋɡᵊl, ðə pˈɑːt ɒv ðə wˈAt əlˈɒŋ ðə plˈAn haz ʤˈʌst ɹˈiːʧt ðə lˈɪmɪtɪŋ fɹˈɪkʃᵊn. ðˈat ɪz wˌI mjˈuː ˈiːkwᵊlz tˈan θˈiːtə.",
+  "seconds": 9.97,
   "speed": 0.92,
   "mew": null,
-  "heard": "Not this one. At that angle, the part of the weight along the plane has just reached the limiting friction. That is why mu equals tan theta.",
+  "heard": "Not quite. At that angle, the part of the weight along the plane has just reached the limiting friction. That is why mu equals tan theta.",
   "same": true,
   "tried": [
-   "Not this one. At that angle, the part of the weight along the plane has just reached the limiting friction. That is why mu equals tan theta."
+   "Not quite. At that angle, the part of the weight along the plane has just reached the limiting friction. That is why mu equals tan theta."
   ]
  },
  "result.superb": {
   "text": "Practical complete. Superb measuring! Your mean is very close to the true value.",
   "phonemes": "pɹˈaktɪkᵊl kəmplˈiːt. suːpˈɜːb mˈɛʒəɹɪŋ! jˌɔː mˈiːn ɪz vˈɛɹi klˈQs tə ðə tɹˈuː vˈaljuː.",
-  "seconds": 6.6,
+  "seconds": 6.58,
   "speed": 0.92,
   "mew": null,
   "heard": "Practical complete. Superb measuring. Your mean is very close to the true value.",
@@ -602,7 +600,7 @@
  "result.start": {
   "text": "Practical complete. That is a good start. Next time, raise the plane more slowly, and you will come closer to the true value.",
   "phonemes": "pɹˈaktɪkᵊl kəmplˈiːt. ðˈat ɪz ɐ ɡˈʊd stˈɑːt. nˈɛkst tˈIm, ɹˈAz ðə plˈAn mˈɔː slˈQli, and juː wɪl kˈʌm klˈQsə tə ðə tɹˈuː vˈaljuː.",
-  "seconds": 8.93,
+  "seconds": 8.92,
   "speed": 0.92,
   "mew": null,
   "heard": "Practical complete. That is a good start. Next time, raise the plane more slowly and you will come closer to the true value.",
