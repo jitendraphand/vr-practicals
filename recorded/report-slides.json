@@ -1801,7 +1801,7 @@
    ],
    [
     "slide",
-    1.34
+    1.36
    ],
    [
     "for",
@@ -1821,7 +1821,7 @@
    ],
    [
     "to",
-    3.48
+    3.46
    ],
    [
     "its",
@@ -1833,7 +1833,7 @@
    ],
    [
     "time?",
-    4.32
+    4.3
    ]
   ]
  },
@@ -2778,16 +2778,16 @@
   ]
  },
  "case3": {
-  "text": "Case three: The Numbers. Slide A has friction value zero point two and Slide B has zero point eight. The same ball starts from the same height on each. Which ball takes longer to reach the bottom?",
+  "text": "Case three: The Numbers. Slide A has friction value zero point zero five and Slide B has zero point two. The same ball starts from the same height on each. Which ball takes longer to reach the bottom?",
   "voice": "hf_alpha",
-  "phonemes": "kˈAs θɹˈiː: ðə nˈʌmbəz. slˈId ˈA haz fɹˈɪkʃᵊn vˈaljuː zˈɪəɹQ pˈYnt tˈuː and slˈId bˈiː haz zˈɪəɹQ pˈYnt ˈAt. ðə sˈAm bˈɔːl stˈɑːts fɹɒm ðə sˈAm hˈIt ˌɒn ˈiːʧ. wˌɪʧ bˈɔːl tˈAks lˈɒŋɡə tə ɹˈiːʧ ðə bˈɒtəm?",
-  "seconds": 13.97,
+  "phonemes": "kˈAs θɹˈiː: ðə nˈʌmbəz. slˈId ˈA haz fɹˈɪkʃᵊn vˈaljuː zˈɪəɹQ pˈYnt zˈɪəɹQ fˈIv and slˈId bˈiː haz zˈɪəɹQ pˈYnt tˈuː. ðə sˈAm bˈɔːl stˈɑːts fɹɒm ðə sˈAm hˈIt ˌɒn ˈiːʧ. wˌɪʧ bˈɔːl tˈAks lˈɒŋɡə tə ɹˈiːʧ ðə bˈɒtəm?",
+  "seconds": 14.64,
   "speed": 0.92,
   "mew": null,
-  "heard": "Case 3, the numbers. Slide A has friction value 0.2 and Slide B has 0.8. The same ball starts from the same height on each. Which ball takes longer to reach the bottom?",
+  "heard": "Case 3, the numbers. Slide a has friction value 0.05 and slide b has 0.2. The same ball starts from the same height on each. Which ball takes longer to reach the bottom?",
   "same": true,
   "tried": [
-   "Case 3, the numbers. Slide A has friction value 0.2 and Slide B has 0.8. The same ball starts from the same height on each. Which ball takes longer to reach the bottom?"
+   "Case 3, the numbers. Slide a has friction value 0.05 and slide b has 0.2. The same ball starts from the same height on each. Which ball takes longer to reach the bottom?"
   ],
   "times": [
    [
@@ -2796,139 +2796,139 @@
    ],
    [
     "3,",
-    0.32
+    0.36
    ],
    [
     "the",
-    0.94
+    0.96
    ],
    [
     "numbers.",
-    0.94
+    0.96
    ],
    [
     "Slide",
-    2.26
+    2.32
    ],
    [
-    "A",
-    2.26
+    "a",
+    2.32
    ],
    [
     "has",
-    2.58
+    2.62
    ],
    [
     "friction",
-    2.8
+    2.84
    ],
    [
     "value",
-    3.2
+    3.24
    ],
    [
     "0",
-    3.76
+    3.72
    ],
    [
-    ".2",
-    4.26
+    ".05",
+    4.3
    ],
    [
     "and",
-    4.88
+    5.28
    ],
    [
-    "Slide",
-    5.36
+    "slide",
+    5.96
    ],
    [
-    "B",
-    5.7
+    "b",
+    6.26
    ],
    [
     "has",
-    5.98
+    6.56
    ],
    [
     "0",
-    6.22
+    6.82
    ],
    [
-    ".8.",
-    6.68
+    ".2.",
+    7.28
    ],
    [
     "The",
-    7.74
+    8.32
    ],
    [
     "same",
-    7.84
+    8.46
    ],
    [
     "ball",
-    8.18
+    8.78
    ],
    [
     "starts",
-    8.48
+    9.08
    ],
    [
     "from",
-    8.86
+    9.46
    ],
    [
     "the",
-    9.12
+    9.72
    ],
    [
     "same",
-    9.28
+    9.88
    ],
    [
     "height",
-    9.52
-   ],
-   [
-    "on",
-    9.82
-   ],
-   [
-    "each.",
     10.12
    ],
    [
+    "on",
+    10.42
+   ],
+   [
+    "each.",
+    10.72
+   ],
+   [
     "Which",
-    11.02
+    11.7
    ],
    [
     "ball",
-    11.28
+    11.92
    ],
    [
     "takes",
-    11.66
+    12.3
    ],
    [
     "longer",
-    12.0
+    12.66
    ],
    [
     "to",
-    12.5
+    13.16
    ],
    [
     "reach",
-    12.9
+    13.54
    ],
    [
     "the",
-    13.08
+    13.76
    ],
    [
     "bottom?",
-    13.32
+    13.98
    ]
   ]
  },
@@ -3154,7 +3154,7 @@
   "text": "Case four: The Icy Step. Why is it so easy to slip on ice or a polished floor?",
   "voice": "hf_alpha",
   "phonemes": "kˈAs fˈɔː: ði ˈIsi stˈɛp. wˌI ɪz ɪt sˌQ ˈiːzi tə slˈɪp ˌɒn ˈIs ɔː ɐ pˈɒlɪʃt flˈɔː?",
-  "seconds": 6.03,
+  "seconds": 6.02,
   "speed": 0.87,
   "mew": null,
   "heard": "Gaze for the icy step. Why is it so easy to slip on ice or a polished floor?",
@@ -3177,7 +3177,7 @@
    ],
    [
     "the",
-    0.82
+    0.8
    ],
    [
     "icy",
@@ -3209,7 +3209,7 @@
    ],
    [
     "to",
-    3.74
+    3.72
    ],
    [
     "slip",
@@ -3229,7 +3229,7 @@
    ],
    [
     "a",
-    5.24
+    5.26
    ],
    [
     "polished",
