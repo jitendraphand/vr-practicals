@@ -26,25 +26,30 @@ pipes = {k: KPipeline(lang_code=k, repo_id='hexgrad/Kokoro-82M') for k in 'ab'}
 
 # Said again in these ways, in turn, until the second model hears every word of the script.
 SPEEDS = [SPEED, 0.95, 0.9, 0.98, 0.87]
+BALL = [None, 'bˈɔl', 'bˈɒːl', 'bˈɑːl']
 MEW = [None, 'mjˈu', 'mjˈuːʰ', 'mjuː']
 # The moment of the slip cannot wait for a slow sentence.
 QUICK = {'slipped': 1.06, 'race2': 0.9}
 # Words that this voice blurs when they are left to the dictionary.
-CLEAR = {'b': {'Lower it': '[Lower](/lˈQəɹ/) it'}, 'a': {}}
+CLEAR = {'b': {'Lower it': '[Lower](/lˈQəɹ/) it', 'What stopped it': 'What [stopped](/stˈɒpt/) [it](/ˈɪt/)'}, 'a': {}}
 
 
-def speak(text, voice=VOICE, speed=SPEED, mew=None):
+def speak(text, voice=VOICE, speed=SPEED, mew=None, ball=None):
     accent = 'b' if voice[0] in 'bh' else 'a'
     for k, v in (SAY[accent] | ({'{mu}': f'[mew](/{mew}/)'} if mew else {}) | CLEAR[accent]).items():
         text = text.replace(k, v)
+    if ball:
+        text = re.sub(r'\b([Bb]all)\b(?!\')', lambda m: f'[{m[1]}](/{ball}/)', text)
+        text = re.sub(r'\bballs\b', f'[balls](/{ball}z/)', text)
     # A breath between sentences keeps a soft voice easy to follow.
     parts = re.split(r'(?<=[.!?])\s+', text)
     out, heard = [np.zeros(int(RATE * 0.04))], []
     for i, p in enumerate(parts):
         for r in pipes[accent](p, voice=voice, speed=speed):
             a = r.audio.numpy()
-            loud = np.flatnonzero(np.abs(a) > 0.004)
-            a = a[max(0, loud[0] - 480) : loud[-1] + 2400] if len(loud) else a
+            loud = np.flatnonzero(np.abs(a) > 0.002)
+            # The breath of a K or a P comes before the voice, so a little quiet is kept in front.
+            a = a[max(0, loud[0] - 1200) : loud[-1] + 2400] if len(loud) else a
             n = min(240, len(a) // 4)
             a[:n] *= np.linspace(0, 1, n)
             a[-n:] *= np.linspace(1, 0, n)
@@ -75,6 +80,9 @@ def words(t):
     t = t.replace('0.2', 'zero point two').replace('0.8', 'zero point eight').replace('’', "'")
     t = re.sub(r"[^a-z0-9' ]", ' ', t)
     out = ' '.join(ONES.get(w, w) for w in t.split())
+    # Words that sound the same are the same to a listener.
+    for a, b in {'brake': 'break', 'pull back': 'pullback', "ball's": 'balls', 'write': 'right'}.items():
+        out = out.replace(a, b)
     return out.replace('setup', 'set up').split()
 
 
@@ -99,10 +107,10 @@ for name, text in lines.items():
     plain = text
     for k, v in PLAIN.items():
         plain = plain.replace(k, v)
-    takes = [(QUICK.get(name, s) + (s - SPEED if name in QUICK else 0), m) for m in (MEW if '{mu}' in text else [None]) for s in SPEEDS]
+    takes = [(QUICK.get(name, s) + (s - SPEED if name in QUICK else 0), m, b) for m in (MEW if '{mu}' in text else [None]) for b in (BALL if 'ball' in text else [None]) for s in SPEEDS]
     tried = []
-    for speed, mew in takes:
-        audio, phonemes = speak(text, speed=speed, mew=mew)
+    for speed, mew, ball in takes:
+        audio, phonemes = speak(text, speed=speed, mew=mew, ball=ball)
         save(name, audio)
         heard, times = listen(name)
         tried.append(heard)
