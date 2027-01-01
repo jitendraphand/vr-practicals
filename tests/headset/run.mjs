@@ -133,9 +133,9 @@ const inHeadset = async (kind, seed) => {
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => (m.type() === 'error' ? errors.push(m.text()) : process.env.VERBOSE && console.log(`     ${m.text()}`)));
   await page.goto(`${base}?emulate=1&seed=${seed}`);
-  await page.waitForSelector('body.ready');
+  await page.waitForSelector('body.ready', { timeout: 90000 });
   await page.click('#enter');
-  await page.waitForSelector('body.in-vr');
+  await page.waitForSelector('body.in-vr', { timeout: 90000 });
   await page.exposeFunction('snap', async (n) => out && page.screenshot({ path: `${out}/${kind}-${n}.png` }));
   const result = await page.evaluate(
     async ([robotSrc, performSrc, kind]) => {
@@ -263,9 +263,9 @@ const walking = async (seed) => {
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   await page.goto(`${base}?emulate=1&seed=${seed}`);
-  await page.waitForSelector('body.ready');
+  await page.waitForSelector('body.ready', { timeout: 90000 });
   await page.click('#enter');
-  await page.waitForSelector('body.in-vr');
+  await page.waitForSelector('body.in-vr', { timeout: 90000 });
   await page.exposeFunction('snap', async (n) => out && page.screenshot({ path: `${out}/walk-${n}.png` }));
   const result = await page.evaluate(
     async ([robotSrc]) => {
@@ -430,7 +430,7 @@ const onPhone = async (seed) => {
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => (m.type() === 'error' ? errors.push(m.text()) : process.env.VERBOSE && console.log(`     ${m.text()}`)));
   await page.goto(`${base}?test=1&seed=${seed}`);
-  await page.waitForSelector('body.ready');
+  await page.waitForSelector('body.ready', { timeout: 90000 });
   await page.exposeFunction('snap', async (n) => out && page.screenshot({ path: `${out}/phone-${n}.png` }));
   const result = await page.evaluate(
     async ([robotSrc, performSrc]) => {
@@ -522,14 +522,18 @@ const onPhone = async (seed) => {
 let failed = 0;
 const only = process.env.ONLY;
 const jobs = { walking: () => walking(5), controllers: () => inHeadset('controllers', 5), hands: () => inHeadset('hands', 8), phone: () => onPhone(12) };
-await Promise.all(
-  Object.entries(jobs)
-    .filter(([name]) => !only || name === only)
-    .map(async ([name, job]) => {
+// Two at a time: each one draws without a graphics card, and more than that starves a small test machine.
+const queue = Object.entries(jobs).filter(([name]) => !only || name === only);
+const work = async () => {
+  for (let next = queue.shift(); next; next = queue.shift()) {
+    const [name, job] = next;
     const t = Date.now();
     try {
       const r = await job();
-      if (name === 'walking') return void console.log(`ok   walking: sticks, turning, walls, things in hand, keypad and floor, ${((Date.now() - t) / 1000).toFixed(0)} s`);
+      if (name === 'walking') {
+        console.log(`ok   walking: sticks, turning, walls, things in hand, keypad and floor, ${((Date.now() - t) / 1000).toFixed(0)} s`);
+        continue;
+      }
       assert.equal(r.phase, 'result');
       assert.equal(r.score, '10 / 10');
       assert.ok(Math.abs(r.mean / r.real - 1) < 0.06, `mean ${r.mean} against ${r.real}`);
@@ -548,8 +552,9 @@ await Promise.all(
       failed++;
       console.log(`FAIL ${name}: ${e.message.split('\n')[0]}`);
     }
-  }),
-);
+  }
+};
+await Promise.all([work(), work()]);
 await browser.close();
 await phone.close();
 await server.close();
