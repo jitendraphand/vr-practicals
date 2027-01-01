@@ -24,6 +24,7 @@ jobs:
       - run: pip install -q kokoro==0.9.4 soundfile faster-whisper==1.2.1
       - run: python scripts/narration/record.py src/practicals/friction/narration.en.json recorded/en
       - name: Save the clips
+        if: ${{ !cancelled() }}
         run: |
           git config user.name github-actions
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com

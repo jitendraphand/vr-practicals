@@ -64,7 +64,7 @@ for v in ['af_heart', 'bf_emma', 'hf_alpha']:
 from faster_whisper import WhisperModel  # noqa: E402
 
 ears = WhisperModel('small.en', device='cpu', compute_type='int8')
-ONES = {'50': 'fifty', '100': 'one hundred', '5': 'five', '6': 'six', '5%': 'five percent', '1': 'one', '2': 'two', '3': 'three', '10': 'ten'}
+ONES = {'mu': 'mew', 'centre': 'center', '50': 'fifty', '100': 'one hundred', '5': 'five', '6': 'six', '5%': 'five percent', '1': 'one', '2': 'two', '3': 'three', '10': 'ten'}
 
 
 def words(t):
@@ -79,7 +79,9 @@ for name, r in report.items():
     text = r['text']
     for k, v in PLAIN.items():
         text = text.replace(k, v)
-    segs, _ = ears.transcribe(str(OUT / f'{name}.mp3'), beam_size=5, initial_prompt='A physics practical about friction: the block, the plane, height h, mew, tan theta, sandpaper.')
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', OUT / f'{name}.mp3', '-f', 'f32le', '-ac', '1', '-ar', '16000', '-'], check=True, capture_output=True).stdout
+    # No hints are given, so that this is an honest listen.
+    segs, _ = ears.transcribe(np.frombuffer(raw, np.float32), beam_size=5)
     heard = ' '.join(s.text.strip() for s in segs)
     a, b = words(text), words(heard)
     r['heard'] = heard
