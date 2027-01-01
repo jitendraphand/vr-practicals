@@ -12,22 +12,27 @@ import soundfile as sf
 from kokoro import KPipeline
 
 SCRIPT, OUT = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
-VOICE, SPEED, RATE = 'af_heart', 0.92, 24000
-# Letters are written out the way a teacher says them.
-SAY = {'{mu}': '[mew](/mjˈu/)', '{theta}': '[theta](/θˈATə/)'}
+# The Indian voice, chosen by the teacher from three samples.
+VOICE, SPEED, RATE = 'hf_alpha', 0.92, 24000
+# Letters are written out the way a teacher says them. Indian and British voices use British sounds.
+SAY = {
+    'a': {'{mu}': '[mew](/mjˈu/)', '{theta}': '[theta](/θˈATə/)'},
+    'b': {'{mu}': '[mew](/mjˈuː/)', '{theta}': '[theta](/θˈiːtə/)'},
+}
 PLAIN = {'{mu}': 'mew', '{theta}': 'theta'}
 OUT.mkdir(parents=True, exist_ok=True)
 pipes = {k: KPipeline(lang_code=k, repo_id='hexgrad/Kokoro-82M') for k in 'ab'}
 
 
 def speak(text, voice=VOICE, speed=SPEED):
-    for k, v in SAY.items():
+    accent = 'b' if voice[0] in 'bh' else 'a'
+    for k, v in SAY[accent].items():
         text = text.replace(k, v)
     # A breath between sentences keeps a soft voice easy to follow.
     parts = re.split(r'(?<=[.!?])\s+', text)
     out, heard = [np.zeros(int(RATE * 0.04))], []
     for i, p in enumerate(parts):
-        for r in pipes['b' if voice[0] in 'bh' else 'a'](p, voice=voice, speed=speed):
+        for r in pipes[accent](p, voice=voice, speed=speed):
             a = r.audio.numpy()
             loud = np.flatnonzero(np.abs(a) > 0.004)
             a = a[max(0, loud[0] - 480) : loud[-1] + 2400] if len(loud) else a
