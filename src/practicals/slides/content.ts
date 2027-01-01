@@ -102,10 +102,10 @@ export const CASES: Case[] = [
     title: 'Case 3: The Numbers',
     idea: 'Friction value and time',
     again: 'The slide race',
-    q: 'Slide A has friction value 0.2 and Slide B has 0.8. The same ball starts from the same height on each. Which ball takes longer to reach the bottom?',
+    q: 'Slide A has friction value 0.05 and Slide B has 0.2. The same ball starts from the same height on each. Which ball takes longer to reach the bottom?',
     options: ['Both take the same time', 'The ball on Slide B', 'The ball on Slide A', 'We cannot tell from the friction values'],
     answer: 1,
-    explain: 'A higher friction value means a stronger pull back, so the ball on Slide B (0.8) is slower than the ball on Slide A (0.2).',
+    explain: 'A higher friction value means a stronger pull back, so the ball on Slide B (0.2) is slower than the ball on Slide A (0.05).',
   },
   {
     title: 'Case 4: The Icy Step',

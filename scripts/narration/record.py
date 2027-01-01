@@ -72,12 +72,12 @@ def save(name, audio, folder=OUT, bits='40k'):
 from faster_whisper import WhisperModel  # noqa: E402
 
 ears = WhisperModel('small.en', device='cpu', compute_type='int8')
-ONES = {'mu': 'mew', 'centre': 'center', '50': 'fifty', '100': 'one hundred', '5': 'five', '6': 'six', '5%': 'five percent', '1': 'one', '2': 'two', '3': 'three', '10': 'ten', '0.2': 'zero point two', '0.8': 'zero point eight', 'airplanes': 'aeroplanes', 'questlearn': 'quest learn', '4': 'four', 'i': 'i'}
+ONES = {'mu': 'mew', 'centre': 'center', '50': 'fifty', '100': 'one hundred', '5': 'five', '6': 'six', '5%': 'five percent', '1': 'one', '2': 'two', '3': 'three', '10': 'ten', '0.2': 'zero point two', '0.8': 'zero point eight', '0.05': 'zero point zero five', 'airplanes': 'aeroplanes', 'questlearn': 'quest learn', '4': 'four', 'i': 'i'}
 
 
 def words(t):
     t = t.lower().replace('%', ' percent').replace('-', ' ')
-    t = t.replace('0.2', 'zero point two').replace('0.8', 'zero point eight').replace('’', "'")
+    t = t.replace('0.05', 'zero point zero five').replace('0.2', 'zero point two').replace('0.8', 'zero point eight').replace('’', "'")
     t = re.sub(r"[^a-z0-9' ]", ' ', t)
     out = ' '.join(ONES.get(w, w) for w in t.split())
     # Words that sound the same are the same to a listener.

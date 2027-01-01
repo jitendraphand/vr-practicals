@@ -58,7 +58,11 @@ test('the ball moves as its speed says, crosses the line at its time, and stops 
   }
 });
 
-test('on a slide of this tilt a ball would not move at all with the friction value of case 3', () => assert.equal(timeFor(0.8), Infinity));
+test('both balls of case 3 really roll down a slide of this tilt, and the one on Slide B takes longer', () => {
+  const [a, b] = [...CASES[2].q.matchAll(/0\.\d+/g)].map((m) => Number(m[0]));
+  assert.ok(timeFor(a) < timeFor(b) && timeFor(b) < Infinity);
+  assert.ok(CASES[2].explain.includes(`Slide B (${b})`) && CASES[2].explain.includes(`Slide A (${a})`));
+});
 
 test('the whole lesson plays itself in the order of the script, with every answer right', () => {
   const { s, ids, said, time } = play(right);
