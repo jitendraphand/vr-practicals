@@ -1,352 +1,352 @@
 {
  "welcome.controller": {
   "text": "Welcome to the lab. Tilt the plane until the block just starts to slide. The height at that moment gives you the coefficient of static friction. You can walk with the left stick, and turn with the right. When you are ready, press Begin.",
-  "phonemes": "wˈɛlkəm tə ðə lˈæb. tˈɪlt ðə plˈAn ˌʌntˈɪl ðə blˈɑk ʤˈʌst stˈɑɹts tə slˈId. ðə hˈIt æt ðˈæt mˈOmᵊnt ɡˈɪvz ju ðə kˌOəfˈɪʃənt ʌv stˈæTɪk fɹˈɪkʃən. jˌu kæn wˈɔk wɪð ðə lˈɛft stˈɪk, ænd tˈɜɹn wɪð ðə ɹˈIt. wˌɛn ju ɑɹ ɹˈɛdi, pɹˈɛs bəɡˈɪn.",
-  "seconds": 13.37,
+  "phonemes": "wˈɛlkəm tə ðə lˈab. tˈɪlt ðə plˈAn əntˈɪl ðə blˈɒk ʤˈʌst stˈɑːts tə slˈId. ðə hˈIt at ðˈat mˈQmᵊnt ɡˈɪvz juː ðə kˌQɪfˈɪʃᵊnt ɒv stˈatɪk fɹˈɪkʃᵊn. jˌuː kan wˈɔːk wɪð ðə lˈɛft stˈɪk, and tˈɜːn wɪð ðə ɹˈIt. wˌɛn juː ɑː ɹˈɛdi, pɹˈɛs bɪɡˈɪn.",
+  "seconds": 15.6,
   "heard": "Welcome to the lab. Tilt the plane until the block just starts to slide. The height at that moment gives you the coefficient of static friction. You can walk with the left stick and turn with the right. When you are ready, press begin.",
   "same": true
  },
  "welcome.hand": {
   "text": "Welcome to the lab. Tilt the plane until the block just starts to slide. The height at that moment gives you the coefficient of static friction. To walk about, point at the floor and pinch. When you are ready, press Begin.",
-  "phonemes": "wˈɛlkəm tə ðə lˈæb. tˈɪlt ðə plˈAn ˌʌntˈɪl ðə blˈɑk ʤˈʌst stˈɑɹts tə slˈId. ðə hˈIt æt ðˈæt mˈOmᵊnt ɡˈɪvz ju ðə kˌOəfˈɪʃənt ʌv stˈæTɪk fɹˈɪkʃən. tə wˈɔk əbˈWt, pˈYnt æt ðə flˈɔɹ ænd pˈɪnʧ. wˌɛn ju ɑɹ ɹˈɛdi, pɹˈɛs bəɡˈɪn.",
-  "seconds": 12.97,
-  "heard": "Welcome to the lab. Tilt the plane until the block just starts to slide. The height at that moment gives you the coefficient of static friction. To walk about, point at the floor and pinch. When you are ready, press begin.",
-  "same": true
+  "phonemes": "wˈɛlkəm tə ðə lˈab. tˈɪlt ðə plˈAn əntˈɪl ðə blˈɒk ʤˈʌst stˈɑːts tə slˈId. ðə hˈIt at ðˈat mˈQmᵊnt ɡˈɪvz juː ðə kˌQɪfˈɪʃᵊnt ɒv stˈatɪk fɹˈɪkʃᵊn. tə wˈɔːk əbˈWt, pˈYnt at ðə flˈɔː and pˈɪnʧ. wˌɛn juː ɑː ɹˈɛdi, pɹˈɛs bɪɡˈɪn.",
+  "seconds": 15.01,
+  "heard": "Welcome to the lab, tilt the plane until the block just starts to slide. The height at that moment gives you the coefficient of static friction. The walkabout point at the floor and pinch. When you are ready, press begin.",
+  "same": false
  },
  "flat.hand": {
   "text": "Lower the plane. Pinch the red handle, and bring it down flat.",
-  "phonemes": "lˈOəɹ ðə plˈAn. pˈɪnʧ ðə ɹˈɛd hˈændəl, ænd bɹˈɪŋ ɪt dˌWn flˈæt.",
-  "seconds": 3.96,
-  "heard": "Lower the plane. Pinch the red handle and bring it down flat.",
+  "phonemes": "lˈQə ðə plˈAn. pˈɪnʧ ðə ɹˈɛd hˈandᵊl, and bɹˈɪŋ ɪt dˌWn flˈat.",
+  "seconds": 4.6,
+  "heard": "Lower the plane, pinch the red handle and bring it down flat.",
   "same": true
  },
  "flat.controller": {
   "text": "Lower the plane. Hold the trigger on the red handle, and bring it down flat.",
-  "phonemes": "lˈOəɹ ðə plˈAn. hˈOld ðə tɹˈɪɡəɹ ˌɔn ðə ɹˈɛd hˈændəl, ænd bɹˈɪŋ ɪt dˌWn flˈæt.",
-  "seconds": 4.55,
-  "heard": "Lower the plane, hold the trigger on the red handle, and bring it down flat.",
+  "phonemes": "lˈQə ðə plˈAn. hˈQld ðə tɹˈɪɡə ˌɒn ðə ɹˈɛd hˈandᵊl, and bɹˈɪŋ ɪt dˌWn flˈat.",
+  "seconds": 5.44,
+  "heard": "Lower the plane, hold the trigger on the red handle and bring it down flat.",
   "same": true
  },
  "flat.pointer": {
   "text": "Lower the plane. Drag the red handle down, until the plane is flat.",
-  "phonemes": "lˈOəɹ ðə plˈAn. dɹˈæɡ ðə ɹˈɛd hˈændəl dˌWn, ˌʌntˈɪl ðə plˈAn ɪz flˈæt.",
-  "seconds": 4.37,
+  "phonemes": "lˈQə ðə plˈAn. dɹˈaɡ ðə ɹˈɛd hˈandᵊl dˌWn, əntˈɪl ðə plˈAn ɪz flˈat.",
+  "seconds": 5.22,
   "heard": "Lower the plane. Drag the red handle down until the plane is flat.",
   "same": true
  },
  "flat.short": {
   "text": "Lower the plane until it is flat.",
-  "phonemes": "lˈOəɹ ðə plˈAn ˌʌntˈɪl ɪt ɪz flˈæt.",
-  "seconds": 2.04,
+  "phonemes": "lˈQə ðə plˈAn əntˈɪl ɪt ɪz flˈat.",
+  "seconds": 2.44,
   "heard": "Lower the plane until it is flat.",
   "same": true
  },
  "place.hand": {
   "text": "Place the block. Pinch it, and set it on the red start line.",
-  "phonemes": "plˈAs ðə blˈɑk. pˈɪnʧ ɪt, ænd sˈɛt ɪt ˌɔn ðə ɹˈɛd stˈɑɹt lˈIn.",
-  "seconds": 3.63,
-  "heard": "Place the block, pinch it, and set it on the red start line.",
+  "phonemes": "plˈAs ðə blˈɒk. pˈɪnʧ ɪt, and sˈɛt ɪt ˌɒn ðə ɹˈɛd stˈɑːt lˈIn.",
+  "seconds": 4.54,
+  "heard": "Place the block, pinch it and set it on the red start line.",
   "same": true
  },
  "place.controller": {
   "text": "Place the block. Pick it up with the trigger, and set it on the red start line.",
-  "phonemes": "plˈAs ðə blˈɑk. pˈɪk ɪt ˌʌp wɪð ðə tɹˈɪɡəɹ, ænd sˈɛt ɪt ˌɔn ðə ɹˈɛd stˈɑɹt lˈIn.",
-  "seconds": 4.49,
-  "heard": "Place the block, pick it up with the trigger, and set it on the red start line.",
+  "phonemes": "plˈAs ðə blˈɒk. pˈɪk ɪt ˌʌp wɪð ðə tɹˈɪɡə, and sˈɛt ɪt ˌɒn ðə ɹˈɛd stˈɑːt lˈIn.",
+  "seconds": 5.31,
+  "heard": "Place the block, pick it up with the trigger and set it on the red start line.",
   "same": true
  },
  "place.pointer": {
   "text": "Place the block. Drag it onto the red start line.",
-  "phonemes": "plˈAs ðə blˈɑk. dɹˈæɡ ɪt ˈɑntˌu ðə ɹˈɛd stˈɑɹt lˈIn.",
-  "seconds": 3.13,
-  "heard": "Place the block, drag it onto the red start line.",
+  "phonemes": "plˈAs ðə blˈɒk. dɹˈaɡ ɪt ˈɒntuː ðə ɹˈɛd stˈɑːt lˈIn.",
+  "seconds": 3.96,
+  "heard": "Place the block. Drag it onto the red start line.",
   "same": true
  },
  "place.short": {
   "text": "Place the block on the start line.",
-  "phonemes": "plˈAs ðə blˈɑk ˌɔn ðə stˈɑɹt lˈIn.",
-  "seconds": 1.88,
+  "phonemes": "plˈAs ðə blˈɒk ˌɒn ðə stˈɑːt lˈIn.",
+  "seconds": 2.39,
   "heard": "Place the block on the start line.",
   "same": true
  },
  "drop": {
   "text": "Now let go.",
-  "phonemes": "nˈW lˈɛt ɡˌO.",
-  "seconds": 1.01,
+  "phonemes": "nˈW lˈɛt ɡˌQ.",
+  "seconds": 1.34,
   "heard": "Now let go.",
   "same": true
  },
  "add50": {
   "text": "Add a fifty gram weight. Rest one brass weight on top of the block.",
-  "phonemes": "ˈæd ɐ fˈɪfti ɡɹˈæm wˈAt. ɹˈɛst wˈʌn bɹˈæs wˈAt ˌɔn tˈɑp ʌv ðə blˈɑk.",
-  "seconds": 4.22,
+  "phonemes": "ˈad ɐ fˈɪfti ɡɹˈam wˈAt. ɹˈɛst wˈʌn bɹˈɑːs wˈAt ˌɒn tˈɒp ɒv ðə blˈɒk.",
+  "seconds": 5.16,
   "heard": "Add a 50 gram weight. Rest one brass weight on top of the block.",
   "same": true
  },
  "add100": {
   "text": "Add the second weight. Rest it beside the first, to make one hundred grams.",
-  "phonemes": "ˈæd ðə sˈɛkənd wˈAt. ɹˈɛst ɪt bəsˈId ðə fˈɜɹst, tə mˌAk wˈʌn hˈʌndɹəd ɡɹˈæmz.",
-  "seconds": 4.52,
+  "phonemes": "ˈad ðə sˈɛkᵊnd wˈAt. ɹˈɛst ɪt bɪsˈId ðə fˈɜːst, tə mˌAk wˈʌn hˈʌndɹəd ɡɹˈamz.",
+  "seconds": 5.5,
   "heard": "Add the second weight. Rest it beside the first to make 100 grams.",
   "same": true
  },
  "unload": {
   "text": "Take the weight off. This reading needs less load on the block.",
-  "phonemes": "tˈAk ðə wˈAt ˈɔf. ðˌɪs ɹˈidɪŋ nˈidz lˈɛs lˈOd ˌɔn ðə blˈɑk.",
-  "seconds": 3.63,
+  "phonemes": "tˈAk ðə wˈAt ˈɒf. ðˌɪs ɹˈiːdɪŋ nˈiːdz lˈɛs lˈQd ˌɒn ðə blˈɒk.",
+  "seconds": 4.73,
   "heard": "Take the weight off. This reading needs less load on the block.",
   "same": true
  },
  "blockOff": {
   "text": "Take the block off, to make room for the sandpaper.",
-  "phonemes": "tˈAk ðə blˈɑk ˈɔf, tə mˌAk ɹˈum fɔɹ ðə sˈændpˌApəɹ.",
-  "seconds": 2.88,
+  "phonemes": "tˈAk ðə blˈɒk ˈɒf, tə mˌAk ɹˈuːm fɔː ðə sˈandpˌApə.",
+  "seconds": 3.13,
   "heard": "Take the block off to make room for the sandpaper.",
   "same": true
  },
  "sand": {
   "text": "Lay the sandpaper along the plane. It will fit itself in place.",
-  "phonemes": "lˈA ðə sˈændpˌApəɹ əlˈɔŋ ðə plˈAn. ˌɪt wɪl fˈɪt ɪtsˈɛlf ɪn plˈAs.",
-  "seconds": 3.8,
+  "phonemes": "lˈA ðə sˈandpˌApə əlˈɒŋ ðə plˈAn. ˌɪt wɪl fˈɪt ɪtsˈɛlf ɪn plˈAs.",
+  "seconds": 4.88,
   "heard": "Lay the sandpaper along the plane. It will fit itself in place.",
   "same": true
  },
  "unsand": {
   "text": "Remove the sandpaper. This reading is on plain wood.",
-  "phonemes": "ɹəmˈuv ðə sˈændpˌApəɹ. ðˌɪs ɹˈidɪŋ ɪz ˌɔn plˈAn wˈʊd.",
-  "seconds": 3.41,
+  "phonemes": "ɹɪmˈuːv ðə sˈandpˌApə. ðˌɪs ɹˈiːdɪŋ ɪz ˌɒn plˈAn wˈʊd.",
+  "seconds": 4.46,
   "heard": "Remove the sandpaper. This reading is on plain wood.",
   "same": true
  },
  "raise.hand": {
   "text": "Raise the plane slowly. Pinch the red handle and lift, and keep watching the block.",
-  "phonemes": "ɹˈAz ðə plˈAn slˈOli. pˈɪnʧ ðə ɹˈɛd hˈændəl ænd lˈɪft, ænd kˈip wˈɑʧɪŋ ðə blˈɑk.",
-  "seconds": 5.02,
-  "heard": "Raise the plane slowly, pinch the red handle and lift, and keep watching the block.",
+  "phonemes": "ɹˈAz ðə plˈAn slˈQli. pˈɪnʧ ðə ɹˈɛd hˈandᵊl and lˈɪft, and kˈiːp wˈɒʧɪŋ ðə blˈɒk.",
+  "seconds": 5.82,
+  "heard": "Raise the plane slowly, pinch the red handle and lift and keep watching the block.",
   "same": true
  },
  "raise.controller": {
   "text": "Raise the plane slowly. Hold the trigger on the red handle and lift, and keep watching the block.",
-  "phonemes": "ɹˈAz ðə plˈAn slˈOli. hˈOld ðə tɹˈɪɡəɹ ˌɔn ðə ɹˈɛd hˈændəl ænd lˈɪft, ænd kˈip wˈɑʧɪŋ ðə blˈɑk.",
-  "seconds": 5.64,
-  "heard": "Raise the plane slowly, hold the trigger on the red handle and lift, and keep watching the block.",
+  "phonemes": "ɹˈAz ðə plˈAn slˈQli. hˈQld ðə tɹˈɪɡə ˌɒn ðə ɹˈɛd hˈandᵊl and lˈɪft, and kˈiːp wˈɒʧɪŋ ðə blˈɒk.",
+  "seconds": 6.51,
+  "heard": "Raise the plane slowly. Hold the trigger on the red handle and lift and keep watching the block.",
   "same": true
  },
  "raise.pointer": {
   "text": "Raise the plane slowly. Drag the red handle up, and keep watching the block.",
-  "phonemes": "ɹˈAz ðə plˈAn slˈOli. dɹˈæɡ ðə ɹˈɛd hˈændəl ˌʌp, ænd kˈip wˈɑʧɪŋ ðə blˈɑk.",
-  "seconds": 4.72,
-  "heard": "Raise the plane slowly, drag the red handle up, and keep watching the block.",
+  "phonemes": "ɹˈAz ðə plˈAn slˈQli. dɹˈaɡ ðə ɹˈɛd hˈandᵊl ˌʌp, and kˈiːp wˈɒʧɪŋ ðə blˈɒk.",
+  "seconds": 5.32,
+  "heard": "Raise the plane slowly. Drag the red handle up and keep watching the block.",
   "same": true
  },
  "raise.short": {
   "text": "Raise the plane slowly.",
-  "phonemes": "ɹˈAz ðə plˈAn slˈOli.",
-  "seconds": 1.52,
+  "phonemes": "ɹˈAz ðə plˈAn slˈQli.",
+  "seconds": 1.91,
   "heard": "Raise the plane slowly.",
   "same": true
  },
  "tooFast": {
   "text": "A little slower.",
-  "phonemes": "ɐ lˈɪTᵊl slˈOəɹ.",
-  "seconds": 1.11,
+  "phonemes": "ɐ lˈɪtᵊl slˈQə.",
+  "seconds": 1.45,
   "heard": "a little slower.",
   "same": true
  },
  "slipped": {
   "text": "It slipped! Let go.",
-  "phonemes": "ˌɪt slˈɪpt! lˈɛt ɡˌO.",
-  "seconds": 1.87,
-  "heard": "It slipped. Let go.",
+  "phonemes": "ˌɪt slˈɪpt! lˈɛt ɡˌQ.",
+  "seconds": 2.4,
+  "heard": "It slipped! Let go!",
   "same": true
  },
  "read": {
   "text": "Read the height h. Find where the red line meets the scale, and type it in.",
-  "phonemes": "ɹˈid ðə hˈIt ˈAʧ fˈInd wˌɛɹ ðə ɹˈɛd lˈIn mˈits ðə skˈAl, ænd tˈIp ɪt ˈɪn.",
-  "seconds": 4.43,
-  "heard": "Read the height H, find where the red line meets the scale, and type it in.",
-  "same": true
+  "phonemes": "ɹˈiːd ðə hˈIt ˈAʧ fˈInd wˌɛː ðə ɹˈɛd lˈIn mˈiːts ðə skˈAl, and tˈIp ɪt ˈɪn.",
+  "seconds": 5.45,
+  "heard": "Read the height age, find where the red line meets the scale and type it in.",
+  "same": false
  },
  "read.short": {
   "text": "Read the height h, and type it in.",
-  "phonemes": "ɹˈid ðə hˈIt ˈAʧ, ænd tˈIp ɪt ˈɪn.",
-  "seconds": 1.97,
-  "heard": "Read the height H and type it in.",
+  "phonemes": "ɹˈiːd ðə hˈIt ˈAʧ, and tˈIp ɪt ˈɪn.",
+  "seconds": 2.42,
+  "heard": "Read the height h and type it in.",
   "same": true
  },
  "mu": {
   "text": "Now work out {mu}. Divide h by fifty, and give your answer to two decimal places.",
-  "phonemes": "nˈW wˈɜɹk ˈWt mjˈu. dəvˈId ˈAʧ bI fˈɪfti, ænd ɡˈɪv jʊɹ ˈænsəɹ tə tˈu dˈɛsəməl plˈAsᵻz.",
-  "seconds": 5.62,
-  "heard": "Now work out mu, divide h by 50, and give your answer to two decimal places.",
-  "same": true
+  "phonemes": "nˈW wˈɜːk ˈWt mjˈuː. dɪvˈId ˈAʧ bI fˈɪfti, and ɡˈɪv jɔː ˈɑːnsə tə tˈuː dˈɛsɪmᵊl plˈAsɪz.",
+  "seconds": 6.41,
+  "heard": "Now work out mule. Divide h by 50 and give your answer to two decimal places.",
+  "same": false
  },
  "mu.short": {
   "text": "Now divide h by fifty.",
-  "phonemes": "nˈW dəvˈId ˈAʧ bI fˈɪfti.",
-  "seconds": 1.72,
+  "phonemes": "nˈW dɪvˈId ˈAʧ bI fˈɪfti.",
+  "seconds": 2.44,
   "heard": "Now divide H by 50.",
   "same": true
  },
  "mean": {
   "text": "All six readings are done. Now find the mean. Average the first five values of {mu}.",
-  "phonemes": "ˈɔl sˈɪks ɹˈidɪŋz ɑɹ dˈʌn. nˈW fˈInd ðə mˈin. ˈævəɹɪʤ ðə fˈɜɹst fˈIv vˈæljuz ʌv mjˈu.",
-  "seconds": 5.32,
+  "phonemes": "ˈɔːl sˈɪks ɹˈiːdɪŋz ɑː dˈʌn. nˈW fˈInd ðə mˈiːn. ˈavəɹɪʤ ðə fˈɜːst fˈIv vˈaljuːz ɒv mjˈuː.",
+  "seconds": 6.36,
   "heard": "All six readings are done. Now find the mean. Average the first five values of mu.",
   "same": true
  },
  "rushed": {
   "text": "Good try, but a bit too quick. The lift shook the block loose early. Lower the plane, and lift more gently.",
-  "phonemes": "ɡˈʊd tɹˈI, bˌʌt ɐ bˈɪt tˈu kwˈɪk. ðə lˈɪft ʃˈʊk ðə blˈɑk lˈus ˈɜɹli. lˈOəɹ ðə plˈAn, ænd lˈɪft mˈɔɹ ʤˈɛntli.",
-  "seconds": 6.48,
-  "heard": "Good try, but a bit too quick. The lift shook the block loose early. Lower the plane and lift more gently.",
+  "phonemes": "ɡˈʊd tɹˈI, bˌʌt ɐ bˈɪt tˈuː kwˈɪk. ðə lˈɪft ʃˈʊk ðə blˈɒk lˈuːs ˈɜːli. lˈQə ðə plˈAn, and lˈɪft mˈɔː ʤˈɛntli.",
+  "seconds": 7.54,
+  "heard": "Good try but a bit too quick. The lift shook the block loose early. Lower the plane and lift more gently.",
   "same": true
  },
  "setup": {
   "text": "Almost, but check the set-up. The surface or the load does not match this reading. Lower the plane, and set it up again.",
-  "phonemes": "ˈɔlmOst, bˌʌt ʧˈɛk ðə sˈɛTˌʌp. ðə sˈɜɹfəs ɔɹ ðə lˈOd dˈʌz nˌɑt mˈæʧ ðɪs ɹˈidɪŋ. lˈOəɹ ðə plˈAn, ænd sˈɛt ɪt ˌʌp əɡˈɛn.",
-  "seconds": 7.28,
-  "heard": "Almost, but check the setup. The surface or the load does not match this reading. Lower the plane and set it up again.",
+  "phonemes": "ˈɔːlmQst, bˌʌt ʧˈɛk ðə sˈɛtʌp. ðə sˈɜːfɪs ɔː ðə lˈQd dˈʌz nˌɒt mˈaʧ ðɪs ɹˈiːdɪŋ. lˈQə ðə plˈAn, and sˈɛt ɪt ˌʌp əɡˈɛn.",
+  "seconds": 8.35,
+  "heard": "Almost but check the setup. The surface or the load does not match this reading. Lower the plane and set it up again.",
   "same": false
  },
  "past": {
   "text": "The plane has moved on from where the block slipped. Lower it, and try once more.",
-  "phonemes": "ðə plˈAn hæz mˈuvd ˌɔn fɹʌm wˌɛɹ ðə blˈɑk slˈɪpt. lˈOəɹ ɪt, ænd tɹˈI wˈʌns mˈɔɹ.",
-  "seconds": 4.54,
-  "heard": "The plane has moved on from where the block slipped. Lower it and try once more.",
-  "same": true
+  "phonemes": "ðə plˈAn haz mˈuːvd ˌɒn fɹɒm wˌɛː ðə blˈɒk slˈɪpt. lˈQə ɪt, and tɹˈI wˈʌns mˈɔː.",
+  "seconds": 5.07,
+  "heard": "The plane has moved on from where the block slipped. Low it and try once more.",
+  "same": false
  },
  "lookAgain": {
   "text": "Look once more. That is not close to the red line. Check the scale again.",
-  "phonemes": "lˈʊk wˈʌns mˈɔɹ. ðˈæt ɪz nˌɑt klˈOs tə ðə ɹˈɛd lˈIn. ʧˈɛk ðə skˈAl əɡˈɛn.",
-  "seconds": 4.61,
+  "phonemes": "lˈʊk wˈʌns mˈɔː. ðˈat ɪz nˌɒt klˈQs tə ðə ɹˈɛd lˈIn. ʧˈɛk ðə skˈAl əɡˈɛn.",
+  "seconds": 5.69,
   "heard": "Look once more. That is not close to the red line. Check the scale again.",
   "same": true
  },
  "muAgain": {
   "text": "Not quite. Try again. Here is a tip: double h, then divide by one hundred.",
-  "phonemes": "nˌɑt kwˈIt. tɹˈI əɡˈɛn. hˈɪɹ ɪz ɐ tˈɪp: dˈʌbᵊl ˈAʧ, ðˈɛn dəvˈId bI wˈʌn hˈʌndɹəd.",
-  "seconds": 5.84,
-  "heard": "Not quite. Try again. Here is a tip. Double H, then divide by 100.",
+  "phonemes": "nˌɒt kwˈIt. tɹˈI əɡˈɛn. hˈɪə ɪz ɐ tˈɪp: dˈʌbᵊl ˈAʧ, ðˈɛn dɪvˈId bI wˈʌn hˈʌndɹəd.",
+  "seconds": 6.67,
+  "heard": "Not quite. Try again. Here is a tip, double H, then divide by 100.",
   "same": true
  },
  "muGiven": {
   "text": "Here is how it goes. I have filled it in, so you can carry on.",
-  "phonemes": "hˈɪɹ ɪz hˌW ɪt ɡˈOz. ˌI hæv fˈɪld ɪt ˈɪn, sˌO ju kæn kˈɛɹi ˌɔn.",
-  "seconds": 3.79,
-  "heard": "Here is how it goes. I have filled it in, so you can carry on.",
+  "phonemes": "hˈɪə ɪz hˌW ɪt ɡˈQz. ˌI hav fˈɪld ɪt ˈɪn, sˌQ juː kan kˈaɹi ˌɒn.",
+  "seconds": 4.68,
+  "heard": "Here is how it goes. I have filled it in so you can carry on.",
   "same": true
  },
  "meanAgain": {
   "text": "Not quite. Try again. Divide the sum of the five values by five.",
-  "phonemes": "nˌɑt kwˈIt. tɹˈI əɡˈɛn. dəvˈId ðə sˈʌm ʌv ðə fˈIv vˈæljuz bI fˈIv.",
-  "seconds": 4.72,
+  "phonemes": "nˌɒt kwˈIt. tɹˈI əɡˈɛn. dɪvˈId ðə sˈʌm ɒv ðə fˈIv vˈaljuːz bI fˈIv.",
+  "seconds": 5.89,
   "heard": "Not quite. Try again. Divide the sum of the five values by five.",
   "same": true
  },
  "meanGiven": {
   "text": "Here is the mean. I have filled it in for you.",
-  "phonemes": "hˈɪɹ ɪz ðə mˈin. ˌI hæv fˈɪld ɪt ˈɪn fɔɹ ju.",
-  "seconds": 2.71,
+  "phonemes": "hˈɪə ɪz ðə mˈiːn. ˌI hav fˈɪld ɪt ˈɪn fɔː juː.",
+  "seconds": 3.65,
   "heard": "Here is the mean. I have filled it in for you.",
   "same": true
  },
  "sheetBlocked": {
   "text": "Block first, then sandpaper. Take the block off before you move the sandpaper.",
-  "phonemes": "blˈɑk fˈɜɹst, ðˈɛn sˈændpˌApəɹ. tˈAk ðə blˈɑk ˈɔf bəfˈɔɹ ju mˈuv ðə sˈændpˌApəɹ.",
-  "seconds": 4.63,
-  "heard": "Block first, then sandpaper. Take the block off before you move the sandpaper.",
+  "phonemes": "blˈɒk fˈɜːst, ðˈɛn sˈandpˌApə. tˈAk ðə blˈɒk ˈɒf bɪfˈɔː juː mˈuːv ðə sˈandpˌApə.",
+  "seconds": 5.35,
+  "heard": "Block first then sandpaper. Take the block off before you move the sandpaper.",
   "same": true
  },
  "saved": {
   "text": "Reading saved. Now lower the plane for the next one.",
-  "phonemes": "ɹˈidɪŋ sˈAvd. nˈW lˈOəɹ ðə plˈAn fɔɹ ðə nˈɛkst wˈʌn.",
-  "seconds": 3.26,
+  "phonemes": "ɹˈiːdɪŋ sˈAvd. nˈW lˈQə ðə plˈAn fɔː ðə nˈɛkst wˈʌn.",
+  "seconds": 4.04,
   "heard": "Reading saved. Now lower the plane for the next one.",
   "same": true
  },
  "question1": {
   "text": "Question one. You added fifty grams, and then one hundred grams, to the block. What happened to {mu}?",
-  "phonemes": "kwˈɛsʧᵊn wˈʌn. jˌu ˈædᵻd fˈɪfti ɡɹˈæmz, ænd ðˈɛn wˈʌn hˈʌndɹəd ɡɹˈæmz, tə ðə blˈɑk. wˌʌt hˈæpənd tə mjˈu?",
-  "seconds": 6.24,
-  "heard": "Question one, you added 50 grams and then 100 grams to the block. What happened to mu?",
-  "same": true
+  "phonemes": "kwˈɛsʧᵊn wˈʌn. jˌuː ˈadɪd fˈɪfti ɡɹˈamz, and ðˈɛn wˈʌn hˈʌndɹəd ɡɹˈamz, tə ðə blˈɒk. wˌɒt hˈapᵊnd tə mjˈuː?",
+  "seconds": 7.34,
+  "heard": "Question 1. You added 50 grams and then 100 grams to the block. What happened to mule?",
+  "same": false
  },
  "question2": {
   "text": "Question two. Which surface had the larger coefficient of static friction?",
-  "phonemes": "kwˈɛsʧᵊn tˈu. wˌɪʧ sˈɜɹfəs hæd ðə lˈɑɹʤəɹ kˌOəfˈɪʃənt ʌv stˈæTɪk fɹˈɪkʃən?",
-  "seconds": 4.59,
+  "phonemes": "kwˈɛsʧᵊn tˈuː. wˌɪʧ sˈɜːfɪs had ðə lˈɑːʤə kˌQɪfˈɪʃᵊnt ɒv stˈatɪk fɹˈɪkʃᵊn?",
+  "seconds": 5.36,
   "heard": "Question 2. Which surface had the larger coefficient of static friction?",
   "same": true
  },
  "question3": {
   "text": "Question three. When the block just begins to slip, limiting friction is equal to which force?",
-  "phonemes": "kwˈɛsʧᵊn θɹˈi. wˌɛn ðə blˈɑk ʤˈʌst bəɡˈɪnz tə slˈɪp, lˈɪmɪTɪŋ fɹˈɪkʃən ɪz ˈikwᵊl tə wˌɪʧ fˈɔɹs?",
-  "seconds": 5.85,
+  "phonemes": "kwˈɛsʧᵊn θɹˈiː. wˌɛn ðə blˈɒk ʤˈʌst bɪɡˈɪnz tə slˈɪp, lˈɪmɪtɪŋ fɹˈɪkʃᵊn ɪz ˈiːkwᵊl tə wˌɪʧ fˈɔːs?",
+  "seconds": 6.48,
   "heard": "Question 3. When the block just begins to slip, limiting friction is equal to which force?",
   "same": true
  },
  "right1": {
   "text": "Correct. Load raises the normal reaction and the limiting friction in the same proportion, so their ratio does not change.",
-  "phonemes": "kəɹˈɛkt. lˈOd ɹˈAzᵻz ðə nˈɔɹmᵊl ɹiˈækʃən ænd ðə lˈɪmɪTɪŋ fɹˈɪkʃən ɪn ðə sˈAm pɹəpˈɔɹʃən, sˌO ðɛɹ ɹˈAʃiO dˈʌz nˌɑt ʧˈAnʤ.",
-  "seconds": 8.07,
-  "heard": "Correct. Load raises the normal reaction and the limiting friction in the same proportion, so their ratio does not change.",
+  "phonemes": "kəɹˈɛkt. lˈQd ɹˈAzɪz ðə nˈɔːmᵊl ɹɪˈakʃᵊn and ðə lˈɪmɪtɪŋ fɹˈɪkʃᵊn ɪn ðə sˈAm pɹəpˈɔːʃᵊn, sˌQ ðɛː ɹˈAʃɪQ dˈʌz nˌɒt ʧˈAnʤ.",
+  "seconds": 8.77,
+  "heard": "Correct, load raises the normal reaction and the limiting friction in the same proportion, so their ratio does not change.",
   "same": true
  },
  "wrong1": {
   "text": "Not this one. Load raises the normal reaction and the limiting friction in the same proportion, so their ratio does not change.",
-  "phonemes": "nˌɑt ðɪs wˈʌn. lˈOd ɹˈAzᵻz ðə nˈɔɹmᵊl ɹiˈækʃən ænd ðə lˈɪmɪTɪŋ fɹˈɪkʃən ɪn ðə sˈAm pɹəpˈɔɹʃən, sˌO ðɛɹ ɹˈAʃiO dˈʌz nˌɑt ʧˈAnʤ.",
-  "seconds": 8.31,
-  "heard": "Not this one, load raises the normal reaction and the limiting friction in the same proportion, so their ratio does not change.",
-  "same": true
+  "phonemes": "nˌɒt ðɪs wˈʌn. lˈQd ɹˈAzɪz ðə nˈɔːmᵊl ɹɪˈakʃᵊn and ðə lˈɪmɪtɪŋ fɹˈɪkʃᵊn ɪn ðə sˈAm pɹəpˈɔːʃᵊn, sˌQ ðɛː ɹˈAʃɪQ dˈʌz nˌɒt ʧˈAnʤ.",
+  "seconds": 9.06,
+  "heard": "Note this one, load raises the normal reaction and the limiting friction in the same proportion, so their ratio does not change.",
+  "same": false
  },
  "right2": {
   "text": "Correct. The rougher surface needed a steeper plane before the block slipped.",
-  "phonemes": "kəɹˈɛkt. ðə ɹˈʌfəɹ sˈɜɹfəs nˈidᵻd ɐ stˈipəɹ plˈAn bəfˈɔɹ ðə blˈɑk slˈɪpt.",
-  "seconds": 4.74,
+  "phonemes": "kəɹˈɛkt. ðə ɹˈʌfə sˈɜːfɪs nˈiːdɪd ɐ stˈiːpə plˈAn bɪfˈɔː ðə blˈɒk slˈɪpt.",
+  "seconds": 5.42,
   "heard": "Correct. The rougher surface needed a steeper plane before the block slipped.",
   "same": true
  },
  "wrong2": {
   "text": "Not this one. The rougher surface needed a steeper plane before the block slipped, so it was the sandpaper.",
-  "phonemes": "nˌɑt ðɪs wˈʌn. ðə ɹˈʌfəɹ sˈɜɹfəs nˈidᵻd ɐ stˈipəɹ plˈAn bəfˈɔɹ ðə blˈɑk slˈɪpt, sˌO ɪt wʌz ðə sˈændpˌApəɹ.",
-  "seconds": 6.51,
-  "heard": "Not this one. The rougher surface needed a steeper plane before the block slipped, so it was the sandpaper.",
+  "phonemes": "nˌɒt ðɪs wˈʌn. ðə ɹˈʌfə sˈɜːfɪs nˈiːdɪd ɐ stˈiːpə plˈAn bɪfˈɔː ðə blˈɒk slˈɪpt, sˌQ ɪt wɒz ðə sˈandpˌApə.",
+  "seconds": 7.17,
+  "heard": "Not this one, the rougher surface needed a steeper plane before the block slipped, so it was the sandpaper.",
   "same": true
  },
  "right3": {
   "text": "Correct. At that angle, the part of the weight along the plane has just reached the limiting friction. That is why {mu} equals tan {theta}.",
-  "phonemes": "kəɹˈɛkt. ˌæt ðˈæt ˈæŋɡᵊl, ðə pˈɑɹt ʌv ðə wˈAt əlˈɔŋ ðə plˈAn hæz ʤˈʌst ɹˈiʧt ðə lˈɪmɪTɪŋ fɹˈɪkʃən. ðˈæt ɪz wˌI mjˈu ˈikwᵊlz tˈæn θˈATə.",
-  "seconds": 8.05,
-  "heard": "Correct. At that angle, the part of the weight along the plane has just reached the limiting friction. That is why mu equals tan theta.",
+  "phonemes": "kəɹˈɛkt. ˌat ðˈat ˈaŋɡᵊl, ðə pˈɑːt ɒv ðə wˈAt əlˈɒŋ ðə plˈAn haz ʤˈʌst ɹˈiːʧt ðə lˈɪmɪtɪŋ fɹˈɪkʃᵊn. ðˈat ɪz wˌI mjˈuː ˈiːkwᵊlz tˈan θˈiːtə.",
+  "seconds": 9.83,
+  "heard": "Correct! At that angle, the part of the weight along the plane has just reached the limiting friction. That is why mu equals tan theta.",
   "same": true
  },
  "wrong3": {
   "text": "Not this one. At that angle, the part of the weight along the plane has just reached the limiting friction. That is why {mu} equals tan {theta}.",
-  "phonemes": "nˌɑt ðɪs wˈʌn. ˌæt ðˈæt ˈæŋɡᵊl, ðə pˈɑɹt ʌv ðə wˈAt əlˈɔŋ ðə plˈAn hæz ʤˈʌst ɹˈiʧt ðə lˈɪmɪTɪŋ fɹˈɪkʃən. ðˈæt ɪz wˌI mjˈu ˈikwᵊlz tˈæn θˈATə.",
-  "seconds": 8.29,
+  "phonemes": "nˌɒt ðɪs wˈʌn. ˌat ðˈat ˈaŋɡᵊl, ðə pˈɑːt ɒv ðə wˈAt əlˈɒŋ ðə plˈAn haz ʤˈʌst ɹˈiːʧt ðə lˈɪmɪtɪŋ fɹˈɪkʃᵊn. ðˈat ɪz wˌI mjˈuː ˈiːkwᵊlz tˈan θˈiːtə.",
+  "seconds": 10.12,
   "heard": "Not this one. At that angle, the part of the weight along the plane has just reached the limiting friction. That is why mu equals tan theta.",
   "same": true
  },
  "result.superb": {
   "text": "Practical complete. Superb measuring! Your mean is very close to the true value.",
-  "phonemes": "pɹˈæktəkᵊl kəmplˈit. supˈɜɹb mˈɛʒəɹɪŋ! jˌʊɹ mˈin ɪz vˈɛɹi klˈOs tə ðə tɹˈu vˈælju.",
-  "seconds": 5.19,
-  "heard": "Practical complete, superb measuring, your mean is very close to the true value.",
+  "phonemes": "pɹˈaktɪkᵊl kəmplˈiːt. suːpˈɜːb mˈɛʒəɹɪŋ! jˌɔː mˈiːn ɪz vˈɛɹi klˈQs tə ðə tɹˈuː vˈaljuː.",
+  "seconds": 6.6,
+  "heard": "Practical Complete. Superb Measuring. Your mean is very close to the true value.",
   "same": true
  },
  "result.careful": {
   "text": "Practical complete. Careful work! Your mean is within five percent of the true value.",
-  "phonemes": "pɹˈæktəkᵊl kəmplˈit. kˈɛɹfᵊl wˈɜɹk! jˌʊɹ mˈin ɪz wɪðˈɪn fˈIv pəɹsˈɛnt ʌv ðə tɹˈu vˈælju.",
-  "seconds": 5.74,
-  "heard": "Practical complete, careful work, your mean is within 5% of the true value.",
+  "phonemes": "pɹˈaktɪkᵊl kəmplˈiːt. kˈɛːfʊl wˈɜːk! jˌɔː mˈiːn ɪz wɪðˈɪn fˈIv pəsˈɛnt ɒv ðə tɹˈuː vˈaljuː.",
+  "seconds": 6.86,
+  "heard": "Practical complete. Careful work. Your mean is within 5% of the true value.",
   "same": true
  },
  "result.start": {
   "text": "Practical complete. That is a good start. Next time, raise the plane more slowly, and you will come closer to the true value.",
-  "phonemes": "pɹˈæktəkᵊl kəmplˈit. ðˈæt ɪz ɐ ɡˈʊd stˈɑɹt. nˈɛkst tˈIm, ɹˈAz ðə plˈAn mˈɔɹ slˈOli, ænd ju wɪl kˈʌm klˈOsəɹ tə ðə tɹˈu vˈælju.",
-  "seconds": 7.85,
-  "heard": "Practical complete, that is a good start. Next time, raise the plane more slowly, and you will come closer to the true value.",
+  "phonemes": "pɹˈaktɪkᵊl kəmplˈiːt. ðˈat ɪz ɐ ɡˈʊd stˈɑːt. nˈɛkst tˈIm, ɹˈAz ðə plˈAn mˈɔː slˈQli, and juː wɪl kˈʌm klˈQsə tə ðə tɹˈuː vˈaljuː.",
+  "seconds": 8.93,
+  "heard": "Practical complete. That is a good start. Next time, raise the plane more slowly and you will come closer to the true value.",
   "same": true
  }
 }
