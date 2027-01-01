@@ -28,7 +28,7 @@ pipes = {k: KPipeline(lang_code=k, repo_id='hexgrad/Kokoro-82M') for k in 'ab'}
 SPEEDS = [SPEED, 0.95, 0.9, 0.98, 0.87]
 MEW = [None, 'mjˈu', 'mjˈuːʰ', 'mjuː']
 # The moment of the slip cannot wait for a slow sentence.
-QUICK = {'slipped': 1.06}
+QUICK = {'slipped': 1.06, 'race2': 0.9}
 # Words that this voice blurs when they are left to the dictionary.
 CLEAR = {'b': {'Lower it': '[Lower](/lˈQəɹ/) it'}, 'a': {}}
 
@@ -67,11 +67,12 @@ def save(name, audio, folder=OUT, bits='40k'):
 from faster_whisper import WhisperModel  # noqa: E402
 
 ears = WhisperModel('small.en', device='cpu', compute_type='int8')
-ONES = {'mu': 'mew', 'centre': 'center', '50': 'fifty', '100': 'one hundred', '5': 'five', '6': 'six', '5%': 'five percent', '1': 'one', '2': 'two', '3': 'three', '10': 'ten'}
+ONES = {'mu': 'mew', 'centre': 'center', '50': 'fifty', '100': 'one hundred', '5': 'five', '6': 'six', '5%': 'five percent', '1': 'one', '2': 'two', '3': 'three', '10': 'ten', '0.2': 'zero point two', '0.8': 'zero point eight', 'airplanes': 'aeroplanes', 'questlearn': 'quest learn', '4': 'four', 'i': 'i'}
 
 
 def words(t):
     t = t.lower().replace('%', ' percent').replace('-', ' ')
+    t = t.replace('0.2', 'zero point two').replace('0.8', 'zero point eight').replace('’', "'")
     t = re.sub(r"[^a-z0-9' ]", ' ', t)
     out = ' '.join(ONES.get(w, w) for w in t.split())
     return out.replace('setup', 'set up').split()
@@ -80,13 +81,21 @@ def words(t):
 def listen(name):
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', OUT / f'{name}.mp3', '-f', 'f32le', '-ac', '1', '-ar', '16000', '-'], check=True, capture_output=True).stdout
     # No hints are given, so that this is an honest listen.
-    segs, _ = ears.transcribe(np.frombuffer(raw, np.float32), beam_size=5)
-    return ' '.join(s.text.strip() for s in segs)
+    segs, _ = ears.transcribe(np.frombuffer(raw, np.float32), beam_size=5, word_timestamps=True)
+    segs = list(segs)
+    return ' '.join(s.text.strip() for s in segs), [[w.word.strip(), round(float(w.start), 2)] for s in segs for w in s.words]
 
 
 lines = json.loads(SCRIPT.read_text())
+# Lines that were recorded before and have not changed are kept as they are.
+NOTES = OUT.parent / f'report-{OUT.name}.json'
+old = json.loads(NOTES.read_text()) if NOTES.exists() else {}
 report = {}
 for name, text in lines.items():
+    kept = old.get(name)
+    if kept and kept['text'] == text and kept['same'] and kept.get('voice') == VOICE and (OUT / f'{name}.mp3').exists():
+        report[name] = kept
+        continue
     plain = text
     for k, v in PLAIN.items():
         plain = plain.replace(k, v)
@@ -95,7 +104,7 @@ for name, text in lines.items():
     for speed, mew in takes:
         audio, phonemes = speak(text, speed=speed, mew=mew)
         save(name, audio)
-        heard = listen(name)
+        heard, times = listen(name)
         tried.append(heard)
         if words(heard) == words(plain):
             break
@@ -104,12 +113,9 @@ for name, text in lines.items():
         # None was perfect, so the usual way of saying it stays, and a person should listen.
         audio, phonemes = speak(text, speed=takes[0][0])
         save(name, audio)
-    report[name] = {'text': text, 'phonemes': phonemes, 'seconds': round(len(audio) / RATE, 2), 'speed': round(speed, 2), 'mew': mew, 'heard': heard, 'same': same, 'tried': tried}
+    report[name] = {'text': text, 'voice': VOICE, 'phonemes': phonemes, 'seconds': round(len(audio) / RATE, 2), 'speed': round(speed, 2), 'mew': mew, 'heard': heard, 'same': same, 'tried': tried, 'times': times}
     print('ok  ' if same else 'LOOK', name, len(tried), report[name]['seconds'], '|', heard, flush=True)
 
-(OUT.parent / 'report.json').write_text(json.dumps(report, indent=1, ensure_ascii=False))
+NOTES.write_text(json.dumps(report, indent=1, ensure_ascii=False))
 print(sum(not r['same'] for r in report.values()), 'of', len(report), 'need a look;', round(sum(r['seconds'] for r in report.values())), 'seconds in all')
 
-sample = 'Raise the plane slowly, and keep watching the block. It slipped! Now read the height h, and work out {mu}.'
-for v in ['af_heart', 'bf_emma', 'hf_alpha']:
-    save(f'sample-{v}', speak(sample, v)[0], OUT.parent / 'samples', '64k')
