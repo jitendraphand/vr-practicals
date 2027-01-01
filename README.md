@@ -12,6 +12,7 @@ The same link works in three ways:
 
 - **Quest 3, bare hands:** pinch to hold things, press the keys with a fingertip.
 - **Quest 3, controllers:** trigger or grip to hold, point and press for the keys.
+- **Moving about:** left stick walks, right stick turns, pressing a stick goes back to the bench. With bare hands, point at the floor and pinch.
 - **Phone or laptop:** drag things on the screen.
 
 ## Run it
@@ -32,6 +33,8 @@ Add `?emulate=1` to the address to try the headset version on a computer, and `?
 - **Keys come to the hand.** The touch card appears only when there is something to type or answer, about 45 cm from the eyes, and its keys go in when pressed.
 - **The bench explains itself.** A ring marks what to pick up, dots lead to where it goes, and a ghost waits there. It turns green when letting go will work.
 - **Mistakes are met kindly.** Every message says what happened and what to do about it.
+- **A calm voice reads each new step once.** It turns the other sounds down while it speaks, shortens what has been heard before, and can be muted or heard again.
+- **Walking is gentle.** A real walking pace, turning in steps, and softly shaded edges while moving. Turning can be made smooth and the shading switched off.
 - **The room is light to draw.** Daylight is worked out once on a computer and saved as a picture, so the headset draws about 60 things for each eye, with one live shadow.
 
 ## How it is put together
@@ -50,9 +53,14 @@ A practical gives the base two things: what can be picked up, and a `Sheet` (the
 
 After moving furniture in `src/base/lab/layout.ts`, run `npm run light` to work out the daylight again. `scripts/make-pictures.py` draws the wood, stone and garden.
 
+### The voice
+
+The words are in `narration.en.json`. To change them, edit that file on the `narration` branch: GitHub records the clips again with Kokoro, checks each one by transcribing it, and saves them under `recorded/` on that branch. Copy them to `src/assets/voice/en`. Another language is another script and another folder with the same clip names.
+
 ## Made with
 
-three.js, TypeScript, Vite and Meta's IWER headset emulator, all open source (MIT or Apache 2.0). This code is under the MIT licence. The wood, stone, light and sounds are all made by code in this repository. Four things come from others, with their licences in `licences/`:
+three.js, TypeScript, Vite and Meta's IWER headset emulator, all open source (MIT or Apache 2.0). This code is under the MIT licence. The wood, stone, light and sounds are all made by code in this repository. The rest comes from others, with their licences in `licences/`:
 
 - hand and controller models from WebXR Input Profiles (MIT)
+- the narration clips, recorded with the Kokoro voice model (Apache 2.0, not included here)
 - the Anek Latin and Kalam typefaces, and one letter from Inter (SIL Open Font License)

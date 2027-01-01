@@ -28,6 +28,12 @@ export function wakeSound() {
     ctx = null;
   }
 }
+/** The sound system, once a press has allowed it. */
+export const audio = () => (ctx ? { ctx } : null);
+/** Lowers every other sound while someone is speaking. */
+export function duck(on: boolean) {
+  if (ctx && out) out.gain.setTargetAtTime(on ? 0.32 : 1, ctx.currentTime, on ? 0.05 : 0.25);
+}
 const live = () => (ctx && out && ctx.state === 'running' ? ctx : null);
 
 function burst(seconds: number, freq: number, gain: number, o: { attack?: number; q?: number; to?: number; delay?: number } = {}) {
@@ -108,6 +114,12 @@ export const sound = {
     tone(110, 0.16, 0.25, { to: 60 });
     sound.metal();
   },
+  /** A soft shoe on stone. */
+  step: () => {
+    burst(0.06, 260, 0.13, { q: 0.7 });
+    burst(0.05, 1500, 0.025, { delay: 0.018 });
+  },
+  turn: () => burst(0.07, 520, 0.06, { attack: 0.02, to: 900 }),
   /** A pen on paper. */
   write: () => [0, 0.09, 0.17, 0.27].forEach((d, i) => burst(0.07, 4200 + (i % 2) * 900, 0.05, { delay: d, attack: 0.015, q: 1.4 })),
   good: () => (bar(587, 0.15), bar(880, 0.15, 0.1)),

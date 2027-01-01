@@ -10,6 +10,11 @@ import { MODELS } from './base/hands.ts';
 import { sound, wakeSound } from './base/sound.ts';
 import { FrictionPractical } from './practicals/friction/index.ts';
 import { seeded } from './base/random.ts';
+import { Walk } from './base/walk.ts';
+import { Narrator } from './base/narrator.ts';
+import { voice } from './base/voice.ts';
+import { flip, prefs } from './base/prefs.ts';
+import { sounds } from './base/ui/faces.ts';
 import './style.css';
 
 const query = new URLSearchParams(location.search);
@@ -26,22 +31,43 @@ async function start() {
   const seed = query.get('seed');
   const practical = new FrictionPractical(stage, seeded(seed ? Number(seed) : crypto.getRandomValues(new Uint32Array(1))[0]));
   const headset = new Headset(stage);
+  const walk = new Walk(stage);
+  const clips = voice(FrictionPractical.narration);
+  const narrator = new Narrator(clips);
+  narrator.on = prefs.voice;
+  sounds.voice = clips.files.length > 0;
 
   const act = (a: string) => {
-    if (a === 'recentre') return stage.recentre();
+    if (a === 'recentre') return walk.home();
+    if (a === 'again') {
+      if (!prefs.voice) flip('voice');
+      return narrator.again();
+    }
+    if (a === 'voice' || a === 'smooth' || a === 'shade') {
+      flip(a);
+      sound.key();
+      if (a === 'voice') narrator.set(prefs.voice);
+      return;
+    }
     practical.session.kind = input.kind;
     if (practical.act(a)) sound.key();
   };
   const dom = new PanelDom($('sheet'), act);
   const input = new Input(stage, () => practical.things, () => headset.panels, act, wakeSound);
   practical.bench.holder = (item) => [input.pointer, ...input.hands].find((i) => i.held === item) ?? null;
+  input.onEmpty = (i) => void walk.go(i);
   dom.onCover = (c) => stage.covered(c);
 
   stage.onFrame = (dt) => {
+    walk.update(dt, input.hands, !!practical.bench.lifting);
     input.update();
+    walk.point(dt, input.hands, (i) => input.idle.has(i));
     practical.session.kind = input.kind;
     practical.update(dt);
+    headset.away = stage.inVR && walk.away;
     const s = practical.sheet();
+    // The first screen of a phone has its own words, and may not make a sound before it is touched.
+    if (stage.inVR || practical.session.begun) narrator.update(s.now.say, input.kind, dt);
     headset.update(s, practical.scale, stage.inVR, dt);
     if (!stage.inVR) dom.draw(s);
   };
@@ -50,6 +76,8 @@ async function start() {
   stage.onSession = (on) => {
     input.kind = on ? 'controller' : 'pointer';
     document.body.classList.toggle('in-vr', on);
+    narrator.forget();
+    if (!on) clips.stop();
   };
   const go = async () => {
     wakeSound();
@@ -85,9 +113,9 @@ async function start() {
   // Installed on the headset as an app, it should open straight into VR.
   if (ok && 'getDigitalGoodsService' in window) void go();
 
-  if (query.has('emulate') || query.has('test')) Object.assign(window, { lab: { input, stage, practical, headset, device, THREE, TABLE_Y } });
+  if (query.has('emulate') || query.has('test')) Object.assign(window, { lab: { input, stage, practical, headset, walk, narrator, clips, prefs, device, THREE, TABLE_Y } });
   document.body.classList.add('ready');
-  if (import.meta.env.PROD && 'serviceWorker' in navigator && !query.has('emulate') && !query.has('test')) void keepOffline();
+  if (import.meta.env.PROD && 'serviceWorker' in navigator && !query.has('emulate') && !query.has('test')) void keepOffline(clips.files);
 }
 
 start().catch((e) => {
@@ -97,12 +125,12 @@ start().catch((e) => {
 });
 
 /** Keeps everything the practical needs on the device, including the hands and controllers that load only in VR. */
-async function keepOffline() {
+async function keepOffline(more: string[]) {
   try {
     await navigator.serviceWorker.register('./sw.js');
     const ready = await navigator.serviceWorker.ready;
     const seen = performance.getEntriesByType('resource').map((e) => e.name);
-    const files = [...seen, ...Object.values(MODELS).map((u) => new URL(u, location.href).href)].filter((u) => u.startsWith(location.origin) && !u.includes('sw.js'));
+    const files = [...seen, ...[...Object.values(MODELS), ...more].map((u) => new URL(u, location.href).href)].filter((u) => u.startsWith(location.origin) && !u.includes('sw.js'));
     ready.active?.postMessage([location.href.split(/[?#]/)[0], ...new Set(files)]);
   } catch {
     /* works online all the same */

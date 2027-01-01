@@ -64,6 +64,11 @@ async function perform(r, way) {
   const { bench, practical, frame, until } = r;
   const session = () => practical.session;
   const log = [];
+  // Every line of narration that is asked for, in order.
+  const said = [];
+  const { clips } = window.lab;
+  const play = clips.play;
+  clips.play = (n) => (said.push(n), play(n));
   const start = () => r.world(r.V(-0.36 + 0.42, 0.76 + 0.045 + 0.03, 0));
   const top = () => bench.block.group.localToWorld(r.V(0, 0.05, 0));
   const plan = [0, 0, 0, 50, 100, 0];
@@ -118,7 +123,7 @@ async function perform(r, way) {
   await frame(70);
   if (way.picture) await way.picture('result');
   const w = practical.sheet().card;
-  return { log, phase: session().phase, score: `${w.score} / ${w.of}`, mean: session().mean, real: bench.model.mu.wood.s, sand: bench.model.mu.sandpaper.s };
+  return { log, said, phase: session().phase, score: `${w.score} / ${w.of}`, mean: session().mean, real: bench.model.mu.wood.s, sand: bench.model.mu.sandpaper.s };
 }
 
 const inHeadset = async (kind, seed) => {
@@ -250,6 +255,174 @@ const inHeadset = async (kind, seed) => {
   return { kind, ...result, errors };
 };
 
+/** Walks about with the sticks and by pointing at the floor, and checks that everything is still in reach afterwards. */
+const walking = async (seed) => {
+  const page = await browser.newPage({ viewport: { width: 640, height: 640 } });
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  await page.goto(`${base}?emulate=1&seed=${seed}`);
+  await page.waitForSelector('body.ready');
+  await page.click('#enter');
+  await page.waitForSelector('body.in-vr');
+  await page.exposeFunction('snap', async (n) => out && page.screenshot({ path: `${out}/walk-${n}.png` }));
+  const result = await page.evaluate(
+    async ([robotSrc]) => {
+      const r = new Function(`return (${robotSrc})()`)();
+      const { device, V, frame, bench, until, picture, THREE, stage, practical } = r;
+      const { walk, headset, prefs } = window.lab;
+      const near = (a, b, e, what) => {
+        if (Math.abs(a - b) > e) throw new Error(`${what}: ${a.toFixed(3)} instead of ${b.toFixed(3)}`);
+      };
+      const turn = () => {
+        const q = new THREE.Quaternion();
+        stage.head(V(), q);
+        const a = V(0, 0, -1).applyQuaternion(q).applyAxisAngle(V(0, 1, 0), -stage.room.rotation.y);
+        return Math.atan2(-a.x, -a.z);
+      };
+      const L = device.controllers.left;
+      const R = device.controllers.right;
+      const stick = (c, x, y) => c.updateAxes('thumbstick', x, y);
+      const rest = async (n = 20) => (stick(L, 0, 0), stick(R, 0, 0), await frame(n));
+      R.position.set(0.3, 1.1, -0.2);
+      L.position.set(-0.3, 1.1, -0.2);
+      await frame(12);
+      practical.act('begin');
+      await frame(10);
+      const start = walk.where();
+      const tall = stage.head(V()).y;
+      near(start.x, 0, 0.05, 'the starting place');
+
+      // Walking: about 1.25 m in a second, straight back from the bench.
+      stick(L, 0, 1);
+      await frame(45);
+      await rest();
+      let p = walk.where();
+      near(p.z - start.z, 1.25, 0.15, 'one second of walking');
+      near(p.x, start.x, 0.03, 'walking straight');
+      near(stage.head(V()).y, tall, 0.01, 'the height of the eyes');
+      if (!headset.away) throw new Error('the way back was not offered');
+      await picture('back');
+
+      // Turning in steps: one push is one step, however long it is held.
+      const a = turn();
+      stick(R, 1, 0);
+      await frame(30);
+      await rest();
+      near(turn() - a, -Math.PI / 4, 0.02, 'one step of turning');
+      const q = walk.where();
+      near(Math.hypot(q.x - p.x, q.z - p.z), 0, 0.02, 'turning on the spot');
+      await picture('turned');
+
+      // Forward is now where the student faces.
+      stick(L, 0, -1);
+      await frame(20);
+      await rest();
+      p = walk.where();
+      if (!(p.x > q.x + 0.25 && p.z < q.z - 0.25)) throw new Error('did not walk the way they were facing');
+
+      // Walls and furniture stop the way: push in every direction for a long time.
+      for (const [x, y] of [[1, 0], [0, -1], [-1, 0], [0, 1], [0.7, -0.7], [-0.7, 0.7]]) {
+        stick(L, x, y);
+        await frame(200);
+        p = walk.where();
+        if (Math.abs(p.x) > 3.7 || p.z < -3.1 || p.z > 3.3) throw new Error(`walked out of the room at ${p.x}, ${p.z}`);
+      }
+      await rest();
+      await picture('corner');
+
+      // Smooth turning, when it is chosen.
+      prefs.smooth = true;
+      const s0 = turn();
+      stick(R, -1, 0);
+      await frame(23);
+      await rest();
+      if (Math.abs(Math.atan2(Math.sin(turn() - s0), Math.cos(turn() - s0))) < 0.45) throw new Error('smooth turning did not turn');
+      prefs.smooth = false;
+
+      // Pressing a stick goes home, and the bench is in front again.
+      L.updateButtonValue('thumbstick', 1);
+      await frame(3);
+      L.updateButtonValue('thumbstick', 0);
+      await frame(30);
+      p = walk.where();
+      near(p.x, 0, 0.03, 'back at the bench');
+      near(p.z, 0.6, 0.03, 'back at the bench');
+      near(turn(), 0, 0.02, 'facing the bench');
+
+      // A thing in the hand comes along, keeps its place in the hand, and can still be put down properly.
+      const grip = async (to) => {
+        R.position.set(to.x, to.y + 0.02, to.z);
+        R.quaternion.set(Math.sin(-0.75), 0, 0, Math.cos(-0.75));
+        await frame(6);
+      };
+      await grip(r.centre(bench.block));
+      R.updateButtonValue('trigger', 1);
+      await frame(6);
+      if (bench.block.where !== 'held') throw new Error('could not pick up the block');
+      const gap = () => r.centre(bench.block).distanceTo(V().copy(R.position));
+      const g0 = gap();
+      stick(L, 0, 1);
+      for (let i = 0; i < 30; i++) {
+        await frame();
+        near(gap(), g0, 0.012, 'the block in the hand while walking');
+      }
+      await rest(4);
+      stick(R, 1, 0);
+      await frame(6);
+      stick(R, 0, 0);
+      await frame(4);
+      near(gap(), g0, 0.012, 'the block in the hand after turning');
+      R.updateButtonValue('trigger', 0);
+      await until(() => bench.block.where === 'home', 'the block back on its tray');
+
+      // Standing at the side of the bench, the keypad comes within reach of the new place.
+      L.updateButtonValue('thumbstick', 1);
+      await frame(3);
+      L.updateButtonValue('thumbstick', 0);
+      await frame(30);
+      stick(L, 1, 0);
+      await frame(14);
+      await rest(10);
+      bench.putBlock(0.42);
+      await frame(4);
+      while (bench.model.block === 'resting') {
+        bench.model.target = bench.model.theta + 0.006;
+        await frame();
+      }
+      bench.model.target = bench.model.theta;
+      await until(() => headset.card.shown === 1, 'the keypad', 200);
+      await frame(40);
+      const far = headset.card.group.getWorldPosition(V()).distanceTo(stage.head(V()));
+      near(far, 0.46, 0.08, 'the keypad within reach');
+      await picture('keypad');
+
+      // Bare hands, and a trigger: point at the floor and go there.
+      stick(L, 0, 1);
+      await frame(30);
+      await rest(30);
+      const b4 = walk.where();
+      R.position.set(0.25, 1.2, -0.15);
+      const spot = stage.room.localToWorld(V(b4.x + 0.2, 0, b4.z + 0.62));
+      const look = r.facing(V().copy(R.position), spot);
+      R.quaternion.set(look.x, look.y, look.z, look.w);
+      await frame(20);
+      await picture('floor');
+      R.updateButtonValue('trigger', 1);
+      await frame(3);
+      R.updateButtonValue('trigger', 0);
+      await frame(30);
+      p = walk.where();
+      near(p.z, b4.z + 0.62, 0.12, 'going to the spot on the floor');
+      return { at: [p.x.toFixed(2), p.z.toFixed(2)] };
+    },
+    [robot.toString()],
+  );
+  await page.close();
+  assert.deepEqual(errors, []);
+  return result;
+};
+
 const onPhone = async (seed) => {
   const page = await phone.newPage({ viewport: { width: 412, height: 860 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   const errors = [];
@@ -347,7 +520,7 @@ const onPhone = async (seed) => {
 
 let failed = 0;
 const only = process.env.ONLY;
-const jobs = { controllers: () => inHeadset('controllers', 5), hands: () => inHeadset('hands', 8), phone: () => onPhone(12) };
+const jobs = { walking: () => walking(5), controllers: () => inHeadset('controllers', 5), hands: () => inHeadset('hands', 8), phone: () => onPhone(12) };
 await Promise.all(
   Object.entries(jobs)
     .filter(([name]) => !only || name === only)
@@ -355,11 +528,19 @@ await Promise.all(
     const t = Date.now();
     try {
       const r = await job();
+      if (name === 'walking') return void console.log(`ok   walking: sticks, turning, walls, things in hand, keypad and floor, ${((Date.now() - t) / 1000).toFixed(0)} s`);
       assert.equal(r.phase, 'result');
       assert.equal(r.score, '10 / 10');
       assert.ok(Math.abs(r.mean / r.real - 1) < 0.06, `mean ${r.mean} against ${r.real}`);
       assert.ok(r.log[5].mu > r.log[0].mu + 0.05, 'sandpaper grips more than wood');
       assert.deepEqual(r.errors, []);
+      const way = { controllers: 'controller', hands: 'hand', phone: 'pointer' }[name];
+      for (const line of [`place.${way}`, `raise.${way}`, 'slipped', 'read', 'saved', 'sand', 'question1']) assert.ok(r.said.includes(line), `never said "${line}": ${r.said}`);
+      // The pretend student is so quick that one of the two lines about the weights can be skipped.
+      assert.ok(r.said.some((s) => /^add/.test(s)));
+      assert.match(r.said.at(-1), /^result/);
+      for (const n of ['place', 'raise', 'flat']) assert.ok(r.said.filter((s) => s.startsWith(`${n}.`) && !s.endsWith('.short')).length <= 2, `${n} was read in full too often`);
+      assert.ok(!r.said.some((s, i) => s === r.said[i - 1]), `said twice in a row: ${r.said}`);
       console.log(`ok   ${name}: 6 readings, mean μ ${r.mean}, built-in μ ${r.real.toFixed(3)}, score ${r.score}, ${((Date.now() - t) / 1000).toFixed(0)} s`);
       console.log('    ', r.log.map((x) => `${x.h}→${x.mu}`).join('  '));
     } catch (e) {

@@ -10,12 +10,16 @@ import { Petals } from './petals.ts';
 import type { Rand } from './physics.ts';
 import { FrictionSession } from './session.ts';
 
+const clips = (found: Record<string, string>) => Object.fromEntries(Object.entries(found).map(([path, url]) => [path.split('/').pop()!.replace('.mp3', ''), url]));
+
 const WIDE: View = { at: [-0.035, TABLE_Y + 0.185, 0.05], from: [0, 0.5, 1], w: 1.02, h: 0.72 };
 
 export class FrictionPractical implements Practical {
   bench: Bench;
   session: FrictionSession;
   private stage: Stage;
+  /** Recorded narration, by name. Another language is another folder of clips with the same names. */
+  static narration = clips(import.meta.glob<string>('../../assets/voice/en/*.mp3', { eager: true, query: '?url', import: 'default' }));
   private petals: Petals;
   private close = false;
   private heard = '';
@@ -26,7 +30,7 @@ export class FrictionPractical implements Practical {
     const b = (this.bench = new Bench(stage.bench, stage.pic, rand));
     this.session = new FrictionSession(() => b.model.mu);
     b.onPlaced = () => this.session.placed();
-    b.onBlocked = () => this.session.say(TEXT.oops.sheetBlocked);
+    b.onBlocked = () => this.session.tell(TEXT.oops.sheetBlocked);
     b.model.onSlip = (e) => {
       this.session.observe(b.view());
       this.session.slipped(e);

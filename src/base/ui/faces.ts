@@ -2,6 +2,7 @@
 // Sizes are in millimetres.
 import type { Choice, Keypad, Result, Sheet, Tone, Welcome } from '../sheet.ts';
 import { C, glyphs, HAND, Pen, TONE } from './theme.ts';
+import { prefs } from '../prefs.ts';
 import type { Face, Panel } from './panel.ts';
 
 /** A small picture for the tone of a message: an arrow for "do this", a tick, or an exclamation mark. */
@@ -16,10 +17,34 @@ function badge(p: Pen, x: number, y: number, r: number, tone: Tone) {
   }
 }
 
+/** Whether there is a voice to hear. Without one, its keys are left out. */
+export const sounds = { voice: false };
+
+function speaker(p: Pen, x: number, y: number, r: number, color: string, on: boolean) {
+  p.line([[x - r, y - r * 0.3], [x - r * 0.5, y - r * 0.3], [x, y - r * 0.8], [x, y + r * 0.8], [x - r * 0.5, y + r * 0.3], [x - r, y + r * 0.3], [x - r, y - r * 0.3]], color, r * 0.2);
+  const { g, k } = p;
+  if (!on) return void (p.line([[x + r * 0.45, y - r * 0.35], [x + r * 1.1, y + r * 0.35]], color, r * 0.2), p.line([[x + r * 1.1, y - r * 0.35], [x + r * 0.45, y + r * 0.35]], color, r * 0.2));
+  for (const q of [0.5, 0.95]) {
+    g.beginPath();
+    g.arc((x + r * 0.15) * k, y * k, r * q * k, -0.75, 0.75);
+    g.stroke();
+  }
+}
+function replay(p: Pen, x: number, y: number, r: number, color: string) {
+  const { g, k } = p;
+  g.beginPath();
+  g.arc(x * k, y * k, r * k, -2.2, 2.9);
+  g.strokeStyle = color;
+  g.lineWidth = r * 0.24 * k;
+  g.stroke();
+  const [a, b] = [x + Math.cos(-2.2) * r, y + Math.sin(-2.2) * r];
+  p.line([[a - r * 0.1, b - r * 0.62], [a, b], [a + r * 0.62, b - r * 0.02]], color, r * 0.24);
+}
+
 /** Behind the apparatus: the one thing to do now. */
 export const guide: Face = {
-  size: (s) => (s.card && s.card.kind !== 'keypad' ? null : [640, 210]),
-  key: (s) => [s.now, s.progress],
+  size: (s) => (s.card && s.card.kind !== 'keypad' ? null : [640, sounds.voice ? 274 : 210]),
+  key: (s) => [s.now, s.progress, prefs.voice],
   paint(panel, s) {
     const p = panel.pen;
     badge(p, 66, 105, 34, s.now.tone);
@@ -31,6 +56,9 @@ export const guide: Face = {
     p.text(s.now.title, 124, 101 + y, size, { weight: 650 });
     p.text(s.now.detail, 124, 137 + y, 24.5, { color: '#dfe9e4', width: 492, weight: 420, lead: 1.24 });
     dots(p, s, 640 - 26, 41 + y, 4.4, 15);
+    if (!sounds.voice) return;
+    panel.button('again', 124, 200, 196, 52, { fill: C.ink2, r: 14, paint: () => (replay(p, 152, 226, 10, C.soft), p.text('Hear again', 174, 233, 20, { color: C.white, weight: 600 })) });
+    panel.button('voice', 336, 200, 196, 52, { fill: C.ink2, r: 14, paint: () => (speaker(p, 364, 226, 11, C.soft, prefs.voice), p.text(prefs.voice ? 'Voice on' : 'Voice off', 388, 233, 20, { color: C.white, weight: 600 })) });
   },
 };
 
@@ -43,6 +71,43 @@ function dots(p: Pen, s: Sheet, right: number, y: number, r: number, step: numbe
     else p.disc(x, y, r - 0.7, null, C.edge, 1.4);
   }
 }
+
+/** On the bench at the left: how to get about, and how it should feel. */
+export const moving: Face = {
+  size: () => [300, 196],
+  key: () => [prefs.smooth, prefs.shade, prefs.voice],
+  paint(panel) {
+    const p = panel.pen;
+    p.text('Moving about', 18, 32, 18, { weight: 650 });
+    const rows: [string, string][] = [['Left stick', 'walk'], ['Right stick', 'turn'], ['Press a stick', 'back to the bench'], ['Bare hands', 'point at the floor and pinch']];
+    rows.forEach(([a, b], i) => {
+      p.text(a, 18, 55 + i * 17, 13, { weight: 650 });
+      p.text(b, 108, 55 + i * 17, 13, { color: C.soft, weight: 450 });
+    });
+    const keys: [string, string, string][] = [['smooth', 'Turning', prefs.smooth ? 'Smooth' : 'In steps'], ['shade', 'Edge shade', prefs.shade ? 'On' : 'Off']];
+    if (sounds.voice) keys.push(['voice', 'Voice', prefs.voice ? 'On' : 'Off']);
+    const w = (264 - 12 * (keys.length - 1)) / keys.length;
+    keys.forEach(([id, small, text], i) => {
+      const x = 18 + i * (w + 12);
+      panel.button(id, x, 126, w, 54, {
+        r: 10,
+        paint: () => {
+          p.text(small, x + w / 2, 146, 12, { align: 'center', color: C.soft, weight: 500 });
+          p.text(text, x + w / 2, 167, 16, { align: 'center', weight: 650 });
+        },
+      });
+    });
+  },
+};
+
+/** Follows a student who has walked away. */
+export const wayBack: Face = {
+  size: () => [220, 64],
+  key: () => 0,
+  paint(panel) {
+    strong(panel, 'recentre', 'Back to the bench', 8, 8, 204, 48);
+  },
+};
 
 /** On its stand at the right: the class register, filled in by hand. */
 export const register: Face = {
@@ -110,7 +175,7 @@ export const touchCard: Face = {
 };
 
 function strong(panel: Panel, id: string, text: string, x: number, y: number, w: number, h: number) {
-  panel.button(id, x, y, w, h, { fill: C.marigold, edge: 'rgba(255,255,255,.45)', r: 8, paint: () => label(panel.pen, text, x + w / 2, y + h / 2, 11.5) });
+  panel.button(id, x, y, w, h, { fill: C.marigold, edge: 'rgba(255,255,255,.45)', r: 8, paint: () => label(panel.pen, text, x + w / 2, y + h / 2, Math.max(11.5, h * 0.36)) });
 }
 
 function welcome(panel: Panel, c: Welcome) {

@@ -1,7 +1,8 @@
 // Every word the student reads in this practical. Translate this one file to get a Marathi or Hindi version.
 import type { Kind } from '../../base/sheet.ts';
 
-type Words = { title: string; detail: string };
+/** say names the clip in narration.en.json that goes with these words. */
+type Words = { title: string; detail: string; say: string };
 /** Chooses the words that fit the student's hands, controllers or touch screen. */
 const by = (k: Kind, hand: string, controller: string, pointer: string) => (k === 'hand' ? hand : k === 'controller' ? controller : pointer);
 
@@ -45,57 +46,58 @@ export const TEXT = {
   },
 
   now: {
-    flat: (k: Kind): Words => ({
+    flat: (k: Kind): Words => ({ say: 'flat',
       title: 'Lower the plane',
       detail: by(k, 'Pinch the red handle and bring it down flat.', 'Hold the trigger on the red handle and bring it down flat.', 'Drag the red handle down until the plane is flat.'),
     }),
-    place: (k: Kind): Words => ({
+    place: (k: Kind): Words => ({ say: 'place',
       title: 'Place the block',
       detail: by(k, 'Pinch the block and set it on the red start line.', 'Pick it up with the trigger and set it on the red start line.', 'Drag the block onto the red start line.'),
     }),
-    drop: (k: Kind): Words => ({
+    drop: (k: Kind): Words => ({ say: 'drop',
       title: 'Now let go',
       detail: by(k, 'Open your fingers and the block will settle in place.', 'Release the trigger and the block will settle in place.', 'Lift your finger and the block will settle in place.'),
     }),
     add: (_k: Kind, n: number): Words => ({
+      say: n === 50 ? 'add50' : 'add100',
       title: n === 50 ? 'Add a 50 g weight' : 'Add the second weight',
       detail: n === 50 ? 'Rest one brass weight on top of the block.' : 'Rest it beside the first, to make 100 g.',
     }),
-    unload: (_k: Kind): Words => ({ title: 'Take the weight off', detail: 'This reading needs less load on the block.' }),
-    blockOff: (k: Kind): Words => ({
+    unload: (_k: Kind): Words => ({ say: 'unload', title: 'Take the weight off', detail: 'This reading needs less load on the block.' }),
+    blockOff: (k: Kind): Words => ({ say: 'blockOff',
       title: 'Take the block off',
       detail: by(k, 'Lift it back to the tray, to make room for the sandpaper.', 'Lift it back to the tray, to make room for the sandpaper.', 'Drag it back to the tray, to make room for the sandpaper.'),
     }),
-    sand: (_k: Kind): Words => ({ title: 'Lay the sandpaper', detail: 'Spread it along the plane. It will fit itself in place.' }),
-    unsand: (_k: Kind): Words => ({ title: 'Remove the sandpaper', detail: 'This reading is on plain wood.' }),
-    raise: (k: Kind): Words => ({
+    sand: (_k: Kind): Words => ({ say: 'sand', title: 'Lay the sandpaper', detail: 'Spread it along the plane. It will fit itself in place.' }),
+    unsand: (_k: Kind): Words => ({ say: 'unsand', title: 'Remove the sandpaper', detail: 'This reading is on plain wood.' }),
+    raise: (k: Kind): Words => ({ say: 'raise',
       title: 'Raise the plane slowly',
       detail: by(k, 'Pinch the red handle and lift. Watch the block.', 'Hold the trigger on the red handle and lift. Watch the block.', 'Drag the red handle up. Watch the block.'),
     }),
-    raising: (_k: Kind): Words => ({ title: 'Slow and steady', detail: 'Stop the moment the block slips.' }),
-    tooFast: (_k: Kind): Words => ({ title: 'A little slower', detail: 'A quick lift shakes the block loose too early.' }),
-    slipped: (_k: Kind): Words => ({ title: 'It slipped! Let go', detail: 'The plane will stay exactly where it is.' }),
-    read: (_k: Kind): Words => ({ title: 'Read the height h', detail: 'Find where the red line meets the scale, then type it in.' }),
-    mu: (_k: Kind, h: string): Words => ({ title: 'Work out μ', detail: `Divide h by b: ${h} ÷ 50.0, to two decimal places.` }),
-    mean: (_k: Kind): Words => ({ title: 'Find the mean', detail: 'Average the first five values of μ.' }),
-    questions: (_k: Kind): Words => ({ title: 'What did you find?', detail: 'Your table holds the answers.' }),
-    done: (_k: Kind): Words => ({ title: 'Practical complete', detail: 'Well done. Your table is in the register.' }),
+    raising: (_k: Kind): Words => ({ say: 'raising', title: 'Slow and steady', detail: 'Stop the moment the block slips.' }),
+    tooFast: (_k: Kind): Words => ({ say: 'tooFast', title: 'A little slower', detail: 'A quick lift shakes the block loose too early.' }),
+    slipped: (_k: Kind): Words => ({ say: 'slipped!', title: 'It slipped! Let go', detail: 'The plane will stay exactly where it is.' }),
+    read: (_k: Kind): Words => ({ say: 'read', title: 'Read the height h', detail: 'Find where the red line meets the scale, then type it in.' }),
+    mu: (_k: Kind, h: string): Words => ({ say: 'mu', title: 'Work out μ', detail: `Divide h by b: ${h} ÷ 50.0, to two decimal places.` }),
+    mean: (_k: Kind): Words => ({ say: 'mean', title: 'Find the mean', detail: 'Average the first five values of μ.' }),
+    questions: (_k: Kind): Words => ({ say: 'questions', title: 'What did you find?', detail: 'Your table holds the answers.' }),
+    done: (_k: Kind): Words => ({ say: 'done', title: 'Practical complete', detail: 'Well done. Your table is in the register.' }),
   },
 
   /** When something goes wrong: what happened, and what to do about it. Never a scolding. */
   oops: {
-    rushed: { title: 'Good try, a bit too quick', detail: 'The quick lift shook the block loose early. Lower the plane and lift more gently.' },
-    setup: { title: 'Almost, but check the set-up', detail: 'The surface or the load does not match this reading. Lower the plane and set it up again.' },
-    past: (cm: string) => ({ title: 'The plane moved on', detail: `It is ${cm} cm away from where the block slipped. Lower it and try once more.` }),
-    lookAgain: { title: 'Look once more', detail: 'That is not close to the red line. Check the scale again.' },
-    muAgain: (h: string) => ({ title: 'Not quite, try again', detail: `Work out ${h} ÷ 50.0. Tip: double h, then divide by 100.` }),
-    muGiven: (h: string, mu: string) => ({ title: 'Here is how it goes', detail: `${h} ÷ 50.0 = ${mu}. I have filled it in, so you can carry on.` }),
-    meanAgain: { title: 'Not quite, try again', detail: 'Divide the sum of the five values by 5.' },
-    meanGiven: (m: string) => ({ title: 'Here is the mean', detail: `It comes to ${m}. I have filled it in for you.` }),
-    sheetBlocked: { title: 'Block first, then sandpaper', detail: 'Take the block off before you move the sandpaper.' },
+    rushed: { say: 'rushed', title: 'Good try, a bit too quick', detail: 'The quick lift shook the block loose early. Lower the plane and lift more gently.' },
+    setup: { say: 'setup', title: 'Almost, but check the set-up', detail: 'The surface or the load does not match this reading. Lower the plane and set it up again.' },
+    past: (cm: string) => ({ say: 'past', title: 'The plane moved on', detail: `It is ${cm} cm away from where the block slipped. Lower it and try once more.` }),
+    lookAgain: { say: 'lookAgain', title: 'Look once more', detail: 'That is not close to the red line. Check the scale again.' },
+    muAgain: (h: string) => ({ say: 'muAgain', title: 'Not quite, try again', detail: `Work out ${h} ÷ 50.0. Tip: double h, then divide by 100.` }),
+    muGiven: (h: string, mu: string) => ({ say: 'muGiven', title: 'Here is how it goes', detail: `${h} ÷ 50.0 = ${mu}. I have filled it in, so you can carry on.` }),
+    meanAgain: { say: 'meanAgain', title: 'Not quite, try again', detail: 'Divide the sum of the five values by 5.' },
+    meanGiven: (m: string) => ({ say: 'meanGiven', title: 'Here is the mean', detail: `It comes to ${m}. I have filled it in for you.` }),
+    sheetBlocked: { say: 'sheetBlocked', title: 'Block first, then sandpaper', detail: 'Take the block off before you move the sandpaper.' },
   },
   good: {
-    saved: (n: number) => ({ title: `Reading ${n} saved`, detail: 'Now lower the plane for the next one.' }),
+    saved: (n: number) => ({ say: 'saved', title: `Reading ${n} saved`, detail: 'Now lower the plane for the next one.' }),
   },
 
   keypad: {

@@ -1,7 +1,8 @@
 // The same Sheet on a phone or laptop: the lab fills the screen, with one instruction above it and a card that
 // slides up only when there is something to type, answer or read.
 import type { Action, Result, Sheet, Tone } from '../sheet.ts';
-import { numberLine } from './faces.ts';
+import { numberLine, sounds } from './faces.ts';
+import { prefs } from '../prefs.ts';
 import { glyphs, Pen } from './theme.ts';
 
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = '') => {
@@ -10,7 +11,7 @@ const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = '') 
   if (text) e.textContent = glyphs(text);
   return e;
 };
-const ICON: Record<Tone | 'del' | 'ok' | 'table' | 'close', string> = {
+const ICON: Record<Tone | 'del' | 'ok' | 'table' | 'close' | 'again' | 'voice' | 'mute', string> = {
   info: 'M5 12h13M12.5 6.5 18 12l-5.5 5.5',
   good: 'M5 12.5 10 17.5 19 7',
   warn: 'M12 5v9M12 18.4v.2',
@@ -18,6 +19,9 @@ const ICON: Record<Tone | 'del' | 'ok' | 'table' | 'close', string> = {
   ok: 'M5 12.5 10 17.5 19 7',
   table: 'M4 5h16v14H4zM4 10h16M10 5v14',
   close: 'M6 6l12 12M18 6 6 18',
+  again: 'M4.5 5v5h5M5 10a8 8 0 1 1-.6 4.5',
+  voice: 'M4 9.5h3.5L12 5.5v13L7.5 14.5H4zM15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11',
+  mute: 'M4 9.5h3.5L12 5.5v13L7.5 14.5H4zM16 9.5l5 5M21 9.5l-5 5',
 };
 const icon = (name: keyof typeof ICON) => {
   const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -96,7 +100,7 @@ export class PanelDom {
 
   draw(s: Sheet) {
     const c = s.card;
-    if (this.fresh('now', [s.now, s.progress])) this.drawGuide(s);
+    if (this.fresh('now', [s.now, s.progress, prefs.voice])) this.drawGuide(s);
     if (this.fresh('card', [c, s.canRedo, s.redo])) this.drawCard(s);
     if (this.fresh('table', [s.table, s.steps, s.canRedo])) this.drawRegister(s);
     const kind = c?.kind ?? 'none';
@@ -117,6 +121,19 @@ export class PanelDom {
     row.append(el('span', '', s.now.label), dots);
     words.append(row, el('h2', '', s.now.title), el('p', '', s.now.detail));
     this.guide.replaceChildren(dot, words);
+    if (!sounds.voice) return;
+    const keys = el('div', 'sound');
+    for (const [a, name, label] of [
+      ['again', 'again', 'Hear this step again'],
+      ['voice', prefs.voice ? 'voice' : 'mute', prefs.voice ? 'Turn the voice off' : 'Turn the voice on'],
+    ] as const) {
+      const b = this.button(a, '', 'small');
+      b.append(icon(name));
+      b.setAttribute('aria-label', label);
+      b.title = label;
+      keys.append(b);
+    }
+    this.guide.append(keys);
   }
 
   private drawCard(s: Sheet) {

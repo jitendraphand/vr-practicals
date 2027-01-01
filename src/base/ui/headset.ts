@@ -8,21 +8,32 @@ import type { Sheet } from '../sheet.ts';
 import type { Stage } from '../stage.ts';
 import { TABLE_Y } from '../lab/layout.ts';
 import { texture, SCALE_CM, SCALE_ZERO_CM } from '../textures.ts';
-import { guide, LENS, register, touchCard } from './faces.ts';
+import { guide, LENS, moving, register, touchCard, wayBack } from './faces.ts';
 import { Panel } from './panel.ts';
 import { C } from './theme.ts';
+
+const UP = new THREE.Vector3(0, 1, 0);
 
 export class Headset {
   guide = new Panel(guide, 1.5, { radius: 26 });
   register = new Panel(register, 2.2, { radius: 3, paper: true });
   card = new Panel(touchCard, 4, { radius: 13 });
-  panels = [this.guide, this.register, this.card];
+  moving = new Panel(moving, 2.2, { radius: 14 });
+  back = new Panel(wayBack, 3, { radius: 16 });
+  panels = [this.guide, this.register, this.card, this.moving, this.back];
+  /** Set when the student has walked off. */
+  away = false;
   private stage: Stage;
   private stand = new THREE.Group();
   private lens: THREE.Group | null = null;
   private lensMap: THREE.Texture | null = null;
   private kind = '';
   private from = new THREE.Vector3();
+  /** Where the card was last set out from, and how long the student has stood still somewhere else. */
+  private stand0 = new THREE.Vector3();
+  private still = 0;
+  private now = new THREE.Vector3();
+  private was = new THREE.Vector3();
 
   constructor(stage: Stage) {
     this.stage = stage;
@@ -49,12 +60,28 @@ export class Headset {
     this.face(this.register.group, book, e);
     this.stand.position.copy(this.register.group.position);
     this.stand.rotation.copy(this.register.group.rotation);
+    this.face(this.moving.group, new THREE.Vector3(-0.66, TABLE_Y + 0.1, -0.1), e);
+    this.reach();
+  }
+
+  /** Puts the touch card within arm's reach of where the student really stands, looking towards the bench. */
+  private reach() {
+    const e = this.standing();
+    this.stand0.copy(e);
+    const turn = Math.atan2(e.x - 0, e.z + 0.02);
     // The keypad sits just under the place where the red line meets the scale, a little to the right.
     const at: Record<string, [number, number, number]> = { welcome: [0, -0.12, -0.43], keypad: [0.14, -0.3, -0.315], choice: [-0.085, -0.06, -0.43], result: [-0.085, -0.13, -0.43] };
     const dir = new THREE.Vector3(...(at[this.kind] ?? at.choice));
     // A question grows downwards when its answer appears, so that the options stay where they were.
     if (this.kind === 'choice') dir.y -= this.card.h / 2000;
+    dir.applyAxisAngle(UP, Math.abs(e.x) < 0.3 && e.z > 0 ? 0 : turn);
     this.face(this.card.group, e.clone().add(dir), e);
+  }
+  /** The student's eyes in the bench's space, or the usual place when they are not beside the bench. */
+  private standing() {
+    const p = this.now;
+    const d = Math.hypot(p.x, p.z);
+    return d > 0.3 && d < 1.45 && Math.abs(p.y - this.stage.eye.y) < 0.5 ? p.clone() : this.stage.eye.clone();
   }
 
   /** A small walnut stand with a brass clip, like the ones used for music. */
@@ -100,13 +127,42 @@ export class Headset {
     this.lensMap!.offset.y = (SCALE_ZERO_CM + scale.hCm) / SCALE_CM - this.lensMap!.repeat.y / 2;
   }
 
+  private follow(dt: number) {
+    const st = this.stage;
+    this.now.copy(st.bench.worldToLocal(st.head(new THREE.Vector3())));
+    // Once the student has settled in a new place, the card comes to them. It never moves while they do.
+    this.still = this.now.distanceTo(this.was) < 0.25 * dt + 0.0005 ? this.still + dt : 0;
+    this.was.copy(this.now);
+    const e = this.standing();
+    if (this.still > 0.35 && Math.hypot(e.x - this.stand0.x, e.z - this.stand0.z) > 0.22) this.reach();
+    // The guide turns to whoever is reading it.
+    const g = this.guide.group;
+    const d = this.now.clone().sub(g.position);
+    if (Math.hypot(d.x, d.z) > 0.35) {
+      const yaw = Math.atan2(d.x, d.z);
+      g.rotation.y += Math.atan2(Math.sin(yaw - g.rotation.y), Math.cos(yaw - g.rotation.y)) * (1 - Math.exp(-dt / 0.25));
+      g.rotation.x = -Math.atan2(d.y, Math.hypot(d.x, d.z));
+    }
+    // The way back floats low and ahead, and catches up gently instead of being fixed to the face.
+    if (!this.away) return;
+    const q = new THREE.Quaternion();
+    const h = st.head(new THREE.Vector3(), q);
+    const ahead = new THREE.Vector3(0, 0, -1).applyQuaternion(q).setY(0).normalize();
+    const want = st.bench.worldToLocal(h.addScaledVector(ahead, 1.0).setY(h.y - 0.42));
+    const b = this.back.group;
+    if (!b.visible || b.position.distanceTo(want) > 1.5) b.position.copy(want);
+    else if (b.position.distanceTo(want) > 0.18) b.position.lerp(want, 1 - Math.exp(-dt / 0.35));
+    this.face(b, b.position.clone(), this.now);
+  }
+
   update(s: Sheet, scale: { picture: HTMLCanvasElement; hCm: number } | undefined, on: boolean, dt: number) {
     if ((s.card && s.card.kind !== this.kind) || !this.from.equals(this.stage.eye)) {
       this.kind = s.card?.kind ?? this.kind;
       this.place();
     }
     this.stand.visible = on;
-    for (const p of this.panels) p.update(s, on, dt);
+    if (on) this.follow(dt);
+    for (const p of this.panels) p.update(s, on && (p !== this.back || this.away), dt);
     if (scale) this.window(scale);
     if (this.lens) this.lens.visible = s.card?.kind === 'keypad' && s.card.lens;
   }

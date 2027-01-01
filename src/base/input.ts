@@ -44,6 +44,15 @@ export class Interactor {
   buzz(strength: number, ms: number) {
     this.pulse(strength, ms);
   }
+  /** Draws the beam to a spot on the floor. */
+  land(_height: number, at: THREE.Vector3) {
+    if (!this.line) return;
+    this.line.visible = true;
+    this.line.position.copy(this.ray.origin);
+    this.line.quaternion.setFromUnitVectors(AHEAD, this.ray.direction);
+    this.line.scale.set(1, 1, at.distanceTo(this.ray.origin));
+    (this.line.material as THREE.MeshBasicMaterial).opacity = 0.6;
+  }
   line: THREE.Mesh | null = null;
   dot: THREE.Mesh | null = null;
 }
@@ -61,6 +70,10 @@ export class Input {
   private caster = new THREE.Raycaster();
   private lit = new Set<Grabbable>();
   private wasHot = '';
+  /** A press with nothing under it, which may be a wish to go somewhere. */
+  onEmpty: (i: Interactor) => void = () => {};
+  /** Hands and controllers that are pointing at nothing. */
+  idle = new Set<Interactor>();
   /** What the student used last, for the words on the guide. */
   kind: Kind = 'pointer';
 
@@ -204,6 +217,7 @@ export class Input {
       this.kind = i.kind;
       this.onAction(a.key.id);
     } else if (a?.g) this.take(i, a.g, a.at, a.d);
+    else if (!a) this.onEmpty(i);
   }
 
   private take(i: Interactor, g: Grabbable, at: THREE.Vector3, reach: number) {
@@ -227,6 +241,7 @@ export class Input {
   update() {
     const glowing = new Set<Grabbable>();
     let hot = '';
+    this.idle.clear();
     for (const p of this.panels()) {
       p.hover.clear();
       p.hideCursor();
@@ -254,6 +269,7 @@ export class Input {
       const g = touching ? null : this.nearest(i);
       if (g) glowing.add(g);
       const a = g || touching ? null : this.aim(i);
+      if (!g && !touching && !a) this.idle.add(i);
       if (a?.panel && a.key) {
         a.panel.hover.add(a.key.id);
         hot += a.key.id;

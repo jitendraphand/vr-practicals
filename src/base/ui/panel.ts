@@ -163,7 +163,7 @@ export class Panel {
     const { w: W, h: H } = this;
     const X = (x: number) => (x - W / 2) / 1000;
     const Y = (y: number) => (H / 2 - y) / 1000;
-    const slab = (x: number, y: number, w: number, h: number, r: number, zTop: number, zBase: number, shade: number) => {
+    const slab = (x: number, y: number, w: number, h: number, r: number, zTop: number, zBase: number, shade: number, back = false) => {
       const from = pos.length / 3;
       const rim: [number, number][] = [];
       for (const [cx, cy, a0] of [
@@ -195,9 +195,19 @@ export class Panel {
         const [a, b, c, d] = [from + 1 + n + i, from + 1 + n + j, from + 1 + 2 * n + i, from + 1 + 2 * n + j];
         idx.push(a, b, c, b, d, c);
       }
+      if (back) {
+        // Seen from behind, a panel is a plain dark board.
+        const b = pos.length / 3;
+        for (const [q, r] of [[x + w / 2, y + h / 2], ...rim]) {
+          pos.push(X(q), Y(r), zBase);
+          uv.push(3 / W, 0.5);
+          col.push(0.5, 0.5, 0.5);
+        }
+        for (let i = 0; i < n; i++) idx.push(b, b + 1 + i, b + 1 + ((i + 1) % n));
+      }
       return [from, pos.length / 3 - from];
     };
-    slab(0, 0, W, H, this.radius, 0, -0.008, 0.7);
+    slab(0, 0, W, H, this.radius, 0, -0.008, 0.7, true);
     for (const k of this.keys) [k.at, k.n] = slab(k.x, k.y, k.w, k.h, k.r, KEY.up, 0, 0.62);
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));

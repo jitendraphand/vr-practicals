@@ -18,6 +18,8 @@ THREE.ShaderChunk.tonemapping_pars_fragment = THREE.ShaderChunk.tonemapping_pars
   }`,
 );
 
+const UP = new THREE.Vector3(0, 1, 0);
+
 /** A place for the flat-screen camera to look at, and how much of it has to fit in the picture. */
 export interface View {
   at: [number, number, number];
@@ -44,6 +46,8 @@ export class Stage {
   test = { dt: 0, draw: true };
   /** How much of the flat screen is covered by panels, in pixels. */
   cover = { top: 0, bottom: 0, left: 0, right: 0 };
+  /** Between the two eyes, read afresh every frame. */
+  private gaze = { at: new THREE.Vector3(0, 1.6, 0), turn: new THREE.Quaternion() };
   private needPlace = false;
   private last = 0;
   private time = 0;
@@ -203,6 +207,31 @@ export class Stage {
     this.onSession(true);
   }
 
+  /** The student's head, in the world. Returns the position. */
+  head(at: THREE.Vector3, turn?: THREE.Quaternion) {
+    turn?.copy(this.inVR ? this.gaze.turn : this.camera.quaternion);
+    return at.copy(this.inVR ? this.gaze.at : this.camera.position);
+  }
+  /** Walks by this much, measured in the room: everything else moves the other way. */
+  shift(dx: number, dz: number) {
+    const d = new THREE.Vector3(dx, 0, dz).applyAxisAngle(UP, this.room.rotation.y);
+    for (const g of [this.room, this.bench]) {
+      g.position.sub(d);
+      g.updateMatrixWorld(true);
+    }
+  }
+  /** Turns to the right by this angle, on the spot. */
+  turn(angle: number) {
+    const h = this.head(new THREE.Vector3());
+    for (const g of [this.room, this.bench]) {
+      const y = g.position.y;
+      g.position.sub(h).applyAxisAngle(UP, angle).add(h).setY(y);
+      g.rotation.y += angle;
+      g.updateMatrixWorld(true);
+    }
+    this.scene.environmentRotation.y = this.room.rotation.y;
+  }
+
   /** Brings the bench in front of the student, at a height that suits them, seated or standing. */
   recentre() {
     this.needPlace = true;
@@ -247,6 +276,12 @@ export class Stage {
     this.last = t;
     this.time += dt;
     if (this.inVR) {
+      const space = this.renderer.xr.getReferenceSpace();
+      const pose = space && frame?.getViewerPose(space)?.transform;
+      if (pose) {
+        this.gaze.at.set(pose.position.x, pose.position.y, pose.position.z);
+        this.gaze.turn.set(pose.orientation.x, pose.orientation.y, pose.orientation.z, pose.orientation.w);
+      }
       if (this.needPlace && frame) this.placeBench(frame);
     } else {
       if (this.glide) {

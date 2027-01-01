@@ -13,6 +13,8 @@ export interface Now {
   title: string;
   detail: string;
   tone: Tone;
+  /** The name of the clip to read aloud. */
+  say: string;
 }
 
 /** What should glow on the bench, and where it should go. The practical decides what the names mean. */
@@ -81,7 +83,7 @@ export interface Sheet {
   recentre: string;
 }
 
-/** Everything a button can ask for: 'begin', 'key:7', 'key:del', 'key:ok', 'pick:1', 'next', 'redo', 'recentre'. */
+/** Everything a button can ask for: 'begin', 'key:7', 'key:del', 'key:ok', 'pick:1', 'next', 'redo'. The base adds 'recentre', 'again', 'voice', 'smooth' and 'shade'. */
 export type Action = string;
 
 /** Types digits from the right, like a shop's card machine, so nobody has to press a decimal point. */

@@ -194,7 +194,8 @@ if (!isMainThread) {
       const f = atlas.faces[id];
       eachTexel(f, (k, x, y, z) => {
         if (job === 'direct') {
-          ok[k] = inside(x, y, z, f.box) ? 2 : 1;
+          // The plinth of the student's bench goes on below the floor, where there is no light to find.
+          ok[k] = y < 0.004 || inside(x, y, z, f.box) ? 2 : 1;
           if (ok[k] === 2) return;
           direct(f, x, y, z, out);
           dir.set(out, k * 3);

@@ -18,7 +18,7 @@ export interface BenchView {
   fits?: boolean;
 }
 
-type Words = { title: string; detail: string };
+type Words = { title: string; detail: string; say: string };
 
 interface Row {
   surface: Surface;
@@ -83,6 +83,10 @@ export class FrictionSession {
   // ---- what the bench tells us ----
 
   observe(v: BenchView) {
+    // Praise, and a note about the set-up, have done their work once the student has acted on them.
+    const was = this.view;
+    if (this.phase === 'readings' && this.field === 'h' && this.slipAt === null && this.flash)
+      if ((this.flash.tone !== 'warn' && v.hCm < 0.8) || (this.flash.tone === 'warn' && v.block !== was.block)) this.flash = null;
     this.view = v;
   }
   placed() {
@@ -98,7 +102,7 @@ export class FrictionSession {
     const match = this.view.surface === this.row.surface && this.view.loadG === this.row.loadG;
     this.trouble = !match ? 'setup' : e.rushed ? 'rushed' : null;
   }
-  say(words: Words, tone: Tone = 'warn') {
+  tell(words: Words, tone: Tone = 'warn') {
     this.flash = { ...words, tone };
   }
 
@@ -120,6 +124,7 @@ export class FrictionSession {
     if (a.startsWith('key:')) return this.key(a.slice(4));
     if (a.startsWith('pick:') && this.phase === 'questions' && this.picked[this.question] === null) {
       this.picked[this.question] = Number(a.slice(5));
+      this.flash = null;
       return true;
     }
     if (a === 'next' && this.phase === 'questions' && this.picked[this.question] !== null) {
@@ -175,7 +180,7 @@ export class FrictionSession {
     if (off > 2 && !this.looked) {
       this.looked = true;
       this.entry.digits = '';
-      this.say(T.oops.lookAgain);
+      this.tell(T.oops.lookAgain);
       return;
     }
     const r = this.row;
@@ -195,7 +200,7 @@ export class FrictionSession {
     } else if (this.tries === 0) {
       this.tries = 1;
       this.entry.digits = '';
-      this.say(T.oops.muAgain(r.h!.toFixed(1)));
+      this.tell(T.oops.muAgain(r.h!.toFixed(1)));
     } else {
       const shown = Math.round(right * 100) / 100;
       this.finishRow(shown, T.oops.muGiven(r.h!.toFixed(1), shown.toFixed(2)), 'info');
@@ -209,10 +214,10 @@ export class FrictionSession {
       this.phase = 'mean';
       this.openField('mu', 2, 3);
       this.flash = null;
-      if (tone === 'info') this.say(words, tone);
+      if (tone === 'info') this.tell(words, tone);
     } else {
       this.openField('h', 1, 3);
-      this.say(words, tone);
+      this.tell(words, tone);
     }
   }
 
@@ -226,13 +231,13 @@ export class FrictionSession {
     else if (this.tries === 0) {
       this.tries = 1;
       this.entry.digits = '';
-      this.say(T.oops.meanAgain);
+      this.tell(T.oops.meanAgain);
       return;
     }
     this.mean = this.meanMark ? m : Math.round(right * 100) / 100;
     this.phase = 'questions';
     this.flash = null;
-    if (!this.meanMark) this.say(T.oops.meanGiven(this.mean.toFixed(2)), 'info');
+    if (!this.meanMark) this.tell(T.oops.meanGiven(this.mean.toFixed(2)), 'info');
   }
 
   // ---- marks: 3 for readings, 4 for calculations, 3 for questions ----
@@ -301,6 +306,24 @@ export class FrictionSession {
     return this.flash ? { words: this.flash, tone: this.flash.tone, cue: now.cue } : now;
   }
 
+  /** The name of what should be read aloud now. */
+  private say(words: Words): string {
+    if (!this.begun) return 'welcome';
+    if (this.phase === 'questions') {
+      const n = this.question + 1;
+      const picked = this.picked[this.question];
+      if (picked !== null) return `${picked === T.questions[this.question].answer ? 'right' : 'wrong'}${n}`;
+      return this.flash?.say ?? `question${n}`;
+    }
+    if (this.phase === 'result') return `result.${this.off <= 2 ? 'superb' : this.off <= 5 ? 'careful' : 'start'}`;
+    return words.say;
+  }
+  /** How far the student's mean is from the true value, in percent. */
+  private get off() {
+    const real = this.trueMu().wood.s;
+    return (Math.abs(this.mean! - real) / real) * 100;
+  }
+
   private label(): string {
     if (this.phase === 'mean') return T.label.mean;
     if (this.phase === 'questions') return T.label.question(this.question + 1);
@@ -328,7 +351,7 @@ export class FrictionSession {
     }
     if (this.phase === 'result') {
       const real = this.trueMu().wood.s;
-      const pct = (Math.abs(this.mean! - real) / real) * 100;
+      const pct = this.off;
       const m = this.marks;
       const R = T.result;
       return {
@@ -362,7 +385,7 @@ export class FrictionSession {
     return {
       title: T.title,
       method: T.method,
-      now: { label: this.label(), title: words.title, detail: words.detail, tone },
+      now: { label: this.label(), title: words.title, detail: words.detail, tone, say: this.say(words) },
       progress: { done, total: this.rows.length + 1 + T.questions.length },
       cue: this.begun ? cue : null,
       steps: T.steps.map((text, i) => ({ text, state: i < step ? 'done' : i === step ? 'now' : 'todo' })),
