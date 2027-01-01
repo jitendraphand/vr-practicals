@@ -30,7 +30,7 @@ MEW = [None, 'mjˈu', 'mjˈuːʰ', 'mjuː']
 # The moment of the slip cannot wait for a slow sentence.
 QUICK = {'slipped': 1.06}
 # Words that this voice blurs when they are left to the dictionary.
-CLEAR = {'b': {'Lower it': '[Lower](/lˈQəɹ/) it', 'Not this one': '[Not](/nˈɒt/) this one'}, 'a': {}}
+CLEAR = {'b': {'Lower it': '[Lower](/lˈQəɹ/) it'}, 'a': {}}
 
 
 def speak(text, voice=VOICE, speed=SPEED, mew=None):
