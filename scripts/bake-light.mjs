@@ -195,7 +195,7 @@ if (!isMainThread) {
       eachTexel(f, (k, x, y, z) => {
         if (job === 'direct') {
           // The plinth of the student's bench goes on below the floor, where there is no light to find.
-          ok[k] = y < 0.004 || inside(x, y, z, f.box) ? 2 : 1;
+          ok[k] = y < -0.001 || inside(x, y, z, f.box) ? 2 : 1;
           if (ok[k] === 2) return;
           direct(f, x, y, z, out);
           dir.set(out, k * 3);
@@ -235,6 +235,12 @@ if (!isMainThread) {
   const t = Date.now();
   await run('direct');
   light.set(dir);
+  // A big face with no usable texel, such as the whole floor, means a mistake above and not a dark corner.
+  for (const f of atlas.faces) {
+    let n = 0;
+    eachTexel(f, (k) => void (n += ok[k] === 1));
+    if (f.w * f.h > 9000 && !n) throw new Error(`no light was worked out for a face of ${f.w} x ${f.h}`);
+  }
   for (const n of [36, 36, 64, rays]) {
     await run('gather', n);
     for (let i = 0; i < N * 3; i++) light[i] = dir[i] + ind[i];
