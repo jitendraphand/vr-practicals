@@ -1,0 +1,90 @@
+# Records the narration with Kokoro, an open voice model (Apache 2.0). It runs on GitHub: see .github/workflows/narration.yml.
+#   python scripts/narration/record.py src/practicals/friction/narration.en.json out/
+# Afterwards every clip is transcribed by a second model and compared with the script, so a wrong or lost word is found.
+import json
+import pathlib
+import re
+import subprocess
+import sys
+
+import numpy as np
+import soundfile as sf
+from kokoro import KPipeline
+
+SCRIPT, OUT = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+VOICE, SPEED, RATE = 'af_heart', 0.92, 24000
+# Letters are written out the way a teacher says them.
+SAY = {'{mu}': '[mew](/mjˈu/)', '{theta}': '[theta](/θˈATə/)'}
+PLAIN = {'{mu}': 'mew', '{theta}': 'theta'}
+OUT.mkdir(parents=True, exist_ok=True)
+pipes = {k: KPipeline(lang_code=k, repo_id='hexgrad/Kokoro-82M') for k in 'ab'}
+
+
+def speak(text, voice=VOICE, speed=SPEED):
+    for k, v in SAY.items():
+        text = text.replace(k, v)
+    # A breath between sentences keeps a soft voice easy to follow.
+    parts = re.split(r'(?<=[.!?])\s+', text)
+    out, heard = [np.zeros(int(RATE * 0.04))], []
+    for i, p in enumerate(parts):
+        for r in pipes['b' if voice[0] in 'bh' else 'a'](p, voice=voice, speed=speed):
+            a = r.audio.numpy()
+            loud = np.flatnonzero(np.abs(a) > 0.004)
+            a = a[max(0, loud[0] - 480) : loud[-1] + 2400] if len(loud) else a
+            n = min(240, len(a) // 4)
+            a[:n] *= np.linspace(0, 1, n)
+            a[-n:] *= np.linspace(1, 0, n)
+            out.append(a)
+            heard.append(r.phonemes)
+        if i < len(parts) - 1:
+            out.append(np.zeros(int(RATE * 0.2)))
+    return np.concatenate(out + [np.zeros(int(RATE * 0.08))]), ' '.join(heard)
+
+
+def save(name, audio, folder=OUT, bits='40k'):
+    folder.mkdir(parents=True, exist_ok=True)
+    wav = folder / f'{name}.wav'
+    sf.write(wav, audio, RATE)
+    # Even loudness across clips, and a gentle softening of the sharpest sounds.
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', wav, '-af', 'loudnorm=I=-19:TP=-2:LRA=7,highshelf=f=6500:g=-2.5', '-ar', str(RATE), '-ac', '1', '-b:a', bits, '-map_metadata', '-1', folder / f'{name}.mp3'], check=True)
+    wav.unlink()
+
+
+lines = json.loads(SCRIPT.read_text())
+report = {}
+for name, text in lines.items():
+    audio, phonemes = speak(text)
+    save(name, audio)
+    report[name] = {'text': text, 'phonemes': phonemes, 'seconds': round(len(audio) / RATE, 2)}
+
+sample = 'Raise the plane slowly, and keep watching the block. It slipped! Now read the height h, and work out {mu}.'
+for v in ['af_heart', 'bf_emma', 'hf_alpha']:
+    save(f'sample-{v}', speak(sample, v)[0], OUT.parent / 'samples', '64k')
+
+from faster_whisper import WhisperModel  # noqa: E402
+
+ears = WhisperModel('small.en', device='cpu', compute_type='int8')
+ONES = {'50': 'fifty', '100': 'one hundred', '5': 'five', '6': 'six', '5%': 'five percent', '1': 'one', '2': 'two', '3': 'three', '10': 'ten'}
+
+
+def words(t):
+    t = t.lower().replace('%', ' percent').replace('-', ' ')
+    t = re.sub(r"[^a-z0-9' ]", ' ', t)
+    out = ' '.join(ONES.get(w, w) for w in t.split())
+    return out.split()
+
+
+bad = 0
+for name, r in report.items():
+    text = r['text']
+    for k, v in PLAIN.items():
+        text = text.replace(k, v)
+    segs, _ = ears.transcribe(str(OUT / f'{name}.mp3'), beam_size=5, initial_prompt='A physics practical about friction: the block, the plane, height h, mew, tan theta, sandpaper.')
+    heard = ' '.join(s.text.strip() for s in segs)
+    a, b = words(text), words(heard)
+    r['heard'] = heard
+    r['same'] = a == b
+    bad += a != b
+    print('ok  ' if a == b else 'LOOK', name, r['seconds'], '|', heard)
+(OUT.parent / 'report.json').write_text(json.dumps(report, indent=1, ensure_ascii=False))
+print(bad, 'of', len(report), 'need a look;', round(sum(r['seconds'] for r in report.values())), 'seconds in all')

@@ -1,0 +1,32 @@
+# Records the narration and saves the clips on the "narration" branch. Run it again after changing a narration script.
+name: Record narration
+
+on:
+  push:
+    branches: [narration]
+    paths: ['src/practicals/**/narration.*.json', 'scripts/narration/**', '.github/workflows/narration.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update -q && sudo apt-get install -yq espeak-ng ffmpeg
+      - run: pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -q kokoro==0.9.4 soundfile faster-whisper==1.2.1
+      - run: python scripts/narration/record.py src/practicals/friction/narration.en.json recorded/en
+      - name: Save the clips
+        run: |
+          git config user.name github-actions
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add -f recorded
+          git commit -m "Record the narration"
+          git push origin HEAD:${{ github.ref_name }}
