@@ -34,16 +34,18 @@ test('a careful run scores 10 out of 10 and reports the mean', () => {
   assert.equal(s.phase, 'result');
   assert.equal(s.marks.total, 10);
   assert.equal(s.mean, 0.41);
-  const w = s.sheet().work;
-  assert.ok(w.kind === 'result' && w.score === '10 / 10');
+  const w = s.sheet().card;
+  assert.ok(w?.kind === 'result' && w.score === 10 && w.of === 10);
 });
 
 test('the keypad stays shut until the block slips', () => {
   const s = fresh();
   see(s, { hCm: 15, raising: true });
   assert.equal(s.act('key:2'), false);
-  const w = s.sheet().work;
-  assert.ok(w.kind === 'keypad' && !w.enabled);
+  assert.equal(s.sheet().card?.kind, 'welcome');
+  s.act('begin');
+  assert.equal(s.sheet().card, null);
+  assert.equal(s.act('key:2'), false);
 });
 
 test('a slip with the wrong load, in a rush, or overshot cannot be written down', () => {
@@ -54,7 +56,7 @@ test('a slip with the wrong load, in a rush, or overshot cannot be written down'
     s.slipped({ theta: 0.38, hCm: 20, rushed: bad === 'rush' });
     if (bad === 'overshoot') see(s, { hCm: 23, block: 'sliding' });
     assert.equal(s.canRead, false, bad);
-    assert.equal(s.sheet().note.tone, 'warn', bad);
+    assert.equal(s.sheet().now.tone, 'warn', bad);
   }
 });
 
@@ -103,6 +105,43 @@ test('redo while working out μ goes back to the height, not past it', () => {
   assert.equal(s.rowIndex, 1);
   assert.equal(s.rows[0].mu, 0.41);
   assert.equal(s.rows[1].h, null);
+});
+
+test('there is always exactly one next thing to do, and it points at the right object', () => {
+  const s = fresh();
+  s.act('begin');
+  const cue = () => `${s.sheet().cue?.thing} ${s.sheet().cue?.to}`;
+  see(s, { block: 'off' });
+  assert.equal(cue(), 'block start');
+  see(s, { block: 'off', held: 'block', fits: true });
+  assert.equal(cue(), 'block here');
+  s.placed();
+  see(s, {});
+  assert.equal(cue(), 'handle up');
+  see(s, { hCm: 12, raising: true, fast: true });
+  assert.equal(s.sheet().now.tone, 'warn');
+  for (let i = 0; i < 3; i++) takeReading(s, 20);
+  see(s, { hCm: 20, block: 'stopped' });
+  assert.equal(cue(), 'handle down');
+  see(s, { block: 'stopped' });
+  assert.equal(cue(), 'weight block');
+  takeReading(s, 20, { loadG: 50 });
+  takeReading(s, 20, { loadG: 100 });
+  see(s, { block: 'stopped', loadG: 100 });
+  assert.equal(cue(), 'block tray');
+  see(s, { block: 'off', loadG: 100 });
+  assert.equal(cue(), 'sandpaper plane');
+  see(s, { block: 'off', loadG: 100, surface: 'sandpaper' });
+  assert.equal(cue(), 'weight tray');
+});
+
+test('the words fit the way the student is working', () => {
+  const s = fresh();
+  s.act('begin');
+  const says = (k: 'hand' | 'controller' | 'pointer') => ((s.kind = k), s.sheet().now.detail);
+  assert.match(says('hand'), /Pinch/);
+  assert.match(says('controller'), /trigger/);
+  assert.match(says('pointer'), /Drag/);
 });
 
 test('digits fill from the right', () => {

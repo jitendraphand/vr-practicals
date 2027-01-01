@@ -79,6 +79,11 @@ export class InclineModel {
     this.v = 0;
   }
 
+  /** How fast the plane is rising, smoothed. */
+  get degPerSec() {
+    return this.rate;
+  }
+
   /** The friction coefficient this placement of the block will really show. */
   get muNow() {
     return this.mu[this.surface].s * this.factor;

@@ -1,10 +1,27 @@
 // Every word the student reads in this practical. Translate this one file to get a Marathi or Hindi version.
+import type { Kind } from '../../base/sheet.ts';
+
+type Words = { title: string; detail: string };
+/** Chooses the words that fit the student's hands, controllers or touch screen. */
+const by = (k: Kind, hand: string, controller: string, pointer: string) => (k === 'hand' ? hand : k === 'controller' ? controller : pointer);
 
 export const TEXT = {
   title: 'Coefficient of static friction',
   method: 'Inclined plane method',
   aim: 'Aim: To determine the coefficient of static friction between two surfaces.',
-  boardLines: ['The block just starts to slide when', 'μ = tan θ = h ÷ b'],
+
+  welcome: {
+    kicker: 'Class 9 physics practical',
+    title: 'When does the block slip?',
+    text: 'Tilt the plane until the block just starts to slide. The height at that moment gives you the coefficient of static friction.',
+    facts: [
+      ['6', 'readings'],
+      ['3', 'questions'],
+      ['10', 'marks'],
+    ] as [string, string][],
+    next: 'Begin',
+  },
+
   steps: [
     'Lower the plane until it is flat.',
     'Put the block on the start line, with the load the table asks for.',
@@ -13,45 +30,87 @@ export const TEXT = {
     'Read the height h at the red line and enter it.',
     'Work out μ = h ÷ b and enter it. Here b is 50.0 cm.',
   ],
-  cols: ['No.', 'Surface', 'Load', 'h (cm)', 'b (cm)', 'μ = h/b'],
+  table: 'Observation table',
+  cols: ['No.', 'Surface', 'Load', 'h (cm)', 'b (cm)', 'μ = h ÷ b'],
   surface: { wood: 'Wood', sandpaper: 'Sandpaper' },
   load: (g: number) => (g === 0 ? 'None' : `${g} g`),
-  foot: 'Readings 1 to 5 are on wood. Reading 6 is on sandpaper.',
+  foot: 'Readings 1 to 5 on wood, 6 on sandpaper',
+  tableResult: (m: string) => `Mean μ, wood on wood = ${m}`,
 
-  note: {
-    flat: 'Lower the plane flat, then put the block back on the start line.',
-    place: (load: string) => `Put the block on the start line. Load for this reading: ${load}.`,
-    needLoad: (load: string) => `This reading needs a different load on the block: ${load}.`,
-    needSand: 'Take the block off, lay the sandpaper on the plane, then put the block on it.',
-    needWood: 'This reading is on wood. Take the block off and remove the sandpaper.',
-    raise: 'Now raise the plane slowly by its handle, and watch the block.',
-    raising: 'Slowly. Stop the moment the block slips.',
-    slipped: 'It slipped. Read h at the red line on the scale, then type it in.',
-    rushed: 'It slipped early because the plane was raised too fast. Lower it and try again slowly.',
-    wrongSetup: 'It slipped, but the surface or load does not match this reading. Set it up again.',
-    past: (cm: string) => `The plane is ${cm} cm away from where the block slipped. Lower it and try again slowly.`,
-    lookAgain: 'That is not close to the red line. Look at the scale once more.',
-    mu: (h: string) => `Good. Now work out μ = ${h} ÷ 50.0, to two decimal places.`,
-    muAgain: (h: string) => `Not quite. Divide h by b: ${h} ÷ 50.0. Tip: double h, then divide by 100.`,
-    muGiven: (h: string, mu: string) => `${h} ÷ 50.0 = ${mu}. It is filled in for you, and you can go on.`,
-    saved: 'Saved. Lower the plane and set up the next reading.',
-    sheetBlocked: 'Take the block off the plane before you move the sandpaper.',
-    mean: 'All six readings are done. Find the mean of readings 1 to 5.',
-    meanAgain: 'Not quite. Divide the sum of the five values by 5.',
-    meanGiven: (m: string) => `The mean is ${m}. It is filled in for you.`,
-    questions: 'Use your table to answer three short questions.',
-    done: 'Practical complete.',
+  label: {
+    reading: (n: number, surface: string, load: number) => `Reading ${n} of 6 · ${surface}${load ? ` · ${load} g load` : ''}`,
+    mean: 'Mean of readings 1 to 5',
+    question: (n: number) => `Question ${n} of 3`,
+    result: 'All done',
+  },
+
+  now: {
+    flat: (k: Kind): Words => ({
+      title: 'Lower the plane',
+      detail: by(k, 'Pinch the red handle and bring it down flat.', 'Hold the trigger on the red handle and bring it down flat.', 'Drag the red handle down until the plane is flat.'),
+    }),
+    place: (k: Kind): Words => ({
+      title: 'Place the block',
+      detail: by(k, 'Pinch the block and set it on the red start line.', 'Pick it up with the trigger and set it on the red start line.', 'Drag the block onto the red start line.'),
+    }),
+    drop: (k: Kind): Words => ({
+      title: 'Now let go',
+      detail: by(k, 'Open your fingers and the block will settle in place.', 'Release the trigger and the block will settle in place.', 'Lift your finger and the block will settle in place.'),
+    }),
+    add: (_k: Kind, n: number): Words => ({
+      title: n === 50 ? 'Add a 50 g weight' : 'Add the second weight',
+      detail: n === 50 ? 'Rest one brass weight on top of the block.' : 'Rest it beside the first, to make 100 g.',
+    }),
+    unload: (_k: Kind): Words => ({ title: 'Take the weight off', detail: 'This reading needs less load on the block.' }),
+    blockOff: (k: Kind): Words => ({
+      title: 'Take the block off',
+      detail: by(k, 'Lift it back to the tray, to make room for the sandpaper.', 'Lift it back to the tray, to make room for the sandpaper.', 'Drag it back to the tray, to make room for the sandpaper.'),
+    }),
+    sand: (_k: Kind): Words => ({ title: 'Lay the sandpaper', detail: 'Spread it along the plane. It will fit itself in place.' }),
+    unsand: (_k: Kind): Words => ({ title: 'Remove the sandpaper', detail: 'This reading is on plain wood.' }),
+    raise: (k: Kind): Words => ({
+      title: 'Raise the plane slowly',
+      detail: by(k, 'Pinch the red handle and lift. Watch the block.', 'Hold the trigger on the red handle and lift. Watch the block.', 'Drag the red handle up. Watch the block.'),
+    }),
+    raising: (_k: Kind): Words => ({ title: 'Slow and steady', detail: 'Stop the moment the block slips.' }),
+    tooFast: (_k: Kind): Words => ({ title: 'A little slower', detail: 'A quick lift shakes the block loose too early.' }),
+    slipped: (_k: Kind): Words => ({ title: 'It slipped! Let go', detail: 'The plane will stay exactly where it is.' }),
+    read: (_k: Kind): Words => ({ title: 'Read the height h', detail: 'Find where the red line meets the scale, then type it in.' }),
+    mu: (_k: Kind, h: string): Words => ({ title: 'Work out μ', detail: `Divide h by b: ${h} ÷ 50.0, to two decimal places.` }),
+    mean: (_k: Kind): Words => ({ title: 'Find the mean', detail: 'Average the first five values of μ.' }),
+    questions: (_k: Kind): Words => ({ title: 'What did you find?', detail: 'Your table holds the answers.' }),
+    done: (_k: Kind): Words => ({ title: 'Practical complete', detail: 'Well done. Your table is in the register.' }),
+  },
+
+  /** When something goes wrong: what happened, and what to do about it. Never a scolding. */
+  oops: {
+    rushed: { title: 'Good try, a bit too quick', detail: 'The quick lift shook the block loose early. Lower the plane and lift more gently.' },
+    setup: { title: 'Almost, but check the set-up', detail: 'The surface or the load does not match this reading. Lower the plane and set it up again.' },
+    past: (cm: string) => ({ title: 'The plane moved on', detail: `It is ${cm} cm away from where the block slipped. Lower it and try once more.` }),
+    lookAgain: { title: 'Look once more', detail: 'That is not close to the red line. Check the scale again.' },
+    muAgain: (h: string) => ({ title: 'Not quite, try again', detail: `Work out ${h} ÷ 50.0. Tip: double h, then divide by 100.` }),
+    muGiven: (h: string, mu: string) => ({ title: 'Here is how it goes', detail: `${h} ÷ 50.0 = ${mu}. I have filled it in, so you can carry on.` }),
+    meanAgain: { title: 'Not quite, try again', detail: 'Divide the sum of the five values by 5.' },
+    meanGiven: (m: string) => ({ title: 'Here is the mean', detail: `It comes to ${m}. I have filled it in for you.` }),
+    sheetBlocked: { title: 'Block first, then sandpaper', detail: 'Take the block off before you move the sandpaper.' },
+  },
+  good: {
+    saved: (n: number) => ({ title: `Reading ${n} saved`, detail: 'Now lower the plane for the next one.' }),
   },
 
   keypad: {
-    h: (n: number) => `Reading ${n}: height h`,
-    hHelp: 'Type 2 0 4 for 20.4',
-    hWait: 'Opens when the block slips',
-    mu: (n: number) => `Reading ${n}: μ = h ÷ b`,
-    muHelp: 'Type 4 1 for 0.41',
-    mean: 'Mean μ of readings 1 to 5',
-    meanHelp: (sum: string) => `Their sum is ${sum}`,
+    h: 'Height h',
+    hHelp: 'For 20.4, type 2 0 4',
+    mu: 'Your μ',
+    muHelp: 'For 0.41, type 4 1',
+    muSum: (h: string) => `${h} ÷ 50.0 =`,
+    mean: 'Mean μ',
+    meanHelp: 'For 0.41, type 4 1',
+    meanSum: (sum: string) => `${sum} ÷ 5 =`,
   },
+  redo: 'Redo last reading',
+  redoNow: 'Measure again',
+  recentre: 'Bring bench to me',
 
   questions: [
     {
@@ -73,22 +132,21 @@ export const TEXT = {
       explain: 'At that angle mg sin θ has just reached the limiting friction μ mg cos θ, which gives μ = tan θ.',
     },
   ],
-  question: (n: number) => `Question ${n} of 3`,
+  right: 'Correct',
+  wrong: 'Not this one',
   next: 'Next',
-  finish: 'See result',
-  again: 'New block, start again',
+  finish: 'See my result',
 
   result: {
-    title: 'Your result',
-    mean: 'Your μ, wood on wood',
-    real: 'Value built into this block',
-    error: 'Difference',
+    kicker: 'Your result',
+    title: (pct: number) => (pct <= 2 ? 'Superb measuring' : pct <= 5 ? 'Careful work' : 'A good start'),
     readings: 'Readings',
     calc: 'Calculations',
     answers: 'Questions',
+    mean: 'Your mean',
+    real: 'True value',
     summary: (pct: number) =>
-      pct <= 5
-        ? 'Within 5%, which is careful work for this method.'
-        : 'More than 5% away. Raising the plane more slowly usually brings this down.',
+      pct <= 5 ? `Your mean is within ${pct.toFixed(1)}% of the true value. That is careful work for this method.` : `Your mean is ${pct.toFixed(1)}% from the true value. Raising the plane more slowly usually brings this down.`,
+    again: 'Try a new block',
   },
 };

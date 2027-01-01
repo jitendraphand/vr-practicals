@@ -1,7 +1,7 @@
 // The record sheet: which reading comes next, what the student typed, and the marks.
 // It knows nothing about three.js, so a whole practical can be replayed in a unit test.
 
-import { DigitEntry, type Action, type Sheet, type Tone, type Work } from '../../base/sheet.ts';
+import { DigitEntry, type Action, type Card, type Cue, type Kind, type Sheet, type Tone } from '../../base/sheet.ts';
 import { BASE_CM, type BenchMu, type BlockState, type SlipEvent, type Surface } from './physics.ts';
 import { TEXT as T } from './content.ts';
 
@@ -11,7 +11,14 @@ export interface BenchView {
   surface: Surface;
   loadG: number;
   raising: boolean;
+  /** The plane is rising fast enough to shake the block. */
+  fast?: boolean;
+  /** What the student is holding, and whether letting go now would put it in place. */
+  held?: string | null;
+  fits?: boolean;
 }
+
+type Words = { title: string; detail: string };
 
 interface Row {
   surface: Surface;
@@ -47,6 +54,10 @@ export class FrictionSession {
   picked: (number | null)[] = [null, null, null];
   question = 0;
   trueMu: () => BenchMu;
+  /** False while the welcome card is up. Simply starting to work also puts it away. */
+  begun = false;
+  /** Hands, controllers or a touch screen. It only changes the words. */
+  kind: Kind = 'pointer';
 
   private entry = new DigitEntry(1, 3);
   private field: 'h' | 'mu' = 'h';
@@ -54,7 +65,7 @@ export class FrictionSession {
   private looked = false;
   private slipAt: number | null = null;
   private trouble: 'rushed' | 'setup' | null = null;
-  private flash: { text: string; tone: Tone } | null = null;
+  private flash: (Words & { tone: Tone }) | null = null;
   private view: BenchView = { hCm: 0, block: 'off', surface: 'wood', loadG: 0, raising: false };
 
   constructor(trueMu: () => BenchMu) {
@@ -75,6 +86,7 @@ export class FrictionSession {
     this.view = v;
   }
   placed() {
+    this.begun = true;
     this.slipAt = null;
     this.trouble = null;
     this.flash = null;
@@ -86,8 +98,8 @@ export class FrictionSession {
     const match = this.view.surface === this.row.surface && this.view.loadG === this.row.loadG;
     this.trouble = !match ? 'setup' : e.rushed ? 'rushed' : null;
   }
-  say(text: string, tone: Tone = 'warn') {
-    this.flash = { text, tone };
+  say(words: Words, tone: Tone = 'warn') {
+    this.flash = { ...words, tone };
   }
 
   get drift() {
@@ -104,6 +116,7 @@ export class FrictionSession {
   // ---- what the student presses ----
 
   act(a: Action): boolean {
+    if (a === 'begin' && !this.begun) return (this.begun = true);
     if (a.startsWith('key:')) return this.key(a.slice(4));
     if (a.startsWith('pick:') && this.phase === 'questions' && this.picked[this.question] === null) {
       this.picked[this.question] = Number(a.slice(5));
@@ -162,7 +175,7 @@ export class FrictionSession {
     if (off > 2 && !this.looked) {
       this.looked = true;
       this.entry.digits = '';
-      this.say(T.note.lookAgain);
+      this.say(T.oops.lookAgain);
       return;
     }
     const r = this.row;
@@ -170,7 +183,7 @@ export class FrictionSession {
     r.hActual = actual;
     r.hMark = off <= 0.5 ? 0.5 : 0;
     this.openField('mu', 2, 3);
-    this.say(T.note.mu(h.toFixed(1)), 'good');
+    this.flash = null;
   }
 
   private enterMu(mu: number) {
@@ -178,27 +191,28 @@ export class FrictionSession {
     const right = r.h! / BASE_CM;
     if (Math.abs(mu - right) <= 0.0101) {
       r.muMark = this.tries === 0 ? 0.5 : 0.25;
-      this.finishRow(mu, T.note.saved, 'good');
+      this.finishRow(mu, T.good.saved(this.rowIndex + 1), 'good');
     } else if (this.tries === 0) {
       this.tries = 1;
       this.entry.digits = '';
-      this.say(T.note.muAgain(r.h!.toFixed(1)));
+      this.say(T.oops.muAgain(r.h!.toFixed(1)));
     } else {
       const shown = Math.round(right * 100) / 100;
-      this.finishRow(shown, T.note.muGiven(r.h!.toFixed(1), shown.toFixed(2)), 'info');
+      this.finishRow(shown, T.oops.muGiven(r.h!.toFixed(1), shown.toFixed(2)), 'info');
     }
   }
 
-  private finishRow(mu: number, text: string, tone: Tone) {
+  private finishRow(mu: number, words: Words, tone: Tone) {
     this.row.mu = mu;
     this.slipAt = null;
     if (this.rowIndex >= this.rows.length) {
       this.phase = 'mean';
       this.openField('mu', 2, 3);
-      this.say(T.note.mean, 'good');
+      this.flash = null;
+      if (tone === 'info') this.say(words, tone);
     } else {
       this.openField('h', 1, 3);
-      this.say(text, tone);
+      this.say(words, tone);
     }
   }
 
@@ -212,12 +226,13 @@ export class FrictionSession {
     else if (this.tries === 0) {
       this.tries = 1;
       this.entry.digits = '';
-      this.say(T.note.meanAgain);
+      this.say(T.oops.meanAgain);
       return;
     }
     this.mean = this.meanMark ? m : Math.round(right * 100) / 100;
     this.phase = 'questions';
-    this.say(this.meanMark ? T.note.questions : T.note.meanGiven(this.mean.toFixed(2)), 'info');
+    this.flash = null;
+    if (!this.meanMark) this.say(T.oops.meanGiven(this.mean.toFixed(2)), 'info');
   }
 
   // ---- marks: 3 for readings, 4 for calculations, 3 for questions ----
@@ -244,40 +259,69 @@ export class FrictionSession {
     return this.view.surface === this.row.surface && this.view.loadG === this.row.loadG;
   }
 
-  private note(): { text: string; tone: Tone } {
-    const n = T.note;
+  /** The one thing to do now, and what should glow on the bench while it is being done. */
+  private next(): { words: Words; tone: Tone; cue: Cue | null } {
+    const n = T.now;
+    const k = this.kind;
     const v = this.view;
-    if (this.phase === 'result') return { text: n.done, tone: 'good' };
-    if (this.phase === 'readings' && this.field === 'h' && this.slipAt !== null) {
-      if (this.trouble === 'setup') return { text: n.wrongSetup, tone: 'warn' };
-      if (this.trouble === 'rushed') return { text: n.rushed, tone: 'warn' };
-      if (this.drift > DRIFT_CM) return { text: n.past(this.drift.toFixed(1)), tone: 'warn' };
-      return this.flash ?? { text: n.slipped, tone: 'good' };
+    const info = (words: Words, thing?: string, to?: string) => ({ words, tone: 'info' as Tone, cue: thing ? { thing, to: to! } : null });
+    const warn = (words: Words, thing?: string, to?: string) => ({ ...info(words, thing, to), tone: 'warn' as Tone });
+    if (this.phase === 'result') return { ...info(n.done(k)), tone: 'good' };
+    if (this.phase === 'questions') return this.flash ? { words: this.flash, tone: this.flash.tone, cue: null } : info(n.questions(k));
+    if (this.phase === 'mean') return this.flash ? { words: this.flash, tone: this.flash.tone, cue: null } : info(n.mean(k));
+    if (this.field === 'mu') return this.flash ? { words: this.flash, tone: this.flash.tone, cue: null } : info(n.mu(k, this.row.h!.toFixed(1)));
+
+    if (this.slipAt !== null) {
+      if (this.trouble === 'setup') return warn(T.oops.setup, 'handle', 'down');
+      if (this.trouble === 'rushed') return warn(T.oops.rushed, 'handle', 'down');
+      if (this.drift > DRIFT_CM) return warn(T.oops.past(this.drift.toFixed(1)), 'handle', 'down');
+      if (v.raising) return { ...info(n.slipped(k)), tone: 'good' };
+      return this.flash ? { words: this.flash, tone: this.flash.tone, cue: { thing: 'scale', to: 'read' } } : info(n.read(k), 'scale', 'read');
     }
-    if (this.flash) return this.flash;
-    if (this.phase === 'mean') return { text: n.mean, tone: 'info' };
-    if (this.phase === 'questions') return { text: n.questions, tone: 'info' };
-    const load = T.load(this.row.loadG).toLowerCase();
-    if (v.surface !== this.row.surface) return { text: this.row.surface === 'sandpaper' ? n.needSand : n.needWood, tone: 'info' };
-    if (v.block === 'resting') {
-      if (v.loadG !== this.row.loadG) return { text: n.needLoad(load), tone: 'info' };
-      return { text: v.raising ? n.raising : n.raise, tone: 'info' };
-    }
-    if (v.hCm > 1.5) return { text: n.flat, tone: 'info' };
-    return { text: n.place(load), tone: 'info' };
+    const row = this.row;
+    const up = v.hCm > 0.8;
+    const job = (): { words: Words; tone: Tone; cue: Cue | null } => {
+      if (v.held && v.fits) return { ...info(n.drop(k), v.held, 'here'), tone: 'good' };
+      const ready = v.block === 'resting' && this.setupOk;
+      if (v.raising && v.block === 'resting' && up) {
+        if (!this.setupOk) return warn(T.oops.setup, 'handle', 'down');
+        return v.fast ? warn(n.tooFast(k), 'handle', 'slow') : info(n.raising(k), 'handle', 'up');
+      }
+      if (ready) return info(n.raise(k), 'handle', 'up');
+      if (up) return info(n.flat(k), 'handle', 'down');
+      if (v.surface !== row.surface) {
+        if (v.block !== 'off' && v.held !== 'block') return info(n.blockOff(k), 'block', 'tray');
+        return row.surface === 'sandpaper' ? info(n.sand(k), 'sandpaper', 'plane') : info(n.unsand(k), 'sandpaper', 'tray');
+      }
+      if (v.loadG < row.loadG && v.held !== 'block') return info(n.add(k, row.loadG), 'weight', 'block');
+      if (v.loadG > row.loadG && v.held !== 'block') return info(n.unload(k), 'weight', 'tray');
+      return info(n.place(k), 'block', 'start');
+    };
+    const now = job();
+    return this.flash ? { words: this.flash, tone: this.flash.tone, cue: now.cue } : now;
   }
 
-  private work(): Work {
+  private label(): string {
+    if (this.phase === 'mean') return T.label.mean;
+    if (this.phase === 'questions') return T.label.question(this.question + 1);
+    if (this.phase === 'result') return T.label.result;
+    const r = this.row;
+    return T.label.reading(this.rowIndex + 1, T.surface[r.surface], r.loadG);
+  }
+
+  private card(): Card | null {
+    if (!this.begun) return { kind: 'welcome', ...T.welcome };
     if (this.phase === 'questions') {
       const q = T.questions[this.question];
       const picked = this.picked[this.question];
       return {
         kind: 'choice',
-        title: T.question(this.question + 1),
+        title: T.label.question(this.question + 1),
         question: q.q,
         options: q.options,
         picked,
         correct: picked === null ? null : q.answer,
+        verdict: picked === null ? '' : picked === q.answer ? T.right : T.wrong,
         explain: picked === null ? '' : q.explain,
         next: this.question < 2 ? T.next : T.finish,
       };
@@ -286,40 +330,44 @@ export class FrictionSession {
       const real = this.trueMu().wood.s;
       const pct = (Math.abs(this.mean! - real) / real) * 100;
       const m = this.marks;
-      const f = (x: number) => String(Math.round(x * 100) / 100);
+      const R = T.result;
       return {
         kind: 'result',
-        title: T.result.title,
-        score: `${f(m.total)} / 10`,
-        lines: [
-          { label: T.result.mean, value: this.mean!.toFixed(2) },
-          { label: T.result.real, value: real.toFixed(2) },
-          { label: T.result.error, value: `${pct.toFixed(1)}%` },
-          { label: T.result.readings, value: `${f(m.readings)} / 3` },
-          { label: T.result.calc, value: `${f(m.calc)} / 4` },
-          { label: T.result.answers, value: `${m.answers} / 3` },
+        kicker: R.kicker,
+        title: R.title(pct),
+        score: m.total,
+        of: 10,
+        marks: [
+          { label: R.readings, got: m.readings, of: 3 },
+          { label: R.calc, got: m.calc, of: 4 },
+          { label: R.answers, got: m.answers, of: 3 },
         ],
-        summary: T.result.summary(pct),
-        next: T.again,
+        line: { values: this.rows.slice(0, 5).map((r) => r.mu!), mean: this.mean!, real, from: 0.3, to: 0.5, meanLabel: R.mean, realLabel: R.real },
+        summary: R.summary(pct),
+        next: R.again,
       };
     }
     const k = T.keypad;
-    const n = this.rowIndex + 1;
-    if (this.phase === 'mean')
-      return { kind: 'keypad', label: k.mean, help: k.meanHelp(this.sum.toFixed(2)), value: this.entry.text, unit: '', enabled: true };
-    if (this.field === 'mu')
-      return { kind: 'keypad', label: k.mu(n), help: k.muHelp, value: this.entry.text, unit: '', enabled: true };
-    return { kind: 'keypad', label: k.h(n), help: this.canRead ? k.hHelp : k.hWait, value: this.entry.text, unit: 'cm', enabled: this.canRead };
+    const e = { kind: 'keypad' as const, value: this.entry.text, empty: this.entry.digits === '' };
+    if (this.phase === 'mean') return { ...e, label: k.mean, help: k.meanHelp, unit: '', lens: false, sum: k.meanSum(this.sum.toFixed(2)) };
+    if (this.field === 'mu') return { ...e, label: k.mu, help: k.muHelp, unit: '', lens: false, sum: k.muSum(this.row.h!.toFixed(1)) };
+    // The keys wait until the handle is let go, so that the card never appears under a busy hand.
+    return this.canRead && !this.view.raising ? { ...e, label: k.h, help: k.hHelp, unit: 'cm', lens: true, sum: '' } : null;
   }
 
   sheet(): Sheet {
     const step = this.step;
+    const { words, tone, cue } = this.next();
+    const done = this.rowIndex + (this.mean === null ? 0 : 1) + this.picked.filter((p) => p !== null).length;
     return {
       title: T.title,
       method: T.method,
+      now: { label: this.label(), title: words.title, detail: words.detail, tone },
+      progress: { done, total: this.rows.length + 1 + T.questions.length },
+      cue: this.begun ? cue : null,
       steps: T.steps.map((text, i) => ({ text, state: i < step ? 'done' : i === step ? 'now' : 'todo' })),
-      note: this.note(),
       table: {
+        title: T.table,
         cols: T.cols,
         rows: this.rows.map((r, i) => [
           String(i + 1),
@@ -329,11 +377,14 @@ export class FrictionSession {
           r.h === null ? '' : BASE_CM.toFixed(1),
           r.mu === null ? '' : r.mu.toFixed(2),
         ]),
-        now: this.phase === 'readings' ? this.rowIndex : -1,
-        foot: this.mean === null ? T.foot : `Mean μ, wood on wood = ${this.mean.toFixed(2)}`,
+        now: this.phase === 'readings' && this.begun ? this.rowIndex : -1,
+        foot: T.foot,
+        result: this.mean === null ? '' : T.tableResult(this.mean.toFixed(2)),
       },
-      work: this.work(),
+      card: this.card(),
       canRedo: this.canRedo,
+      redo: this.phase === 'readings' && this.field === 'mu' ? T.redoNow : T.redo,
+      recentre: T.recentre,
     };
   }
 }

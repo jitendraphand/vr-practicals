@@ -20,7 +20,8 @@ const phone = await launch();
 
 /** Runs inside the page: a small robot student. */
 function robot() {
-  const { stage, practical, panels, device, THREE } = window.lab;
+  const { stage, practical, headset, device, THREE } = window.lab;
+  const panels = headset.panels;
   const bench = practical.bench;
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
   stage.test.dt = 1 / 45;
@@ -66,6 +67,10 @@ async function perform(r, way) {
   const start = () => r.world(r.V(-0.36 + 0.42, 0.76 + 0.045 + 0.03, 0));
   const top = () => bench.block.group.localToWorld(r.V(0, 0.05, 0));
   const plan = [0, 0, 0, 50, 100, 0];
+  if (way.picture) await way.picture('welcome');
+  await way.press('begin');
+  await frame(20);
+  if (way.picture) await way.picture('first');
   const t0 = performance.now();
   const say = (m) => console.info(`${((performance.now() - t0) / 1000).toFixed(1)} s ${m}`);
   for (let n = 0; n < 6; n++) {
@@ -86,29 +91,34 @@ async function perform(r, way) {
     }
     await way.carry(bench.block, start);
     await until(() => bench.model.block === 'resting', 'the block resting on the plane');
+    await frame(8);
+    if (way.picture && !n) await way.picture('placed');
     say('raising');
     const raised = await way.raise();
     say('slipped');
     await until(() => bench.model.block === 'stopped', 'the block at the stop');
-    if (!session().canRead) throw new Error(`reading ${n + 1} was not accepted: ${practical.sheet().note.text}`);
+    if (!session().canRead) throw new Error(`reading ${n + 1} was not accepted: ${practical.sheet().now.title}`);
     const h = Math.round(bench.hCm * 10) / 10;
     if (way.picture) await way.picture(n);
     say('looked');
     await way.type(String(Math.round(h * 10)));
     await way.type(String(Math.round((h / 50) * 100)));
-    if (session().rows[n].mu === null) throw new Error(`row ${n + 1} was not filled: ${practical.sheet().note.text}`);
+    if (session().rows[n].mu === null) throw new Error(`row ${n + 1} was not filled: ${practical.sheet().now.title}`);
     say(`reading ${n + 1}: ${h}`);
     log.push({ h, mu: session().rows[n].mu, overshoot: +raised.toFixed(2) });
   }
   await way.type(String(Math.round((session().sum / 5) * 100)));
   for (const a of [0, 1, 2]) {
+    if (way.picture && a === 0) await way.picture('question');
     await way.press(`pick:${a}`);
-    if (way.picture && a === 1) await way.picture('question');
+    await frame(12);
+    if (way.picture && a === 1) await way.picture('answer');
     await way.press('next');
   }
+  await frame(70);
   if (way.picture) await way.picture('result');
-  const w = practical.sheet().work;
-  return { log, phase: session().phase, score: w.score, mean: session().mean, real: bench.model.mu.wood.s, sand: bench.model.mu.sandpaper.s };
+  const w = practical.sheet().card;
+  return { log, phase: session().phase, score: `${w.score} / ${w.of}`, mean: session().mean, real: bench.model.mu.wood.s, sand: bench.model.mu.sandpaper.s };
 }
 
 const inHeadset = async (kind, seed) => {
@@ -205,14 +215,14 @@ const inHeadset = async (kind, seed) => {
           return bench.hCm - slip;
         },
         async press(id) {
-          const p = Object.values(panels).find((k) => k.spot(id));
-          if (!p) throw new Error(`no button ${id}`);
-          const s = p.mesh.localToWorld(p.spot(id));
+          await until(() => panels.some((k) => k.shown === 1 && k.spot(id)), `the key ${id}`, 60);
+          const p = panels.find((k) => k.spot(id));
+          const s = p.spot(id);
           const out = V(0, 0, 1).transformDirection(p.mesh.matrixWorld);
           if (kind === 'hands') {
             anchor = 'index-tip';
             await go(s.clone().addScaledVector(out, 0.035), 4);
-            await go(s.clone().addScaledVector(out, -0.008), 4);
+            await go(s.clone().addScaledVector(out, -0.009), 4);
             await go(s.clone().addScaledVector(out, 0.035), 2);
             anchor = 'grasp';
           } else {
@@ -229,10 +239,9 @@ const inHeadset = async (kind, seed) => {
           await this.press('key:ok');
         },
         async picture(n) {
-          await picture(`reading-${n}`);
+          await picture(typeof n === 'number' ? `reading-${n}` : n);
         },
       };
-      await picture('start');
       return perform(r, way);
     },
     [robot.toString(), perform.toString(), kind],
@@ -262,7 +271,7 @@ const onPhone = async (seed) => {
       };
       const fire = (type, [x, y]) => el.dispatchEvent(new PointerEvent(type, { pointerId: 1, pointerType: 'touch', isPrimary: true, clientX: x, clientY: y, button: 0, buttons: type === 'pointerup' ? 0 : 1, bubbles: true }));
       const settle = async () => {
-        document.querySelector('[data-look="bench"]').click();
+        r.practical.look('bench');
         await until(() => !stage.glide, 'the camera', 300);
       };
       const way = {
@@ -311,6 +320,7 @@ const onPhone = async (seed) => {
           return bench.hCm - slip;
         },
         async press(id) {
+          if (id === 'begin') return document.getElementById('begin').click(), frame(4);
           const b = document.querySelector(`#sheet [data-a="${id}"]`);
           if (!b || b.disabled) throw new Error(`no button ${id}`);
           b.click();
@@ -321,8 +331,10 @@ const onPhone = async (seed) => {
           await this.press('key:ok');
         },
         async picture(n) {
+          await frame(20);
           await until(() => !stage.glide, 'the camera', 300);
-          await picture(`reading-${n}`);
+          await new Promise((f) => setTimeout(f, 600));
+          await picture(typeof n === 'number' ? `reading-${n}` : n);
         },
       };
       return perform(r, way);

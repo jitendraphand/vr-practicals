@@ -5,9 +5,11 @@ import type { Action, Sheet } from './sheet.ts';
 export interface Practical {
   /** What can be picked up or moved. */
   things: Grabbable[];
+  /** A scale to show magnified on the touch card: its picture, and the reading to centre on. */
+  scale?: { picture: HTMLCanvasElement; hCm: number };
   /** A button was pressed. Returns true if it did something. */
   act(a: Action): boolean;
   update(dt: number): void;
-  /** What to show now: steps, a line of help, the table, and the place to type or answer. */
+  /** What to show now: the one next step, the table, and the card to type or answer on. */
   sheet(): Sheet;
 }

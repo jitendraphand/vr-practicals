@@ -1,31 +1,67 @@
-// Renderer, room, flat-screen camera and the headset session. Shared by every practical.
+// Renderer, laboratory, flat-screen camera and the headset session. Shared by every practical.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { woodTexture, boardTexture } from './textures.ts';
+import { buildLab, type Lab } from './lab/room.ts';
+import { ROOM, TABLE_Y } from './lab/layout.ts';
+import type { Pictures } from './pictures.ts';
 
-export const TABLE_Y = 0.76;
+export { TABLE_Y };
+
+// Bright light rolls off softly, as on film, with the warmth and depth of a sunny classroom put back in.
+THREE.ShaderChunk.tonemapping_pars_fragment = THREE.ShaderChunk.tonemapping_pars_fragment.replace(
+  'vec3 CustomToneMapping( vec3 color ) { return color; }',
+  `vec3 CustomToneMapping( vec3 color ) {
+    vec3 c = AgXToneMapping( color );
+    float l = dot( c, vec3( 0.2126, 0.7152, 0.0722 ) );
+    c = max( vec3( 0.0 ), l + ( c - l ) * vec3( 1.14, 1.16, 1.2 ) );
+    return pow( c, vec3( 1.13 ) ) * vec3( 1.1, 1.09, 1.065 );
+  }`,
+);
+
+/** A place for the flat-screen camera to look at, and how much of it has to fit in the picture. */
+export interface View {
+  at: [number, number, number];
+  from: [number, number, number];
+  w: number;
+  h: number;
+}
 
 export class Stage {
   renderer: THREE.WebGLRenderer;
   scene = new THREE.Scene();
-  camera = new THREE.PerspectiveCamera(50, 1, 0.02, 30);
+  camera = new THREE.PerspectiveCamera(42, 1, 0.02, 40);
   controls: OrbitControls;
+  pic: Pictures;
+  lab: Lab;
   /** Everything on and around the bench. In the headset it is moved to suit the student. */
   bench = new THREE.Group();
-  room = new THREE.Group();
+  room: THREE.Group;
   onFrame: (dt: number, frame: XRFrame | null) => void = () => {};
   onSession: (on: boolean) => void = () => {};
+  /** Where the eyes are, in the bench's own space. Touch panels are placed from here. */
+  eye = new THREE.Vector3(0, TABLE_Y + 0.46, 0.6);
   /** For tests: a fixed time step, and drawing switched off while nobody is looking. */
   test = { dt: 0, draw: true };
+  /** How much of the flat screen is covered by panels, in pixels. */
+  cover = { top: 0, bottom: 0, left: 0, right: 0 };
   private needPlace = false;
   private last = 0;
+  private time = 0;
   private glide: { pos: THREE.Vector3; look: THREE.Vector3 } | null = null;
   private host: HTMLElement;
+  private sun: THREE.DirectionalLight;
+  private slow = { frames: 0, time: 0, step: 0 };
+  private view: View = { at: [0, TABLE_Y + 0.15, 0.03], from: [0, 0.5, 1], w: 1.2, h: 0.66 };
 
-  constructor(host: HTMLElement, board: { title: string; aim: string; lines: string[] }) {
+  constructor(host: HTMLElement, pic: Pictures, chalk: THREE.Texture) {
     this.host = host;
+    this.pic = pic;
     const r = (this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }));
     r.setPixelRatio(Math.min(devicePixelRatio, 2));
+    r.toneMapping = THREE.CustomToneMapping;
+    r.toneMappingExposure = 2.35;
+    r.shadowMap.enabled = true;
+    r.shadowMap.type = THREE.PCFShadowMap;
     r.xr.enabled = true;
     r.xr.setReferenceSpaceType('local-floor');
     r.xr.setFramebufferScaleFactor(1.2);
@@ -33,67 +69,56 @@ export class Stage {
     host.append(r.domElement);
     r.domElement.style.touchAction = 'none';
 
-    this.scene.background = new THREE.Color('#dfe5df');
+    this.scene.background = new THREE.Color('#cfe0e4');
+    this.lab = buildLab(pic, chalk);
+    this.room = this.lab.room;
+    this.bench.add(this.lab.bench);
     this.scene.add(this.bench, this.room);
-    this.buildRoom(board);
+    this.sun = this.lights();
+    this.reflections();
 
     this.controls = new OrbitControls(this.camera, r.domElement);
-    Object.assign(this.controls, { enableDamping: true, dampingFactor: 0.12, minDistance: 0.12, maxDistance: 3, maxPolarAngle: 1.62, enablePan: true });
+    Object.assign(this.controls, { enableDamping: true, dampingFactor: 0.1, minDistance: 0.12, maxDistance: 3.6, maxPolarAngle: 1.62, enablePan: true });
     this.controls.addEventListener('start', () => (this.glide = null));
 
     new ResizeObserver(() => this.resize()).observe(host);
     this.resize();
-    this.look('bench', true);
     r.setAnimationLoop((t, frame) => this.tick(t, frame ?? null));
   }
 
   get inVR() {
     return this.renderer.xr.isPresenting;
   }
+  get moving() {
+    return !!this.glide;
+  }
 
-  private buildRoom(board: { title: string; aim: string; lines: string[] }) {
-    this.scene.add(new THREE.HemisphereLight('#ffffff', '#b9ad97', 2.1));
-    const sun = new THREE.DirectionalLight('#fff4e0', 1.9);
-    sun.position.set(-1.5, 3, 2);
-    this.scene.add(sun);
+  /** The room is lit by a picture. These lights are for the apparatus: daylight from the windows, with one soft shadow. */
+  private lights() {
+    const sun = new THREE.DirectionalLight('#ffedd0', 2.1);
+    sun.position.set(-1.1, TABLE_Y + 1.5, 0.95);
+    sun.target.position.set(0, TABLE_Y, 0);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(1024, 1024);
+    const c = sun.shadow.camera;
+    Object.assign(c, { left: -0.72, right: 0.72, top: 0.55, bottom: -0.45, near: 0.6, far: 3 });
+    sun.shadow.radius = 5;
+    sun.shadow.bias = -0.0006;
+    sun.shadow.normalBias = 0.0012;
+    this.bench.add(sun, sun.target);
+    return sun;
+  }
 
-    const floor = new THREE.Mesh(new THREE.PlaneGeometry(7, 7), new THREE.MeshLambertMaterial({ color: '#b8a58a' }));
-    floor.rotation.x = -Math.PI / 2;
-    const wall = new THREE.MeshLambertMaterial({ color: '#dfe5df' });
-    const skirt = new THREE.MeshLambertMaterial({ color: '#5d7a6c' });
-    for (const [x, z, ry] of [
-      [0, -2.6, 0],
-      [-3.4, 0, Math.PI / 2],
-      [3.4, 0, -Math.PI / 2],
-      [0, 3.4, Math.PI],
-    ]) {
-      const w = new THREE.Mesh(new THREE.PlaneGeometry(7, 3.2), wall);
-      w.position.set(x, 1.6, z);
-      w.rotation.y = ry;
-      const s = new THREE.Mesh(new THREE.PlaneGeometry(7, 0.9), skirt);
-      s.position.set(x, 0.45, z).add(new THREE.Vector3(0, 0, 0.01).applyEuler(w.rotation));
-      s.rotation.y = ry;
-      this.room.add(w, s);
-    }
-    const frame = new THREE.Mesh(new THREE.BoxGeometry(2.9, 1.3, 0.04), new THREE.MeshLambertMaterial({ color: '#8a5a33' }));
-    frame.position.set(0, 2.05, -2.56);
-    const slate = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 1.2), new THREE.MeshBasicMaterial({ map: boardTexture(board) }));
-    slate.position.set(0, 2.05, -2.53);
-    this.room.add(floor, frame, slate);
-
-    const wood = new THREE.MeshLambertMaterial({ map: woodTexture('#a9713f', '#7d4c26', 3) });
-    const top = new THREE.Mesh(new THREE.BoxGeometry(1.36, 0.035, 0.76), wood);
-    top.position.set(0, TABLE_Y - 0.0175, 0.04);
-    top.name = 'table';
-    const leg = new THREE.MeshLambertMaterial({ color: '#6b4525' });
-    // The legs run below the floor, so the bench can be raised for a tall student without floating.
-    for (const x of [-0.62, 0.62])
-      for (const z of [-0.28, 0.36]) {
-        const l = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.4, 0.05), leg);
-        l.position.set(x, TABLE_Y - 0.035 - 0.7, z);
-        this.bench.add(l);
-      }
-    this.bench.add(top);
+  /** Polished brass and varnish show the real room, photographed once from the middle of the bench. */
+  private reflections() {
+    const p = new THREE.PMREMGenerator(this.renderer);
+    const own = this.lab.bench;
+    own.visible = false;
+    const env = p.fromScene(this.scene, 0.015, 0.1, 30, { size: 128, position: new THREE.Vector3(0, TABLE_Y + 0.35, 0.1) });
+    own.visible = true;
+    this.scene.environment = env.texture;
+    this.scene.environmentIntensity = 1;
+    p.dispose();
   }
 
   private resize() {
@@ -101,28 +126,47 @@ export class Stage {
     const h = this.host.clientHeight || 1;
     if (this.inVR) return;
     this.renderer.setSize(w, h);
-    this.camera.aspect = w / h;
-    this.camera.updateProjectionMatrix();
-    if (!this.controls) return;
-    this.look('bench', true);
+    this.frame();
+    if (this.controls) this.look(this.view, true);
   }
 
-  /** Flat-screen camera: 'bench' shows the whole apparatus, 'scale' goes up close to the ruler. */
-  look(where: 'bench' | 'scale', jump = false, height = 0.2) {
+  /** Centres the picture in the part of the screen that no panel covers. */
+  private frame() {
+    const w = this.host.clientWidth || 1;
+    const h = this.host.clientHeight || 1;
+    const { top, bottom, left, right } = this.cover;
+    this.camera.aspect = w / h;
+    this.camera.setViewOffset(w, h, (right - left) / 2, (bottom - top) / 2, w, h);
+    this.camera.updateProjectionMatrix();
+  }
+
+  covered(c: Partial<Stage['cover']>, jump = false) {
+    const next = { ...this.cover, ...c };
+    if (Object.entries(next).every(([k, v]) => Math.abs(this.cover[k as 'top'] - v) < 2)) return;
+    // Never move the picture under a finger that is holding something.
+    if (!this.controls.enabled) return;
+    this.cover = next;
+    this.frame();
+    this.look(this.view, jump);
+  }
+
+  /** Moves the flat-screen camera so that a given part of the bench fills the free part of the screen. */
+  look(v: View, jump = false) {
+    this.view = v;
+    const W = this.host.clientWidth || 1;
+    const H = this.host.clientHeight || 1;
+    const { top, bottom, left, right } = this.cover;
     const tan = Math.tan((this.camera.fov * Math.PI) / 360);
-    const fit = (w: number, h: number) => Math.max(h / 2 / tan, w / 2 / tan / this.camera.aspect);
-    let look: THREE.Vector3, dir: THREE.Vector3, dist: number;
-    if (where === 'bench') {
-      look = new THREE.Vector3(0.0, TABLE_Y + 0.13, 0.06);
-      dir = new THREE.Vector3(0, 0.55, 1).normalize();
-      dist = fit(1.2, 0.62);
-    } else {
-      look = new THREE.Vector3(0.085, TABLE_Y + 0.09 + height, -0.06);
-      dir = new THREE.Vector3(0, 0.12, 1).normalize();
-      dist = fit(0.27, 0.2);
-    }
-    const pos = look.clone().addScaledVector(dir, dist);
+    const fw = Math.max(0.3, (W - left - right) / W);
+    const fh = Math.max(0.25, (H - top - bottom) / H);
+    const dist = Math.max(v.h / 2 / tan / fh, v.w / 2 / tan / this.camera.aspect / fw);
+    const look = new THREE.Vector3(...v.at);
+    // On a tall screen, look from higher up, so that the bench fills it instead of the floor.
+    const tall = v.w > 0.6 ? THREE.MathUtils.clamp(1 - (this.camera.aspect * fw) / fh, 0, 0.7) : 0;
+    const from = new THREE.Vector3(v.from[0], v.from[1] + tall * 0.75, v.from[2]);
+    const pos = look.clone().addScaledVector(from.normalize(), dist);
     if (jump) {
+      this.glide = null;
       this.camera.position.copy(pos);
       this.controls.target.copy(look);
       this.controls.update();
@@ -145,13 +189,16 @@ export class Stage {
     });
     session.addEventListener('end', () => {
       this.bench.position.set(0, 0, 0);
-      this.bench.rotation.y = this.room.rotation.y = 0;
       this.room.position.set(0, 0, 0);
+      this.bench.rotation.y = this.room.rotation.y = 0;
+      this.scene.environmentRotation.y = 0;
       this.onSession(false);
       this.resize();
     });
     await this.renderer.xr.setSession(session);
-    this.renderer.xr.setFoveation(0.5);
+    this.renderer.xr.setFoveation(0.4);
+    // Holding the Meta button to face forward also brings the bench along.
+    this.renderer.xr.getReferenceSpace()?.addEventListener('reset', () => this.recentre());
     this.needPlace = true;
     this.onSession(true);
   }
@@ -169,26 +216,51 @@ export class Stage {
     const ahead = new THREE.Vector3(0, 0, -1).applyQuaternion(new THREE.Quaternion(o.x, o.y, o.z, o.w));
     const yaw = Math.atan2(-ahead.x, -ahead.z);
     const top = THREE.MathUtils.clamp(p.y - 0.46, 0.6, 1.08);
-    this.bench.rotation.y = this.room.rotation.y = yaw;
+    this.bench.rotation.y = this.room.rotation.y = this.scene.environmentRotation.y = yaw;
     this.bench.position.set(p.x - Math.sin(yaw) * 0.6, top - TABLE_Y, p.z - Math.cos(yaw) * 0.6);
     this.room.position.set(this.bench.position.x, 0, this.bench.position.z);
+    this.eye.set(0, TABLE_Y + THREE.MathUtils.clamp(p.y - top, 0.34, 0.6), 0.6);
     this.needPlace = false;
   }
 
+  /** A steady picture matters more than fine detail in a headset, so if it falls behind, leave something out. */
+  private keepSteady(real: number) {
+    const s = this.slow;
+    if (!this.inVR || this.test.dt || real > 0.25) return void Object.assign(s, { frames: 0, time: 0 });
+    s.frames++;
+    s.time += real;
+    if (s.frames < 150) return;
+    const rate = s.frames / s.time;
+    Object.assign(s, { frames: 0, time: 0 });
+    if (rate > 66 || s.step > 2) return;
+    s.step++;
+    if (s.step === 1) this.renderer.xr.setFoveation(1);
+    else if (s.step === 2) for (const o of this.lab.extras) o.visible = false;
+    else this.sun.shadow.autoUpdate = false;
+  }
+
   private tick(t: number, frame: XRFrame | null) {
-    const dt = this.test.dt || Math.min(0.05, Math.max(0, (t - this.last) / 1000));
+    const real = Math.max(0, (t - this.last) / 1000);
+    this.keepSteady(real);
+    if (this.slow.step > 2) this.sun.shadow.needsUpdate = Math.round(this.time * 72) % 3 === 0;
+    const dt = this.test.dt || Math.min(0.05, real);
     this.last = t;
+    this.time += dt;
     if (this.inVR) {
       if (this.needPlace && frame) this.placeBench(frame);
     } else {
       if (this.glide) {
-        const k = 1 - Math.exp(-dt * 7);
+        const k = 1 - Math.exp(-dt * 6);
         this.camera.position.lerp(this.glide.pos, k);
         this.controls.target.lerp(this.glide.look, k);
         if (this.camera.position.distanceTo(this.glide.pos) < 0.003) this.glide = null;
       }
       this.controls.update();
+      // Stay inside the room.
+      const c = this.camera.position;
+      c.set(THREE.MathUtils.clamp(c.x, -ROOM.x + 0.3, ROOM.x - 0.3), THREE.MathUtils.clamp(c.y, 0.3, ROOM.y - 0.3), THREE.MathUtils.clamp(c.z, ROOM.zBack + 0.8, ROOM.zFront - 0.3));
     }
+    this.lab.tick(this.time);
     this.scene.updateMatrixWorld();
     this.onFrame(dt, frame);
     if (this.test.draw) this.renderer.render(this.scene, this.camera);

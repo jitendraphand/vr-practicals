@@ -4,8 +4,11 @@
 //   Flat screen: drag an object, or drag empty space to look around.
 import * as THREE from 'three';
 import type { Stage } from './stage.ts';
-import type { Panel3D } from './panel3d.ts';
-import type { Action } from './sheet.ts';
+import { KEY, type Panel } from './ui/panel.ts';
+import { C } from './ui/theme.ts';
+import { sound } from './sound.ts';
+import { controllerModel, HandSkin } from './hands.ts';
+import type { Action, Kind } from './sheet.ts';
 
 export interface Grabbable {
   name: string;
@@ -20,7 +23,7 @@ export interface Grabbable {
 }
 
 export class Interactor {
-  kind: 'hand' | 'controller' | 'pointer' = 'controller';
+  kind: Kind = 'controller';
   connected = false;
   /** Where the pinch or the controller tip is, in the world. */
   near = new THREE.Vector3();
@@ -36,26 +39,32 @@ export class Interactor {
   tipTracked = false;
   /** A press waits for this frame's hand pose, because a closing pinch moves the fingertips. */
   pressed = false;
-  wasDepth = new Map<Panel3D, number>();
+  armed = new Map<Panel, string>();
   pulse: (strength: number, ms: number) => void = () => {};
-  line: THREE.Line | null = null;
+  buzz(strength: number, ms: number) {
+    this.pulse(strength, ms);
+  }
+  line: THREE.Mesh | null = null;
   dot: THREE.Mesh | null = null;
 }
 
 const NEAR = 0.045;
-const UP = new THREE.Vector3(0, 1, 0);
+const AHEAD = new THREE.Vector3(0, 0, -1);
 
 export class Input {
   hands: Interactor[] = [];
   pointer = new Interactor();
   private stage: Stage;
   private things: () => Grabbable[];
-  private panels: () => Panel3D[];
+  private panels: () => Panel[];
   private onAction: (a: Action) => void;
   private caster = new THREE.Raycaster();
   private lit = new Set<Grabbable>();
+  private wasHot = '';
+  /** What the student used last, for the words on the guide. */
+  kind: Kind = 'pointer';
 
-  constructor(stage: Stage, things: () => Grabbable[], panels: () => Panel3D[], onAction: (a: Action) => void, onPress: () => void) {
+  constructor(stage: Stage, things: () => Grabbable[], panels: () => Panel[], onAction: (a: Action) => void, onPress: () => void) {
     this.stage = stage;
     this.things = things;
     this.panels = panels;
@@ -72,17 +81,15 @@ export class Input {
     const ray = renderer.xr.getController(n);
     const grip = renderer.xr.getControllerGrip(n);
     const hand = renderer.xr.getHand(n);
-    const model = controllerModel();
-    const skin = new HandModel(hand);
-    grip.add(model);
     scene.add(ray, grip, hand);
+    let model: THREE.Group | null = null;
+    let skin: HandSkin | null = null;
 
-    i.line = new THREE.Line(
-      new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(0, 0, -1)]),
-      new THREE.LineBasicMaterial({ color: '#b3261e', transparent: true, opacity: 0.7 }),
-    );
+    i.line = new THREE.Mesh(beam(), new THREE.MeshBasicMaterial({ color: C.white, vertexColors: true, transparent: true, depthWrite: false, toneMapped: false }));
     i.line.frustumCulled = false;
-    i.dot = new THREE.Mesh(new THREE.SphereGeometry(0.005, 12, 8), new THREE.MeshBasicMaterial({ color: '#b3261e' }));
+    i.dot = new THREE.Mesh(new THREE.RingGeometry(0.55, 1, 28), new THREE.MeshBasicMaterial({ color: C.white, transparent: true, depthTest: false, toneMapped: false, side: THREE.DoubleSide }));
+    i.line.renderOrder = 7;
+    i.dot.renderOrder = 9;
     i.line.visible = i.dot.visible = false;
     scene.add(i.line, i.dot);
 
@@ -91,7 +98,17 @@ export class Input {
     on('connected', (e) => {
       i.connected = true;
       i.kind = e.data.hand ? 'hand' : 'controller';
-      model.visible = i.kind === 'controller';
+      const side = e.data.handedness === 'left' ? 'left' : 'right';
+      if (i.kind === 'hand')
+        void HandSkin.load(side).then((h) => {
+          skin = h;
+          hand.add(h.model);
+        }, console.warn);
+      else
+        void controllerModel(side).then((m) => {
+          model = m;
+          grip.add(m);
+        }, console.warn);
       const actuator = (e.data.gamepad as unknown as { hapticActuators?: { pulse?(s: number, d: number): void }[] })?.hapticActuators?.[0];
       i.pulse = (s, ms) => {
         try {
@@ -122,7 +139,11 @@ export class Input {
         i.near.setFromMatrixPosition(thumb.matrixWorld).add(i.tip).multiplyScalar(0.5);
         i.tipTracked = true;
       } else i.near.copy(i.ray.origin).addScaledVector(i.ray.direction, 0.02);
-      skin.update(i.connected && i.kind === 'hand');
+      if (skin) {
+        skin.model.visible = i.kind === 'hand' && !!index;
+        if (skin.model.visible) skin.follow(joints);
+      }
+      if (model) model.visible = i.kind === 'controller';
     };
     this.hands.push(i);
   }
@@ -153,14 +174,14 @@ export class Input {
     return this.pointer.held === g || this.hands.some((h) => h.held === g);
   }
 
-  private aim(i: Interactor): { g?: Grabbable; panel?: Panel3D; id?: Action | null; at: THREE.Vector3; d: number } | null {
+  private aim(i: Interactor): { g?: Grabbable; panel?: Panel; key?: ReturnType<Panel['hit']>; at: THREE.Vector3; d: number } | null {
     this.caster.ray.copy(i.ray);
     this.caster.far = 3;
     let best: ReturnType<Input['aim']> = null;
     for (const p of this.panels()) {
-      if (!p.mesh.visible) continue;
+      if (!p.visible) continue;
       const h = this.caster.intersectObject(p.mesh, false)[0];
-      if (h && (!best || h.distance < best.d)) best = { panel: p, id: p.at(h.uv!), at: h.point, d: h.distance };
+      if (h && (!best || h.distance < best.d)) best = { panel: p, key: h.uv ? p.hit(h.uv) : null, at: h.point, d: h.distance };
     }
     for (const g of this.things()) {
       if (!g.ready() || this.isHeld(g)) continue;
@@ -175,11 +196,13 @@ export class Input {
     const g = this.nearest(i);
     if (g) return this.take(i, g, i.near, 0);
     // A fingertip this close to a panel is about to poke it, so its pinch is not a press.
-    if (i.tipTracked && this.panels().some((p) => p.mesh.visible && p.touch(i.tip).inside && Math.abs(p.touch(i.tip).depth) < 0.05)) return;
+    if (i.tipTracked && this.panels().some((p) => p.visible && p.touch(i.tip).inside && Math.abs(p.touch(i.tip).depth) < 0.06)) return;
     const a = this.aim(i);
-    if (a?.panel && a.id) {
-      this.onAction(a.id);
-      i.pulse(0.3, 20);
+    if (a?.panel && a.key) {
+      a.panel.tap(a.key);
+      i.pulse(0.5, 18);
+      this.kind = i.kind;
+      this.onAction(a.key.id);
     } else if (a?.g) this.take(i, a.g, a.at, a.d);
   }
 
@@ -188,8 +211,10 @@ export class Input {
     i.reach = reach;
     i.point.copy(at);
     i.drag.dx = i.drag.dy = 0;
+    this.kind = i.kind;
     g.grab(i);
-    i.pulse(0.4, 25);
+    i.pulse(0.6, 30);
+    sound.grab();
   }
 
   private drop(i: Interactor) {
@@ -201,7 +226,12 @@ export class Input {
 
   update() {
     const glowing = new Set<Grabbable>();
-    for (const p of this.panels()) p.hover.clear();
+    let hot = '';
+    for (const p of this.panels()) {
+      p.hover.clear();
+      p.hideCursor();
+      for (const k of p.keys) k.goal = 0;
+    }
     for (const i of this.hands) {
       if (!i.connected || !this.stage.inVR) {
         if (i.line) i.line.visible = i.dot!.visible = false;
@@ -219,45 +249,70 @@ export class Input {
         i.line!.visible = i.dot!.visible = false;
         continue;
       }
-      this.poke(i);
-      const g = this.nearest(i);
+      this.kind = i.kind;
+      const touching = this.poke(i);
+      const g = touching ? null : this.nearest(i);
       if (g) glowing.add(g);
-      const a = g ? null : this.aim(i);
-      if (a?.panel) a.panel.hover.add(a.id ?? '');
+      const a = g || touching ? null : this.aim(i);
+      if (a?.panel && a.key) {
+        a.panel.hover.add(a.key.id);
+        hot += a.key.id;
+      }
       if (a?.g) glowing.add(a.g);
-      i.line!.visible = i.dot!.visible = !!a;
-      if (a) {
+      for (const x of [g, a?.g]) if (x && !this.lit.has(x)) i.pulse(0.18, 12);
+      i.line!.visible = i.dot!.visible = !!a && (!!a.g || !!a.key || i.kind === 'controller');
+      if (a && i.line!.visible) {
+        const live = !!a.g || !!a.key;
         i.line!.position.copy(i.ray.origin);
-        i.line!.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, -1), i.ray.direction);
-        i.line!.scale.setScalar(a.d);
-        i.dot!.position.copy(a.at);
+        i.line!.quaternion.setFromUnitVectors(AHEAD, i.ray.direction);
+        i.line!.scale.set(1, 1, a.d);
+        (i.line!.material as THREE.MeshBasicMaterial).opacity = live ? 0.95 : 0.35;
+        const dot = i.dot!;
+        dot.position.copy(a.at).addScaledVector(i.ray.direction, -0.004);
+        dot.quaternion.copy(i.line!.quaternion);
+        dot.scale.setScalar((live ? 0.0068 : 0.0045) * Math.max(0.6, a.d));
+        (dot.material as THREE.MeshBasicMaterial).color.set(live ? C.marigold : C.white);
       }
     }
+    if (hot && hot !== this.wasHot) sound.hover();
+    this.wasHot = hot;
     if (this.pointer.held) glowing.add(this.pointer.held);
     for (const g of this.lit) if (!glowing.has(g)) g.glow(false);
     for (const g of glowing) if (!this.lit.has(g)) g.glow(true);
     this.lit = glowing;
   }
 
-  /** Pressing a panel button with a fingertip: the tip has to come from the front and pass through. */
+  /** Pressing a key with a fingertip. The key follows the finger in, and counts when it is most of the way down. */
   private poke(i: Interactor) {
-    if (!i.tipTracked) return i.wasDepth.clear();
+    if (!i.tipTracked) {
+      i.armed.clear();
+      return false;
+    }
+    let near = false;
     for (const p of this.panels()) {
-      if (!p.mesh.visible) continue;
+      if (!p.visible) continue;
       const t = p.touch(i.tip);
-      const was = i.wasDepth.get(p);
-      if (!t.inside || t.depth > 0.08 || t.depth < -0.04) {
-        i.wasDepth.delete(p);
+      if (!t.inside || t.depth > 0.09 || t.depth < -0.05) {
+        i.armed.delete(p);
         continue;
       }
-      if (t.depth < 0.04) p.hover.add(p.at(t.uv) ?? '');
-      if (t.depth > 0.012) i.wasDepth.set(p, t.depth);
-      else if (was !== undefined && t.depth <= 0.002) {
-        i.wasDepth.delete(p);
-        const id = p.at(t.uv);
-        if (id) this.onAction(id);
+      near = true;
+      p.showCursor(t.x, t.y, t.depth);
+      const k = p.at(t.x, t.y);
+      if (k && t.depth < 0.045) p.hover.add(k.id);
+      // The finger has to come from the front, so that a hand reaching past the card presses nothing.
+      if (t.depth > KEY.up + 0.002) i.armed.set(p, 'yes');
+      if (!k) continue;
+      const armed = i.armed.get(p);
+      if (armed && t.depth < KEY.up) k.goal = Math.min(1, (KEY.up - t.depth) / KEY.up);
+      if (armed === 'yes' && t.depth <= KEY.fire) {
+        i.armed.set(p, 'done');
+        k.goal = k.down = 1;
+        i.pulse(0.5, 18);
+        this.onAction(k.id);
       }
     }
+    return near;
   }
 
   // ---- flat screen ----
@@ -281,6 +336,7 @@ export class Input {
         onPress();
         if (this.stage.inVR || i.held) return;
         aimAt(e);
+        this.kind = 'pointer';
         const a = this.aim(i);
         if (!a?.g) return;
         id = e.pointerId;
@@ -321,68 +377,15 @@ export class Input {
   }
 }
 
-function controllerModel() {
-  const g = new THREE.Group();
-  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.016, 0.075, 4, 12), new THREE.MeshLambertMaterial({ color: '#3a3f45' }));
-  body.rotation.x = Math.PI / 2;
-  body.position.z = 0.02;
-  const ring = new THREE.Mesh(new THREE.SphereGeometry(0.021, 16, 12), new THREE.MeshLambertMaterial({ color: '#e9e6df' }));
-  ring.position.z = -0.03;
-  g.add(body, ring);
+/** A beam that starts clear and fades with distance. One metre long, along -z. */
+function beam() {
+  const g = new THREE.CylinderGeometry(0.0009, 0.0014, 1, 8, 6, true).rotateX(-Math.PI / 2).translate(0, 0, -0.5);
+  const p = g.getAttribute('position');
+  const c = new Float32Array(p.count * 4);
+  for (let i = 0; i < p.count; i++) {
+    const z = -p.getZ(i);
+    c.set([1, 1, 1, Math.max(0, Math.min(1, z * 8)) * (0.75 - 0.45 * z)], i * 4);
+  }
+  g.setAttribute('color', new THREE.BufferAttribute(c, 4));
   return g;
-}
-
-/** A plain hand made from the 25 tracked joints: a ball at each joint and a rod along each bone. */
-class HandModel {
-  private balls: THREE.InstancedMesh;
-  private rods: THREE.InstancedMesh;
-  private hand: THREE.XRHandSpace;
-  private static bones = ['thumb', 'index-finger', 'middle-finger', 'ring-finger', 'pinky-finger'].flatMap((f) => {
-    const j = f === 'thumb' ? ['metacarpal', 'phalanx-proximal', 'phalanx-distal', 'tip'] : ['metacarpal', 'phalanx-proximal', 'phalanx-intermediate', 'phalanx-distal', 'tip'];
-    return j.map((n, k) => [k ? `${f}-${j[k - 1]}` : 'wrist', `${f}-${n}`]);
-  });
-  private m = new THREE.Matrix4();
-  private a = new THREE.Vector3();
-  private b = new THREE.Vector3();
-  private q = new THREE.Quaternion();
-
-  constructor(hand: THREE.XRHandSpace) {
-    this.hand = hand;
-    const skin = new THREE.MeshLambertMaterial({ color: '#c99a78' });
-    this.balls = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 12, 8), skin, 25);
-    this.rods = new THREE.InstancedMesh(new THREE.CylinderGeometry(1, 1, 1, 10, 1, true), skin, HandModel.bones.length);
-    for (const x of [this.balls, this.rods]) {
-      x.frustumCulled = false;
-      x.visible = false;
-      x.matrixAutoUpdate = false;
-      hand.parent?.add(x);
-    }
-  }
-  update(show: boolean) {
-    const joints = this.hand.joints as unknown as Record<string, THREE.Object3D & { jointRadius?: number }>;
-    const ready = show && !!joints['wrist'] && !!joints['index-finger-tip'];
-    if (ready && !this.balls.parent) this.hand.parent?.add(this.balls, this.rods);
-    this.balls.visible = this.rods.visible = ready;
-    if (!ready) return;
-    let n = 0;
-    for (const j of Object.values(joints)) {
-      const r = (j.jointRadius ?? 0.008) * 0.92;
-      this.a.setFromMatrixPosition(j.matrixWorld);
-      this.balls.setMatrixAt(n++, this.m.makeScale(r, r, r).setPosition(this.a));
-    }
-    this.balls.count = n;
-    HandModel.bones.forEach(([from, to], k) => {
-      const A = joints[from];
-      const B = joints[to];
-      if (!A || !B) return;
-      this.a.setFromMatrixPosition(A.matrixWorld);
-      this.b.setFromMatrixPosition(B.matrixWorld);
-      const r = Math.min(A.jointRadius ?? 0.008, B.jointRadius ?? 0.008) * 0.9;
-      const len = this.a.distanceTo(this.b);
-      const mid = this.a.clone().add(this.b).multiplyScalar(0.5);
-      this.q.setFromUnitVectors(UP, this.b.sub(this.a).normalize());
-      this.rods.setMatrixAt(k, this.m.compose(mid, this.q, new THREE.Vector3(r, len, r)));
-    });
-    this.balls.instanceMatrix.needsUpdate = this.rods.instanceMatrix.needsUpdate = true;
-  }
 }

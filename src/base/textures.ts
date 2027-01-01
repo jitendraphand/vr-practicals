@@ -1,6 +1,6 @@
-// Every picture in the lab is drawn by code, so there are no image files to license or download.
+// Printed things that must be exact: the scale, the protractor, and the chalkboard. Drawn by code.
 import * as THREE from 'three';
-import { seeded } from './random.ts';
+import { C, HAND, Pen, SANS, glyphs } from './ui/theme.ts';
 
 export function canvas(w: number, h: number): [HTMLCanvasElement, CanvasRenderingContext2D] {
   const c = document.createElement('canvas');
@@ -9,56 +9,26 @@ export function canvas(w: number, h: number): [HTMLCanvasElement, CanvasRenderin
   return [c, c.getContext('2d')!];
 }
 
-export function texture(c: HTMLCanvasElement) {
+export function texture(c: HTMLCanvasElement, sharp = 8) {
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = 8;
+  t.anisotropy = sharp;
   return t;
 }
 
-export function woodTexture(light: string, dark: string, seed: number) {
-  const [c, g] = canvas(1024, 256);
-  const r = seeded(seed);
-  g.fillStyle = light;
-  g.fillRect(0, 0, 1024, 256);
-  g.strokeStyle = dark;
-  for (let i = 0; i < 90; i++) {
-    const y = r() * 256;
-    const bend = (r() - 0.5) * 26;
-    g.globalAlpha = 0.06 + r() * 0.2;
-    g.lineWidth = 0.6 + r() * 2.2;
-    g.beginPath();
-    g.moveTo(0, y);
-    g.bezierCurveTo(340, y + bend, 680, y - bend, 1024, y + bend * 0.3);
-    g.stroke();
-  }
-  g.globalAlpha = 1;
-  return texture(c);
-}
-
-export function gritTexture(base: string, seed: number) {
-  const [c, g] = canvas(512, 128);
-  const r = seeded(seed);
-  g.fillStyle = base;
-  g.fillRect(0, 0, 512, 128);
-  for (let i = 0; i < 9000; i++) {
-    g.fillStyle = r() > 0.5 ? 'rgba(255,225,190,.35)' : 'rgba(40,15,5,.4)';
-    g.fillRect(r() * 512, r() * 128, 1.4, 1.4);
-  }
-  return texture(c);
-}
-
 export const SCALE_CM = 44;
+/** The scale's zero mark sits this far above the bottom edge of the picture, in cm. */
+export const SCALE_ZERO_CM = 1;
 const PX_PER_MM = 4;
 
-/** A metre-rule style scale, 0 to 42 cm, with every millimetre marked and every centimetre numbered. */
-export function scaleTexture() {
+/** An enamel scale, 0 to 42 cm, with every millimetre marked and every centimetre numbered. */
+export function scaleCanvas() {
   const w = 180;
   const h = SCALE_CM * 10 * PX_PER_MM;
   const [c, g] = canvas(w, h);
-  g.fillStyle = '#fbf3da';
+  g.fillStyle = '#fffaf0';
   g.fillRect(0, 0, w, h);
-  g.fillStyle = '#1c1a17';
+  g.fillStyle = '#16130f';
   g.textBaseline = 'middle';
   g.textAlign = 'right';
   const zero = h - PX_PER_MM * 10;
@@ -67,99 +37,153 @@ export function scaleTexture() {
     const len = mm % 10 === 0 ? 84 : mm % 5 === 0 ? 62 : 42;
     g.fillRect(0, y - (mm % 10 === 0 ? 1 : 0.5), len, mm % 10 === 0 ? 2 : 1);
     if (mm % 10 === 0) {
-      g.font = `${mm % 50 === 0 ? '700 38px' : '600 30px'} system-ui, sans-serif`;
-      g.fillText(String(mm / 10), w - 14, y + 1);
+      g.font = `${mm % 50 === 0 ? '750 40px' : '600 32px'} ${SANS}`;
+      g.fillStyle = mm % 50 === 0 ? C.red : '#16130f';
+      g.fillText(String(mm / 10), w - 12, y + 3);
+      g.fillStyle = '#16130f';
     }
   }
-  const t = texture(c);
-  t.anisotropy = 16;
-  return t;
+  return c;
 }
-/** The scale's zero mark sits this far above the bottom edge of the picture, in cm. */
-export const SCALE_ZERO_CM = 1;
 
 export function protractorTexture() {
   const s = 640;
   const [c, g] = canvas(s, s);
   const R = 600;
   g.translate(8, s - 8);
-  g.fillStyle = 'rgba(255,252,240,.92)';
+  g.fillStyle = 'rgba(236,246,240,.5)';
   g.beginPath();
   g.moveTo(0, 0);
   g.arc(0, 0, R, 0, (-50 * Math.PI) / 180, true);
   g.closePath();
   g.fill();
-  g.strokeStyle = g.fillStyle = '#1c1a17';
-  g.font = '600 34px system-ui, sans-serif';
+  g.strokeStyle = g.fillStyle = '#10201f';
+  g.lineWidth = 3;
+  g.stroke();
+  g.font = `650 38px ${SANS}`;
   g.textAlign = 'center';
   g.textBaseline = 'middle';
   for (let d = 0; d <= 50; d++) {
     const a = (-d * Math.PI) / 180;
     const len = d % 10 === 0 ? 60 : d % 5 === 0 ? 42 : 26;
-    g.lineWidth = d % 10 === 0 ? 3 : 1.6;
+    g.lineWidth = d % 10 === 0 ? 4 : 2;
     g.beginPath();
     g.moveTo(Math.cos(a) * R, Math.sin(a) * R);
     g.lineTo(Math.cos(a) * (R - len), Math.sin(a) * (R - len));
     g.stroke();
-    if (d % 10 === 0) g.fillText(`${d}°`, Math.cos(a) * (R - 96), Math.sin(a) * (R - 96) - (d === 0 ? 20 : 0));
+    if (d % 10 === 0) g.fillText(`${d}°`, Math.cos(a) * (R - 100), Math.sin(a) * (R - 100) - (d === 0 ? 22 : 0));
   }
   return texture(c);
 }
 
-let shade: THREE.Texture | null = null;
-/** A soft dark patch under an object. It grounds things on the table at almost no cost to the headset. */
-export function shadow(w: number, d: number) {
-  if (!shade) {
-    const [c, g] = canvas(128, 128);
-    const f = g.createRadialGradient(64, 64, 8, 64, 64, 64);
-    f.addColorStop(0, 'rgba(30,14,4,.62)');
-    f.addColorStop(0.55, 'rgba(30,14,4,.4)');
-    f.addColorStop(1, 'rgba(30,14,4,0)');
-    g.fillStyle = f;
-    g.fillRect(0, 0, 128, 128);
-    shade = texture(c);
+/** One picture for two things on the walls: the chalkboard above, the framed chart below. */
+export function wallTexture() {
+  const [c, g] = canvas(1280, 1792);
+  const board = 896;
+  g.fillStyle = '#1f3f38';
+  g.fillRect(0, 0, 1280, board);
+  // Traces of old lessons, wiped away.
+  for (let i = 0; i < 26; i++) {
+    g.save();
+    g.translate((i * 397) % 1280, (i * 251) % board);
+    g.rotate(((i * 37) % 60) / 100 - 0.3);
+    g.fillStyle = 'rgba(235,240,230,.018)';
+    for (let k = 0; k < 7; k++) g.fillRect(-260, k * 15, 520, 9);
+    g.restore();
   }
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ map: shade, transparent: true, depthWrite: false }));
-  m.rotation.x = -Math.PI / 2;
-  m.position.y = 0.0016;
-  m.renderOrder = 1;
-  return m;
-}
+  const chalk = (pts: [number, number][], color = '#f3f1e6', w = 6) => {
+    for (const [dx, a, lw] of [
+      [0, 0.85, w],
+      [1.5, 0.4, w * 0.6],
+      [-1.5, 0.35, w * 0.5],
+    ]) {
+      g.beginPath();
+      pts.forEach(([x, y], i) => (i ? g.lineTo(x + dx, y + dx) : g.moveTo(x + dx, y + dx)));
+      g.strokeStyle = color;
+      g.globalAlpha = a;
+      g.lineWidth = lw;
+      g.lineCap = 'round';
+      g.stroke();
+    }
+    g.globalAlpha = 1;
+  };
+  const write = (t: string, x: number, y: number, size: number, color = '#f3f1e6') => {
+    g.font = `400 ${size}px ${HAND}`;
+    g.fillStyle = color;
+    g.globalAlpha = 0.92;
+    g.fillText(glyphs(t), x, y);
+    g.globalAlpha = 1;
+  };
+  write('Friction on an incline', 90, 130, 84, '#ffe3a1');
+  chalk([[90, 160], [800, 166]], '#ffe3a1', 4);
+  const [ax, ay, bx, ty] = [150, 720, 800, 380];
+  chalk([[ax, ay], [bx, ay], [bx, ty], [ax, ay]]);
+  const th = Math.atan2(ty - ay, bx - ax);
+  const at = (d: number, n: number): [number, number] => [ax + Math.cos(th) * d + Math.sin(th) * n, ay + Math.sin(th) * d - Math.cos(th) * n];
+  chalk([at(330, 0), at(330, 78), at(470, 78), at(470, 0)], '#ffc46b');
+  const mid = at(400, 39);
+  const arrow = (x: number, y: number, dx: number, dy: number, color: string) => {
+    const l = Math.hypot(dx, dy);
+    const [ux, uy] = [dx / l, dy / l];
+    const [ex, ey] = [x + dx, y + dy];
+    chalk([[x, y], [ex, ey]], color, 5);
+    chalk([[ex - ux * 20 - uy * 12, ey - uy * 20 + ux * 12], [ex, ey], [ex - ux * 20 + uy * 12, ey - uy * 20 - ux * 12]], color, 5);
+  };
+  arrow(mid[0], mid[1], 0, 190, '#f3f1e6');
+  write('mg', mid[0] + 16, mid[1] + 190, 46);
+  arrow(mid[0], mid[1], Math.sin(th) * 170, -Math.cos(th) * 170, '#9fe0c4');
+  write('N', mid[0] + Math.sin(th) * 170 - 58, mid[1] - Math.cos(th) * 170 + 6, 50, '#9fe0c4');
+  const f = at(470, 20);
+  arrow(f[0], f[1], Math.cos(th) * 150, Math.sin(th) * 150, '#ff9f86');
+  write('f', f[0] + Math.cos(th) * 150 - 44, f[1] + Math.sin(th) * 150 - 24, 50, '#ff9f86');
+  g.beginPath();
+  g.arc(ax, ay, 110, th, 0);
+  g.strokeStyle = 'rgba(243,241,230,.8)';
+  g.lineWidth = 5;
+  g.stroke();
+  g.font = `500 54px ${SANS}`;
+  g.fillStyle = '#f3f1e6';
+  g.fillText('θ', ax + 124, ay - 18);
+  write('b', 470, 784, 56);
+  write('h', 826, 570, 56);
+  write('f = μ N', 920, 420, 66);
+  write('μ = h ÷ b', 920, 540, 66, '#ffe3a1');
 
-export function wrap(g: CanvasRenderingContext2D, text: string, width: number): string[] {
-  const out: string[] = [];
-  let line = '';
-  for (const word of text.split(' ')) {
-    const next = line ? `${line} ${word}` : word;
-    if (line && g.measureText(next).width > width) {
-      out.push(line);
-      line = word;
-    } else line = next;
-  }
-  if (line) out.push(line);
-  return out;
-}
-
-export function boardTexture(b: { title: string; aim: string; lines: string[] }) {
-  const [c, g] = canvas(1680, 720);
-  g.fillStyle = '#24463a';
-  g.fillRect(0, 0, 1680, 720);
-  g.fillStyle = 'rgba(255,255,255,.03)';
-  for (let i = 0; i < 14; i++) g.fillRect(0, i * 52, 1680, 24);
-  g.fillStyle = '#f4f1e6';
-  g.font = '700 92px "Segoe Print", "Comic Neue", system-ui, sans-serif';
-  g.fillText(b.title, 80, 150);
-  g.font = '500 56px system-ui, sans-serif';
-  let y = 260;
-  for (const l of wrap(g, b.aim, 1500)) {
-    g.fillText(l, 80, y);
-    y += 74;
-  }
-  y += 50;
-  g.fillStyle = '#ffe08a';
-  for (const l of b.lines) {
-    g.fillText(l, 80, y);
-    y += 84;
-  }
+  // The chart: three surfaces under a magnifying glass.
+  const p = new Pen(g, 1);
+  g.translate(0, board);
+  g.fillStyle = '#f4ead2';
+  g.fillRect(0, 0, 1280, 896);
+  p.text('What makes friction?', 84, 128, 80, { weight: 700, color: '#1f4a45' });
+  p.text('Every surface is rough when you look closely.', 86, 190, 38, { color: '#5c5646', weight: 500 });
+  [
+    ['Polished wood', 10, '#c98d4e'],
+    ['Plain wood', 24, '#a8683a'],
+    ['Sandpaper', 52, '#9b4a2c'],
+  ].forEach(([name, rough, color], i) => {
+    const cx = 230 + i * 372;
+    const cy = 480;
+    g.save();
+    g.beginPath();
+    g.arc(cx, cy, 158, 0, 7);
+    g.clip();
+    g.fillStyle = '#dcebe4';
+    g.fillRect(cx - 170, cy - 170, 340, 340);
+    for (const side of [-1, 1]) {
+      g.beginPath();
+      g.moveTo(cx - 180, cy + side * 200);
+      for (let x = -180; x <= 180; x += 9) {
+        const n = Math.sin(x * 0.11 + i * 2 + side) * 0.5 + Math.sin(x * 0.27 + side * 2) * 0.35 + Math.sin(x * 0.53 + i) * 0.25;
+        g.lineTo(cx + x, cy + side * 7 + n * (rough as number) * 0.62);
+      }
+      g.lineTo(cx + 180, cy + side * 200);
+      g.closePath();
+      g.fillStyle = side < 0 ? '#7c5233' : (color as string);
+      g.fill();
+    }
+    g.restore();
+    p.disc(cx, cy, 158, null, '#b58a3c', 14);
+    p.text(name as string, cx, 730, 44, { align: 'center', weight: 650, color: '#2b2a25' });
+  });
   return texture(c);
 }
