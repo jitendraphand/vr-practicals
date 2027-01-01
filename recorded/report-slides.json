@@ -1,0 +1,3806 @@
+{
+ "intro1": {
+  "text": "Have you ever wondered why a rolling ball, or your bicycle, slowly comes to a stop?",
+  "voice": "hf_alpha",
+  "phonemes": "hˌav juː ˈɛvə wˈʌndəd wˌI ɐ ɹˈQlɪŋ bˈɔːl, ɔː jɔː bˈIsɪkᵊl, slˈQli kˈʌmz tə ɐ stˈɒp?",
+  "seconds": 5.49,
+  "speed": 0.92,
+  "mew": null,
+  "heard": "Have you ever wondered why a rolling ball or your bicycle slowly comes to a stop?",
+  "same": true,
+  "tried": [
+   "Have you ever wondered why a rolling ball or your bicycle slowly comes to a stop?"
+  ],
+  "times": [
+   [
+    "Have",
+    0.0
+   ],
+   [
+    "you",
+    0.22
+   ],
+   [
+    "ever",
+    0.4
+   ],
+   [
+    "wondered",
+    0.68
+   ],
+   [
+    "why",
+    1.0
+   ],
+   [
+    "a",
+    1.32
+   ],
+   [
+    "rolling",
+    1.54
+   ],
+   [
+    "ball",
+    1.86
+   ],
+   [
+    "or",
+    2.22
+   ],
+   [
+    "your",
+    2.74
+   ],
+   [
+    "bicycle",
+    2.94
+   ],
+   [
+    "slowly",
+    3.46
+   ],
+   [
+    "comes",
+    4.08
+   ],
+   [
+    "to",
+    4.5
+   ],
+   [
+    "a",
+    4.76
+   ],
+   [
+    "stop?",
+    4.86
+   ]
+  ]
+ },
+ "intro2": {
+  "text": "Welcome to the Quest Learn VR Lab! Today, let's uncover the secret of friction.",
+  "voice": "hf_alpha",
+  "phonemes": "wˈɛlkəm tə ðə kwˈɛst lˈɜːn vˌiːˈɑː lˈab! tədˈA, lˈɛts ʌnkˈʌvə ðə sˈiːkɹɪt ɒv fɹˈɪkʃᵊn.",
+  "seconds": 6.09,
+  "speed": 0.92,
+  "mew": null,
+  "heard": "Welcome to the Quest Learn VR Lab. Today, let's uncover the secret of friction.",
+  "same": true,
+  "tried": [
+   "Welcome to the Quest Learn VR Lab. Today, let's uncover the secret of friction."
+  ],
+  "times": [
+   [
+    "Welcome",
+    0.0
+   ],
+   [
+    "to",
+    0.36
+   ],
+   [
+    "the",
+    0.7
+   ],
+   [
+    "Quest",
+    0.88
+   ],
+   [
+    "Learn",
+    1.18
+   ],
+   [
+    "VR",
+    1.58
+   ],
+   [
+    "Lab.",
+    2.2
+   ],
+   [
+    "Today,",
+    3.04
+   ],
+   [
+    "let's",
+    3.58
+   ],
+   [
+    "uncover",
+    3.9
+   ],
+   [
+    "the",
+    4.36
+   ],
+   [
+    "secret",
+    4.72
+   ],
+   [
+    "of",
+    5.0
+   ],
+   [
+    "friction.",
+    5.32
+   ]
+  ]
+ },
+ "intro3": {
+  "text": "In front of you are five slides, each made of a different surface, with one ball waiting on each.",
+  "voice": "hf_alpha",
+  "phonemes": "ɪn fɹˈʌnt ɒv juː ɑː fˈIv slˈIdz, ˈiːʧ mˌAd ɒv ɐ dˈɪfəɹənt sˈɜːfɪs, wɪð wˈʌn bˈɔːl wˈAtɪŋ ˌɒn ˈiːʧ.",
+  "seconds": 6.35,
+  "speed": 0.92,
+  "mew": null,
+  "heard": "In front of you are five slides, each made of a different surface, with one ball waiting on each.",
+  "same": true,
+  "tried": [
+   "In front of you are five slides, each made of a different surface, with one ball waiting on each."
+  ],
+  "times": [
+   [
+    "In",
+    0.0
+   ],
+   [
+    "front",
+    0.22
+   ],
+   [
+    "of",
+    0.42
+   ],
+   [
+    "you",
+    0.6
+   ],
+   [
+    "are",
+    0.8
+   ],
+   [
+    "five",
+    1.08
+   ],
+   [
+    "slides,",
+    1.4
+   ],
+   [
+    "each",
+    2.4
+   ],
+   [
+    "made",
+    2.58
+   ],
+   [
+    "of",
+    2.84
+   ],
+   [
+    "a",
+    2.98
+   ],
+   [
+    "different",
+    3.06
+   ],
+   [
+    "surface,",
+    3.3
+   ],
+   [
+    "with",
+    4.12
+   ],
+   [
+    "one",
+    4.3
+   ],
+   [
+    "ball",
+    4.58
+   ],
+   [
+    "waiting",
+    4.92
+   ],
+   [
+    "on",
+    5.32
+   ],
+   [
+    "each.",
+    5.64
+   ]
+  ]
+ },
+ "intro4": {
+  "text": "Your mission: release the balls and see what each surface does.",
+  "voice": "hf_alpha",
+  "phonemes": "jˌɔː mˈɪʃᵊn: ɹɪlˈiːs ðə bˈɔːlz and sˈiː wˌɒt ˈiːʧ sˈɜːfɪs dˈʌz.",
+  "seconds": 4.2,
+  "speed": 0.87,
+  "mew": null,
+  "heard": "Your mission, release the bowls and see what each surface does.",
+  "same": false,
+  "tried": [
+   "Your mission, release the bowls and see what each surface does.",
+   "Your mission, release the bowls and see what each surface does.",
+   "Your mission, release the bowls and see what each surface does.",
+   "Your mission, release the bowls and see what each surface does.",
+   "Your mission, release the bowls and see what each surface does."
+  ],
+  "times": [
+   [
+    "Your",
+    0.0
+   ],
+   [
+    "mission,",
+    0.32
+   ],
+   [
+    "release",
+    1.18
+   ],
+   [
+    "the",
+    1.38
+   ],
+   [
+    "bowls",
+    1.64
+   ],
+   [
+    "and",
+    2.02
+   ],
+   [
+    "see",
+    2.56
+   ],
+   [
+    "what",
+    2.8
+   ],
+   [
+    "each",
+    3.04
+   ],
+   [
+    "surface",
+    3.32
+   ],
+   [
+    "does.",
+    3.78
+   ]
+  ]
+ },
+ "concept1": {
+  "text": "Friction is a force that opposes motion between two surfaces that touch each other.",
+  "voice": "hf_alpha",
+  "phonemes": "fɹˈɪkʃᵊn ɪz ɐ fˈɔːs ðat əpˈQzɪz mˈQʃᵊn bɪtwˈiːn tˈuː sˈɜːfɪsɪz ðat tˈʌʧ ˈiːʧ ˈʌðə.",
+  "seconds": 5.83,
+  "speed": 0.92,
+  "mew": null,
+  "heard": "Friction is a force that opposes motion between two surfaces that touch each other.",
+  "same": true,
+  "tried": [
+   "Friction is a force that opposes motion between two surfaces that touch each other."
+  ],
+  "times": [
+   [
+    "Friction",
+    0.0
+   ],
+   [
+    "is",
+    0.44
+   ],
+   [
+    "a",
+    0.76
+   ],
+   [
+    "force",
+    0.96
+   ],
+   [
+    "that",
+    1.28
+   ],
+   [
+    "opposes",
+    1.66
+   ],
+   [
+    "motion",
+    2.2
+   ],
+   [
+    "between",
+    2.76
+   ],
+   [
+    "two",
+    3.46
+   ],
+   [
+    "surfaces",
+    3.82
+   ],
+   [
+    "that",
+    4.3
+   ],
+   [
+    "touch",
+    4.78
+   ],
+   [
+    "each",
+    5.02
+   ],
+   [
+    "other.",
+    5.32
+   ]
+  ]
+ },
+ "concept2": {
+  "text": "It always pushes back against the way something slides or rolls, so it slows things down.",
+  "voice": "hf_alpha",
+  "phonemes": "ˌɪt ˈɔːlwAz pˈʊʃɪz bˈak əɡˈɛnst ðə wˈA sˈʌmθɪŋ slˈIdz ɔː ɹˈQlz, sˌQ ɪt slˈQz θˈɪŋz dˌWn.",
+  "seconds": 5.82,
+  "speed": 0.92,
+  "mew": null,
+  "heard": "It always pushes back against the way something slides or rolls, so it slows things down.",
+  "same": true,
+  "tried": [
+   "It always pushes back against the way something slides or rolls, so it slows things down."
+  ],
+  "times": [
+   [
+    "It",
+    0.0
+   ],
+   [
+    "always",
+    0.18
+   ],
+   [
+    "pushes",
+    0.48
+   ],
+   [
+    "back",
+    0.92
+   ],
+   [
+    "against",
+    1.24
+   ],
+   [
+    "the",
+    1.56
+   ],
+   [
+    "way",
+    1.78
+   ],
+   [
+    "something",
+    2.02
+   ],
+   [
+    "slides",
+    2.48
+   ],
+   [
+    "or",
+    2.94
+   ],
+   [
+    "rolls,",
+    3.32
+   ],
+   [
+    "so",
+    4.0
+   ],
+   [
+    "it",
+    4.3
+   ],
+   [
+    "slows",
+    4.48
+   ],
+   [
+    "things",
+    4.78
+   ],
+   [
+    "down.",
+    5.14
+   ]
+  ]
+ },
+ "concept3": {
+  "text": "Think of a tug-of-war: gravity drags the ball down the slide, and friction drags it back.",
+  "voice": "hf_alpha",
+  "phonemes": "θˈɪŋk ɒv ɐ tˈʌɡɒvwˈɔː: ɡɹˈavɪti dɹˈaɡz ðə bˈɔːl dˌWn ðə slˈId, and fɹˈɪkʃᵊn dɹˈaɡz ɪt bˈak.",
+  "seconds": 5.78,
+  "speed": 0.92,
+  "mew": null,
+  "heard": "Think of a tug of war. Gravity drags the ball down the slide and friction drags it back.",
+  "same": true,
+  "tried": [
+   "Think of a tug of war. Gravity drags the ball down the slide and friction drags it back."
+  ],
+  "times": [
+   [
+    "Think",
+    0.0
+   ],
+   [
+    "of",
+    0.28
+   ],
+   [
+    "a",
+    0.5
+   ],
+   [
+    "tug",
+    0.66
+   ],
+   [
+    "of",
+    0.84
+   ],
+   [
+    "war.",
+    1.04
+   ],
+   [
+    "Gravity",
+    2.06
+   ],
+   [
+    "drags",
+    2.06
+   ],
+   [
+    "the",
+    2.6
+   ],
+   [
+    "ball",
+    2.8
+   ],
+   [
+    "down",
+    3.02
+   ],
+   [
+    "the",
+    3.28
+   ],
+   [
+    "slide",
+    3.46
+   ],
+   [
+    "and",
+    3.82
+   ],
+   [
+    "friction",
+    4.28
+   ],
+   [
+    "drags",
+    4.64
+   ],
+   [
+    "it",
+    5.08
+   ],
+   [
+    "back.",
+    5.22
+   ]
+  ]
+ },
+ "concept4": {
+  "text": "Why does friction exist? Zoom in with the Friction Lens: even the smoothest surface is a landscape of tiny hills and valleys.",
+  "voice": "hf_alpha",
+  "phonemes": "wˌI dˈʌz fɹˈɪkʃᵊn ɪɡzˈɪst? zˈuːm ˈɪn wɪð ðə fɹˈɪkʃᵊn lˈɛnz: ˈiːvᵊn ðə smˈuːðɪst sˈɜːfɪs ɪz ɐ lˈandskAp ɒv tˈIni hˈɪlz and vˈaliz.",
+  "seconds": 8.75,
+  "speed": 0.92,
+  "mew": null,
+  "heard": "Why does friction exist? Zoom in with the friction lens, even the smoothest surface is a landscape of tiny hills and valleys.",
+  "same": true,
+  "tried": [
+   "Why does friction exist? Zoom in with the friction lens, even the smoothest surface is a landscape of tiny hills and valleys."
+  ],
+  "times": [
+   [
+    "Why",
+    0.0
+   ],
+   [
+    "does",
+    0.34
+   ],
+   [
+    "friction",
+    0.6
+   ],
+   [
+    "exist?",
+    1.02
+   ],
+   [
+    "Zoom",
+    2.24
+   ],
+   [
+    "in",
+    2.42
+   ],
+   [
+    "with",
+    2.7
+   ],
+   [
+    "the",
+    2.92
+   ],
+   [
+    "friction",
+    3.06
+   ],
+   [
+    "lens,",
+    3.42
+   ],
+   [
+    "even",
+    4.3
+   ],
+   [
+    "the",
+    4.52
+   ],
+   [
+    "smoothest",
+    4.76
+   ],
+   [
+    "surface",
+    5.22
+   ],
+   [
+    "is",
+    5.66
+   ],
+   [
+    "a",
+    6.08
+   ],
+   [
+    "landscape",
+    6.24
+   ],
+   [
+    "of",
+    6.74
+   ],
+   [
+    "tiny",
+    7.14
+   ],
+   [
+    "hills",
+    7.48
+   ],
+   [
+    "and",
+    7.78
+   ],
+   [
+    "valleys.",
+    8.06
+   ]
+  ]
+ },
+ "concept5": {
+  "text": "When two surfaces touch, their bumps lock into each other, like two brushes pressed bristle to bristle. A rougher surface has bigger bumps, so more friction.",
+  "voice": "hf_alpha",
+  "phonemes": "wˌɛn tˈuː sˈɜːfɪsɪz tˈʌʧ, ðɛː bˈʌmps lˈɒk ˈɪntuː ˈiːʧ ˈʌðə, lˈIk tˈuː bɹˈʌʃɪz pɹˈɛst bɹˈɪsᵊl tə bɹˈɪsᵊl. ɐ ɹˈʌfə sˈɜːfɪs haz bˈɪɡə bˈʌmps, sˌQ mˈɔː fɹˈɪkʃᵊn.",
+  "seconds": 9.83,
+  "speed": 0.92,
+  "mew": null,
+  "heard": "When two surfaces touch, their bumps lock into each other like two brushes pressed bristle to bristle. A rougher surface has bigger bumps so more friction.",
+  "same": true,
+  "tried": [
+   "When two surfaces touch, their bumps lock into each other like two brushes pressed bristle to bristle. A rougher surface has bigger bumps so more friction."
+  ],
+  "times": [
+   [
+    "When",
+    0.0
+   ],
+   [
+    "two",
+    0.24
+   ],
+   [
+    "surfaces",
+    0.54
+   ],
+   [
+    "touch,",
+    1.0
+   ],
+   [
+    "their",
+    1.9
+   ],
+   [
+    "bumps",
+    2.02
+   ],
+   [
+    "lock",
+    2.3
+   ],
+   [
+    "into",
+    2.66
+   ],
+   [
+    "each",
+    2.94
+   ],
+   [
+    "other",
+    3.16
+   ],
+   [
+    "like",
+    3.4
+   ],
+   [
+    "two",
+    3.84
+   ],
+   [
+    "brushes",
+    4.14
+   ],
+   [
+    "pressed",
+    4.52
+   ],
+   [
+    "bristle",
+    4.9
+   ],
+   [
+    "to",
+    5.26
+   ],
+   [
+    "bristle.",
+    5.48
+   ],
+   [
+    "A",
+    6.32
+   ],
+   [
+    "rougher",
+    6.46
+   ],
+   [
+    "surface",
+    6.86
+   ],
+   [
+    "has",
+    7.32
+   ],
+   [
+    "bigger",
+    7.68
+   ],
+   [
+    "bumps",
+    8.04
+   ],
+   [
+    "so",
+    8.48
+   ],
+   [
+    "more",
+    8.82
+   ],
+   [
+    "friction.",
+    9.06
+   ]
+  ]
+ },
+ "concept6": {
+  "text": "Scientists measure it with a friction value: the higher the value, the more friction. Now let's test it on five different surfaces!",
+  "voice": "hf_alpha",
+  "phonemes": "sˈIəntɪsts mˈɛʒə ɪt wɪð ɐ fɹˈɪkʃᵊn vˈaljuː: ðə hˈIə ðə vˈaljuː, ðə mˈɔː fɹˈɪkʃᵊn. nˈW lˈɛts tˈɛst ɪt ˌɒn fˈIv dˈɪfəɹənt sˈɜːfɪsɪz!",
+  "seconds": 8.32,
+  "speed": 0.92,
+  "mew": null,
+  "heard": "Scientists measure it with a friction value. The higher the value, the more friction. Now let's test it on five different surfaces.",
+  "same": true,
+  "tried": [
+   "Scientists measure it with a friction value. The higher the value, the more friction. Now let's test it on five different surfaces."
+  ],
+  "times": [
+   [
+    "Scientists",
+    0.0
+   ],
+   [
+    "measure",
+    0.66
+   ],
+   [
+    "it",
+    1.18
+   ],
+   [
+    "with",
+    1.34
+   ],
+   [
+    "a",
+    1.48
+   ],
+   [
+    "friction",
+    1.6
+   ],
+   [
+    "value.",
+    1.88
+   ],
+   [
+    "The",
+    2.7
+   ],
+   [
+    "higher",
+    2.82
+   ],
+   [
+    "the",
+    3.1
+   ],
+   [
+    "value,",
+    3.34
+   ],
+   [
+    "the",
+    3.98
+   ],
+   [
+    "more",
+    4.08
+   ],
+   [
+    "friction.",
+    4.28
+   ],
+   [
+    "Now",
+    5.2
+   ],
+   [
+    "let's",
+    5.44
+   ],
+   [
+    "test",
+    5.9
+   ],
+   [
+    "it",
+    6.14
+   ],
+   [
+    "on",
+    6.36
+   ],
+   [
+    "five",
+    6.58
+   ],
+   [
+    "different",
+    6.98
+   ],
+   [
+    "surfaces.",
+    7.36
+   ]
+  ]
+ },
+ "race1": {
+  "text": "Five slides, five surfaces, and one identical ball on each, all at the same height. Only the surface is different.",
+  "voice": "hf_alpha",
+  "phonemes": "fˈIv slˈIdz, fˈIv sˈɜːfɪsɪz, and wˈʌn Idˈɛntɪkᵊl bˈɔːl ˌɒn ˈiːʧ, ˈɔːl at ðə sˈAm hˈIt. ˈQnli ðə sˈɜːfɪs ɪz dˈɪfəɹənt.",
+  "seconds": 8.27,
+  "speed": 0.92,
+  "mew": null,
+  "heard": "Five slides, five surfaces, and one identical ball on each, all at the same height. Only the surface is different.",
+  "same": true,
+  "tried": [
+   "Five slides, five surfaces, and one identical ball on each, all at the same height. Only the surface is different."
+  ],
+  "times": [
+   [
+    "Five",
+    0.0
+   ],
+   [
+    "slides,",
+    0.34
+   ],
+   [
+    "five",
+    1.2
+   ],
+   [
+    "surfaces,",
+    1.36
+   ],
+   [
+    "and",
+    2.44
+   ],
+   [
+    "one",
+    2.54
+   ],
+   [
+    "identical",
+    2.72
+   ],
+   [
+    "ball",
+    3.28
+   ],
+   [
+    "on",
+    3.66
+   ],
+   [
+    "each,",
+    3.9
+   ],
+   [
+    "all",
+    4.58
+   ],
+   [
+    "at",
+    4.76
+   ],
+   [
+    "the",
+    4.92
+   ],
+   [
+    "same",
+    5.08
+   ],
+   [
+    "height.",
+    5.3
+   ],
+   [
+    "Only",
+    6.08
+   ],
+   [
+    "the",
+    6.36
+   ],
+   [
+    "surface",
+    6.64
+   ],
+   [
+    "is",
+    7.04
+   ],
+   [
+    "different.",
+    7.44
+   ]
+  ]
+ },
+ "race2": {
+  "text": "Ready? Three, two, one, release!",
+  "voice": "hf_alpha",
+  "phonemes": "ɹˈɛdi? θɹˈiː, tˈuː, wˈʌn, ɹɪlˈiːs!",
+  "seconds": 3.05,
+  "speed": 0.9,
+  "mew": null,
+  "heard": "Ready? Three, two, one, release.",
+  "same": true,
+  "tried": [
+   "Ready? Three, two, one, release."
+  ],
+  "times": [
+   [
+    "Ready?",
+    0.0
+   ],
+   [
+    "Three,",
+    1.02
+   ],
+   [
+    "two,",
+    1.6
+   ],
+   [
+    "one,",
+    2.12
+   ],
+   [
+    "release.",
+    2.36
+   ]
+  ]
+ },
+ "race3": {
+  "text": "The first ball home is on the slide with the lowest friction value. Little friction means little pull back.",
+  "voice": "hf_alpha",
+  "phonemes": "ðə fˈɜːst bˈɔːl hˈQm ɪz ˌɒn ðə slˈId wɪð ðə lˈQɪst fɹˈɪkʃᵊn vˈaljuː. lˈɪtᵊl fɹˈɪkʃᵊn mˈiːnz lˈɪtᵊl pˈʊl bˈak.",
+  "seconds": 6.99,
+  "speed": 0.98,
+  "mew": null,
+  "heard": "The first ball home is on the slide with the lowest friction value. Little friction means little pull back.",
+  "same": true,
+  "tried": [
+   "The first ball home is on the slide with the lowest friction value. Little friction means little pullback.",
+   "The first ball home is on the slide with the lowest friction value. Little friction means little pullback.",
+   "The first ball home is on the slide with the lowest friction value. Little friction means little pullback.",
+   "The first ball home is on the slide with the lowest friction value. Little friction means little pull back."
+  ],
+  "times": [
+   [
+    "The",
+    0.0
+   ],
+   [
+    "first",
+    0.16
+   ],
+   [
+    "ball",
+    0.52
+   ],
+   [
+    "home",
+    0.86
+   ],
+   [
+    "is",
+    1.18
+   ],
+   [
+    "on",
+    1.48
+   ],
+   [
+    "the",
+    1.68
+   ],
+   [
+    "slide",
+    1.84
+   ],
+   [
+    "with",
+    2.22
+   ],
+   [
+    "the",
+    2.62
+   ],
+   [
+    "lowest",
+    2.8
+   ],
+   [
+    "friction",
+    3.12
+   ],
+   [
+    "value.",
+    3.52
+   ],
+   [
+    "Little",
+    4.46
+   ],
+   [
+    "friction",
+    4.6
+   ],
+   [
+    "means",
+    5.02
+   ],
+   [
+    "little",
+    5.7
+   ],
+   [
+    "pull",
+    6.04
+   ],
+   [
+    "back.",
+    6.32
+   ]
+  ]
+ },
+ "race4": {
+  "text": "The others follow one by one, and the more friction, the later they arrive.",
+  "voice": "hf_alpha",
+  "phonemes": "ði ˈʌðəz fˈɒlQ wˈʌn bI wˈʌn, and ðə mˈɔː fɹˈɪkʃᵊn, ðə lˈAtə ðA əɹˈIv.",
+  "seconds": 4.56,
+  "speed": 0.92,
+  "mew": null,
+  "heard": "The others follow one by one, and the more friction, the later they arrive.",
+  "same": true,
+  "tried": [
+   "The others follow one by one, and the more friction, the later they arrive."
+  ],
+  "times": [
+   [
+    "The",
+    0.0
+   ],
+   [
+    "others",
+    0.2
+   ],
+   [
+    "follow",
+    0.54
+   ],
+   [
+    "one",
+    0.88
+   ],
+   [
+    "by",
+    1.22
+   ],
+   [
+    "one,",
+    1.4
+   ],
+   [
+    "and",
+    1.98
+   ],
+   [
+    "the",
+    2.16
+   ],
+   [
+    "more",
+    2.26
+   ],
+   [
+    "friction,",
+    2.44
+   ],
+   [
+    "the",
+    3.16
+   ],
+   [
+    "later",
+    3.24
+   ],
+   [
+    "they",
+    3.52
+   ],
+   [
+    "arrive.",
+    3.8
+   ]
+  ]
+ },
+ "race5": {
+  "text": "The last ball is on the roughest slide: the most friction, the strongest pull back, the longest time.",
+  "voice": "hf_alpha",
+  "phonemes": "ðə lˈɑːst bˈɔːl ɪz ˌɒn ðə ɹˈʌfɪst slˈId: ðə mˈQst fɹˈɪkʃᵊn, ðə stɹˈɒŋɡɪst pˈʊl bˈak, ðə lˈɒŋɡɪst tˈIm.",
+  "seconds": 6.37,
+  "speed": 0.87,
+  "mew": null,
+  "heard": "The last ball is on the roughest slide, the most friction, the strongest pullback, the longest time.",
+  "same": false,
+  "tried": [
+   "The last ball is on the roughest slide, the most friction, the strongest pullback, the longest time.",
+   "The last pole is on the roughest slide, the most friction, the strongest pullback, the longest time.",
+   "The last ball is on the roughest slide, the most friction, the strongest pullback, the longest time.",
+   "The last pole is on the roughest slide, the most friction, the strongest pullback, the longest time.",
+   "The last ball is on the roughest slide, the most friction, the strongest pullback, the longest time."
+  ],
+  "times": [
+   [
+    "The",
+    0.0
+   ],
+   [
+    "last",
+    0.22
+   ],
+   [
+    "ball",
+    0.58
+   ],
+   [
+    "is",
+    0.96
+   ],
+   [
+    "on",
+    1.24
+   ],
+   [
+    "the",
+    1.44
+   ],
+   [
+    "roughest",
+    1.6
+   ],
+   [
+    "slide,",
+    1.96
+   ],
+   [
+    "the",
+    2.84
+   ],
+   [
+    "most",
+    2.94
+   ],
+   [
+    "friction,",
+    3.18
+   ],
+   [
+    "the",
+    4.08
+   ],
+   [
+    "strongest",
+    4.18
+   ],
+   [
+    "pullback,",
+    4.66
+   ],
+   [
+    "the",
+    5.58
+   ],
+   [
+    "longest",
+    5.62
+   ],
+   [
+    "time.",
+    5.96
+   ]
+  ]
+ },
+ "race6": {
+  "text": "Same ball, same height, five different times. The higher the friction value, the longer the ball takes. Friction was the culprit!",
+  "voice": "hf_alpha",
+  "phonemes": "sˈAm bˈɔːl, sˈAm hˈIt, fˈIv dˈɪfəɹənt tˈImz. ðə hˈIə ðə fɹˈɪkʃᵊn vˈaljuː, ðə lˈɒŋɡə ðə bˈɔːl tˈAks. fɹˈɪkʃᵊn wɒz ðə kˈʌlpɹɪt!",
+  "seconds": 8.78,
+  "speed": 0.87,
+  "mew": null,
+  "heard": "Same bowl, same height, five different times. The higher the friction value, the longer the ball takes. Friction was the culprit.",
+  "same": false,
+  "tried": [
+   "Same bowl, same height, five different times. The higher the friction value, the longer the ball takes. Friction was the culprit.",
+   "Same bowl, same height, five different times. The higher the friction value, the longer the ball takes. Friction was the culprit.",
+   "Same bowl, same height, five different times. The higher the friction value, the longer the ball takes. Friction was the culprit.",
+   "Same bowl, same height, five different times. The higher the friction value, the longer the ball takes. Friction was the culprit.",
+   "Same bowl, same height, five different times. The higher the friction value, the longer the ball takes. Friction was the culprit."
+  ],
+  "times": [
+   [
+    "Same",
+    0.0
+   ],
+   [
+    "bowl,",
+    0.44
+   ],
+   [
+    "same",
+    1.08
+   ],
+   [
+    "height,",
+    1.2
+   ],
+   [
+    "five",
+    1.88
+   ],
+   [
+    "different",
+    2.1
+   ],
+   [
+    "times.",
+    2.46
+   ],
+   [
+    "The",
+    3.5
+   ],
+   [
+    "higher",
+    3.64
+   ],
+   [
+    "the",
+    3.94
+   ],
+   [
+    "friction",
+    4.22
+   ],
+   [
+    "value,",
+    4.54
+   ],
+   [
+    "the",
+    5.4
+   ],
+   [
+    "longer",
+    5.52
+   ],
+   [
+    "the",
+    5.8
+   ],
+   [
+    "ball",
+    6.06
+   ],
+   [
+    "takes.",
+    6.3
+   ],
+   [
+    "Friction",
+    7.34
+   ],
+   [
+    "was",
+    7.68
+   ],
+   [
+    "the",
+    8.1
+   ],
+   [
+    "culprit.",
+    8.34
+   ]
+  ]
+ },
+ "know1": {
+  "text": "Even air is a brake! Aeroplanes, ships and high-speed trains have smooth, streamlined shapes so that air or water drags on them less.",
+  "voice": "hf_alpha",
+  "phonemes": "ˈiːvᵊn ˈɛː ɪz ɐ bɹˈAk! ˈɛːɹəplAnz, ʃˈɪps and hˈIspˌiːd tɹˈAnz hav smˈuːð, stɹˈiːmlInd ʃˈAps sˌQ ðat ˈɛː ɔː wˈɔːtə dɹˈaɡz ˌɒn ðˌɛm lˈɛs.",
+  "seconds": 9.22,
+  "speed": 0.87,
+  "mew": null,
+  "heard": "Even air is a break. Airplanes, ships and high-speed trains have smooth, streamlined shapes so that air or water drags on them less.",
+  "same": false,
+  "tried": [
+   "Even air is a break. Aeroplanes, ships and high-speed trains have smooth, streamlined shapes so that air or water drags on them less.",
+   "Even air is a break. Aeroplanes, ships and high-speed trains have smooth, streamlined shapes so that air or water drags on them less.",
+   "Even air is a break. Aeroplanes, ships and high-speed trains have smooth, streamlined shapes so that air or water drags on them less.",
+   "Even air is a break. Aeroplanes, ships and high-speed trains have smooth, streamlined shapes so that air or water drags on them less.",
+   "Even air is a break. Airplanes, ships and high-speed trains have smooth, streamlined shapes so that air or water drags on them less."
+  ],
+  "times": [
+   [
+    "Even",
+    0.0
+   ],
+   [
+    "air",
+    0.44
+   ],
+   [
+    "is",
+    0.92
+   ],
+   [
+    "a",
+    1.2
+   ],
+   [
+    "break.",
+    1.36
+   ],
+   [
+    "Airplanes,",
+    2.26
+   ],
+   [
+    "ships",
+    3.4
+   ],
+   [
+    "and",
+    3.46
+   ],
+   [
+    "high",
+    3.7
+   ],
+   [
+    "-speed",
+    3.9
+   ],
+   [
+    "trains",
+    4.16
+   ],
+   [
+    "have",
+    4.62
+   ],
+   [
+    "smooth,",
+    5.02
+   ],
+   [
+    "streamlined",
+    5.72
+   ],
+   [
+    "shapes",
+    6.22
+   ],
+   [
+    "so",
+    6.74
+   ],
+   [
+    "that",
+    7.16
+   ],
+   [
+    "air",
+    7.38
+   ],
+   [
+    "or",
+    7.78
+   ],
+   [
+    "water",
+    8.06
+   ],
+   [
+    "drags",
+    8.34
+   ],
+   [
+    "on",
+    8.8
+   ],
+   [
+    "them",
+    8.96
+   ],
+   [
+    "less.",
+    9.08
+   ]
+  ]
+ },
+ "know2": {
+  "text": "Friction is also a hero. With every step, your shoe pushes back on the ground and friction pushes you forward. On ice there is too little friction to push against, so your foot slips.",
+  "voice": "hf_alpha",
+  "phonemes": "fɹˈɪkʃᵊn ɪz ˈɔːlsQ ɐ hˈɪəɹQ. wˌɪð ˈɛvəɹi stˈɛp, jɔː ʃˈuː pˈʊʃɪz bˈak ˌɒn ðə ɡɹˈWnd and fɹˈɪkʃᵊn pˈʊʃɪz juː fˈɔːwəd. ˌɒn ˈIs ðɛː ɪz tˈuː lˈɪtᵊl fɹˈɪkʃᵊn tə pˈʊʃ əɡˈɛnst, sˌQ jɔː fˈʊt slˈɪps.",
+  "seconds": 12.37,
+  "speed": 0.92,
+  "mew": null,
+  "heard": "Friction is also a hero with every step your shoe pushes back on the ground and Friction pushes you forward on ice there is too little friction to push against so your foot slips",
+  "same": true,
+  "tried": [
+   "Friction is also a hero with every step your shoe pushes back on the ground and Friction pushes you forward on ice there is too little friction to push against so your foot slips"
+  ],
+  "times": [
+   [
+    "Friction",
+    0.0
+   ],
+   [
+    "is",
+    0.5
+   ],
+   [
+    "also",
+    0.86
+   ],
+   [
+    "a",
+    1.36
+   ],
+   [
+    "hero",
+    1.58
+   ],
+   [
+    "with",
+    1.94
+   ],
+   [
+    "every",
+    2.56
+   ],
+   [
+    "step",
+    2.96
+   ],
+   [
+    "your",
+    3.42
+   ],
+   [
+    "shoe",
+    3.9
+   ],
+   [
+    "pushes",
+    4.18
+   ],
+   [
+    "back",
+    4.58
+   ],
+   [
+    "on",
+    4.88
+   ],
+   [
+    "the",
+    5.06
+   ],
+   [
+    "ground",
+    5.16
+   ],
+   [
+    "and",
+    5.46
+   ],
+   [
+    "Friction",
+    6.0
+   ],
+   [
+    "pushes",
+    6.4
+   ],
+   [
+    "you",
+    6.86
+   ],
+   [
+    "forward",
+    7.1
+   ],
+   [
+    "on",
+    7.48
+   ],
+   [
+    "ice",
+    8.08
+   ],
+   [
+    "there",
+    8.32
+   ],
+   [
+    "is",
+    8.6
+   ],
+   [
+    "too",
+    8.74
+   ],
+   [
+    "little",
+    9.04
+   ],
+   [
+    "friction",
+    9.24
+   ],
+   [
+    "to",
+    9.72
+   ],
+   [
+    "push",
+    9.96
+   ],
+   [
+    "against",
+    10.18
+   ],
+   [
+    "so",
+    10.58
+   ],
+   [
+    "your",
+    11.14
+   ],
+   [
+    "foot",
+    11.36
+   ],
+   [
+    "slips",
+    11.62
+   ]
+  ]
+ },
+ "know3": {
+  "text": "In deep space, where there is almost no friction, a ball you push once keeps drifting in a straight line at the same speed, forever. On Earth, friction is why things stop.",
+  "voice": "hf_alpha",
+  "phonemes": "ɪn dˈiːp spˈAs, wˌɛː ðɛː ɪz ˈɔːlmQst nˈQ fɹˈɪkʃᵊn, ɐ bˈɔːl juː pˈʊʃ wˈʌns kˈiːps dɹˈɪftɪŋ ɪn ɐ stɹˈAt lˈIn at ðə sˈAm spˈiːd, fəɹˈɛvə. ˌɒn ˈɜːθ, fɹˈɪkʃᵊn ɪz wˌI θˈɪŋz stˈɒp.",
+  "seconds": 10.71,
+  "speed": 0.92,
+  "mew": null,
+  "heard": "In deep space, where there is almost no friction, a ball you push once keeps drifting in a straight line at the same speed forever. On earth, friction is why things stop.",
+  "same": true,
+  "tried": [
+   "In deep space, where there is almost no friction, a ball you push once keeps drifting in a straight line at the same speed forever. On earth, friction is why things stop."
+  ],
+  "times": [
+   [
+    "In",
+    0.0
+   ],
+   [
+    "deep",
+    0.24
+   ],
+   [
+    "space,",
+    0.46
+   ],
+   [
+    "where",
+    1.26
+   ],
+   [
+    "there",
+    1.32
+   ],
+   [
+    "is",
+    1.46
+   ],
+   [
+    "almost",
+    1.66
+   ],
+   [
+    "no",
+    2.04
+   ],
+   [
+    "friction,",
+    2.34
+   ],
+   [
+    "a",
+    3.18
+   ],
+   [
+    "ball",
+    3.32
+   ],
+   [
+    "you",
+    3.54
+   ],
+   [
+    "push",
+    3.78
+   ],
+   [
+    "once",
+    4.06
+   ],
+   [
+    "keeps",
+    4.42
+   ],
+   [
+    "drifting",
+    4.7
+   ],
+   [
+    "in",
+    5.18
+   ],
+   [
+    "a",
+    5.44
+   ],
+   [
+    "straight",
+    5.58
+   ],
+   [
+    "line",
+    5.84
+   ],
+   [
+    "at",
+    6.18
+   ],
+   [
+    "the",
+    6.38
+   ],
+   [
+    "same",
+    6.52
+   ],
+   [
+    "speed",
+    6.74
+   ],
+   [
+    "forever.",
+    7.14
+   ],
+   [
+    "On",
+    8.1
+   ],
+   [
+    "earth,",
+    8.3
+   ],
+   [
+    "friction",
+    9.04
+   ],
+   [
+    "is",
+    9.16
+   ],
+   [
+    "why",
+    9.48
+   ],
+   [
+    "things",
+    9.74
+   ],
+   [
+    "stop.",
+    9.96
+   ]
+  ]
+ },
+ "whatif": {
+  "text": "We swap the roughest slide for ice. What happens to its ball's time?",
+  "voice": "hf_alpha",
+  "phonemes": "wˌiː swˈɒp ðə ɹˈʌfɪst slˈId fɔː ˈIs. wˌɒt hˈapᵊnz tʊ ɪts bˈɔːlz tˈIm?",
+  "seconds": 4.8,
+  "speed": 0.87,
+  "mew": null,
+  "heard": "We swapped the roughest slide for ice. What happens to its balls time?",
+  "same": false,
+  "tried": [
+   "We swap the roughest slide for ice. What happens to its balls time?",
+   "We swapped the roughest slide for ice. What happens to its balls time?",
+   "We swapped the roughest slide for ice. What happens to its balls time?",
+   "We swapped the roughest slide for ice. What happens to its balls time?",
+   "We swapped the roughest slide for ice. What happens to its balls time?"
+  ],
+  "times": [
+   [
+    "We",
+    0.0
+   ],
+   [
+    "swapped",
+    0.26
+   ],
+   [
+    "the",
+    0.62
+   ],
+   [
+    "roughest",
+    0.88
+   ],
+   [
+    "slide",
+    1.32
+   ],
+   [
+    "for",
+    1.7
+   ],
+   [
+    "ice.",
+    1.96
+   ],
+   [
+    "What",
+    2.84
+   ],
+   [
+    "happens",
+    3.06
+   ],
+   [
+    "to",
+    3.4
+   ],
+   [
+    "its",
+    3.74
+   ],
+   [
+    "balls",
+    3.92
+   ],
+   [
+    "time?",
+    4.22
+   ]
+  ]
+ },
+ "whatif.right": {
+  "text": "Yes! Ice has far less friction, so the brakes are almost off. Watch!",
+  "voice": "hf_alpha",
+  "phonemes": "jˈɛs! ˈIs haz fˈɑː lˈɛs fɹˈɪkʃᵊn, sˌQ ðə bɹˈAks ɑː ˈɔːlmQst ˈɒf. wˈɒʧ!",
+  "seconds": 5.88,
+  "speed": 0.92,
+  "mew": null,
+  "heard": "Yes, ice has far less friction, so the brakes are almost off. Watch!",
+  "same": true,
+  "tried": [
+   "Yes, ice has far less friction, so the brakes are almost off. Watch!"
+  ],
+  "times": [
+   [
+    "Yes,",
+    0.0
+   ],
+   [
+    "ice",
+    1.04
+   ],
+   [
+    "has",
+    1.34
+   ],
+   [
+    "far",
+    1.62
+   ],
+   [
+    "less",
+    1.92
+   ],
+   [
+    "friction,",
+    2.14
+   ],
+   [
+    "so",
+    2.94
+   ],
+   [
+    "the",
+    3.06
+   ],
+   [
+    "brakes",
+    3.24
+   ],
+   [
+    "are",
+    3.52
+   ],
+   [
+    "almost",
+    3.82
+   ],
+   [
+    "off.",
+    4.12
+   ],
+   [
+    "Watch!",
+    5.02
+   ]
+  ]
+ },
+ "whatif.wrong": {
+  "text": "Not quite. Less friction means a weaker pull back, so the ball speeds down. Watch!",
+  "voice": "hf_alpha",
+  "phonemes": "nˌɒt kwˈIt. lˈɛs fɹˈɪkʃᵊn mˈiːnz ɐ wˈiːkə pˈʊl bˈak, sˌQ ðə bˈɔːl spˈiːdz dˌWn. wˈɒʧ!",
+  "seconds": 6.5,
+  "speed": 0.87,
+  "mew": null,
+  "heard": "Not quite. Less friction means a weaker pullback, so the ball speeds down. Watch!",
+  "same": false,
+  "tried": [
+   "Not quite. Less friction means a weaker pullback, so the ball speeds down. Watch!",
+   "Not quite. Less friction means a weaker pullback, so the ball speeds down. Watch!",
+   "Not quite. Less friction means a weaker pullback, so the ball speeds down. Watch!",
+   "Not quite. Less friction means a weaker pullback, so the ball speeds down. Watch!",
+   "Not quite. Less friction means a weaker pullback, so the ball speeds down. Watch!"
+  ],
+  "times": [
+   [
+    "Not",
+    0.0
+   ],
+   [
+    "quite.",
+    0.42
+   ],
+   [
+    "Less",
+    1.56
+   ],
+   [
+    "friction",
+    1.7
+   ],
+   [
+    "means",
+    2.12
+   ],
+   [
+    "a",
+    2.6
+   ],
+   [
+    "weaker",
+    2.82
+   ],
+   [
+    "pullback,",
+    3.08
+   ],
+   [
+    "so",
+    4.02
+   ],
+   [
+    "the",
+    4.24
+   ],
+   [
+    "ball",
+    4.42
+   ],
+   [
+    "speeds",
+    4.66
+   ],
+   [
+    "down.",
+    5.04
+   ],
+   [
+    "Watch!",
+    6.04
+   ]
+  ]
+ },
+ "outro1": {
+  "text": "Case closed, Investigator! The culprit was friction, the invisible brake behind every time on those stopwatches.",
+  "voice": "hf_alpha",
+  "phonemes": "kˈAs klˈQzd, ɪnvˈɛstɪɡAtə! ðə kˈʌlpɹɪt wɒz fɹˈɪkʃᵊn, ði ɪnvˈɪzɪbᵊl bɹˈAk bɪhˈInd ˈɛvəɹi tˈIm ˌɒn ðQz stˈɒpwɒʧɪz.",
+  "seconds": 7.96,
+  "speed": 0.87,
+  "mew": null,
+  "heard": "Gaze closed, investigator. The culprit was friction, the invisible break behind every time on those stopwatches.",
+  "same": false,
+  "tried": [
+   "Case closed, investigator. The culprit was friction, the invisible break behind every time on those stopwatches.",
+   "Case closed, investigator. The culprit was friction. The invisible break behind every time on those stopwatches.",
+   "Gaze closed, investigator. The culprit was friction, the invisible break behind every time on those stopwatches.",
+   "Case closed, investigator. The culprit was friction, the invisible break behind every time on those stopwatches.",
+   "Gaze closed, investigator. The culprit was friction, the invisible break behind every time on those stopwatches."
+  ],
+  "times": [
+   [
+    "Gaze",
+    0.0
+   ],
+   [
+    "closed,",
+    0.44
+   ],
+   [
+    "investigator.",
+    1.3
+   ],
+   [
+    "The",
+    2.56
+   ],
+   [
+    "culprit",
+    2.76
+   ],
+   [
+    "was",
+    3.08
+   ],
+   [
+    "friction,",
+    3.46
+   ],
+   [
+    "the",
+    4.44
+   ],
+   [
+    "invisible",
+    4.54
+   ],
+   [
+    "break",
+    5.0
+   ],
+   [
+    "behind",
+    5.46
+   ],
+   [
+    "every",
+    5.96
+   ],
+   [
+    "time",
+    6.56
+   ],
+   [
+    "on",
+    6.92
+   ],
+   [
+    "those",
+    7.16
+   ],
+   [
+    "stopwatches.",
+    7.4
+   ]
+  ]
+ },
+ "outro2": {
+  "text": "Is friction a friend or a foe? It slows the ball, yet it lets you walk, write and brake your bicycle. It is both.",
+  "voice": "hf_alpha",
+  "phonemes": "ˌɪz fɹˈɪkʃᵊn ɐ fɹˈɛnd ɔː ɐ fˈQ? ˌɪt slˈQz ðə bˈɔːl, jˈɛt ɪt lˈɛts juː wˈɔːk, ɹˈIt and bɹˈAk jɔː bˈIsɪkᵊl. ˌɪt ɪz bˈQθ.",
+  "seconds": 8.56,
+  "speed": 0.87,
+  "mew": null,
+  "heard": "Is friction a friend or a foe? It slows the ball, yet it lets you walk right and break your bicycle. It is both.",
+  "same": false,
+  "tried": [
+   "Is friction a friend or a foe? It slows the ball, yet it lets you walk, write and break your bicycle. It is both.",
+   "Is friction a friend or a foe? It slows the ball, yet it lets you walk right and break your bicycle. It is both.",
+   "friction a friend or foe it slows the ball yet it lets you walk right and break your bicycle it is both",
+   "Is friction a friend or a foe? It slows the ball, yet it lets you walk, write and break your bicycle. It is both.",
+   "Is friction a friend or a foe? It slows the ball, yet it lets you walk right and break your bicycle. It is both."
+  ],
+  "times": [
+   [
+    "Is",
+    0.0
+   ],
+   [
+    "friction",
+    0.3
+   ],
+   [
+    "a",
+    0.66
+   ],
+   [
+    "friend",
+    1.14
+   ],
+   [
+    "or",
+    1.42
+   ],
+   [
+    "a",
+    1.86
+   ],
+   [
+    "foe?",
+    2.1
+   ],
+   [
+    "It",
+    2.76
+   ],
+   [
+    "slows",
+    2.92
+   ],
+   [
+    "the",
+    3.26
+   ],
+   [
+    "ball,",
+    3.58
+   ],
+   [
+    "yet",
+    4.2
+   ],
+   [
+    "it",
+    4.42
+   ],
+   [
+    "lets",
+    4.62
+   ],
+   [
+    "you",
+    4.78
+   ],
+   [
+    "walk",
+    5.04
+   ],
+   [
+    "right",
+    5.4
+   ],
+   [
+    "and",
+    5.94
+   ],
+   [
+    "break",
+    6.26
+   ],
+   [
+    "your",
+    6.5
+   ],
+   [
+    "bicycle.",
+    6.74
+   ],
+   [
+    "It",
+    7.78
+   ],
+   [
+    "is",
+    7.96
+   ],
+   [
+    "both.",
+    8.2
+   ]
+  ]
+ },
+ "outro3": {
+  "text": "Home mission: slide a book or pencil box over the floor, a mat and a towel. Predict where it stops soonest, then test it.",
+  "voice": "hf_alpha",
+  "phonemes": "hˈQm mˈɪʃᵊn: slˈId ɐ bˈʊk ɔː pˈɛnsᵊl bˈɒks ˈQvə ðə flˈɔː, ɐ mˈat and ɐ tˈWᵊl. pɹɪdˈɪkt wˌɛː ɪt stˈɒps sˈuːnɪst, ðˈɛn tˈɛst ɪt.",
+  "seconds": 8.28,
+  "speed": 0.92,
+  "mew": null,
+  "heard": "Home mission, slide a book or pencil box over the floor, a mat and a towel. Predict where it stops soonest then test it.",
+  "same": true,
+  "tried": [
+   "Home mission, slide a book or pencil box over the floor, a mat and a towel. Predict where it stops soonest then test it."
+  ],
+  "times": [
+   [
+    "Home",
+    0.0
+   ],
+   [
+    "mission,",
+    0.3
+   ],
+   [
+    "slide",
+    1.0
+   ],
+   [
+    "a",
+    1.26
+   ],
+   [
+    "book",
+    1.46
+   ],
+   [
+    "or",
+    1.64
+   ],
+   [
+    "pencil",
+    1.92
+   ],
+   [
+    "box",
+    2.3
+   ],
+   [
+    "over",
+    2.64
+   ],
+   [
+    "the",
+    2.92
+   ],
+   [
+    "floor,",
+    3.08
+   ],
+   [
+    "a",
+    3.78
+   ],
+   [
+    "mat",
+    3.84
+   ],
+   [
+    "and",
+    4.08
+   ],
+   [
+    "a",
+    4.34
+   ],
+   [
+    "towel.",
+    4.46
+   ],
+   [
+    "Predict",
+    5.26
+   ],
+   [
+    "where",
+    5.6
+   ],
+   [
+    "it",
+    5.98
+   ],
+   [
+    "stops",
+    6.14
+   ],
+   [
+    "soonest",
+    6.38
+   ],
+   [
+    "then",
+    7.02
+   ],
+   [
+    "test",
+    7.36
+   ],
+   [
+    "it.",
+    7.72
+   ]
+  ]
+ },
+ "outro4": {
+  "text": "Now let's see what you remember in the Final Quiz!",
+  "voice": "hf_alpha",
+  "phonemes": "nˈW lˈɛts sˈiː wˌɒt juː ɹɪmˈɛmbə ɪn ðə fˈInᵊl kwˈɪz!",
+  "seconds": 3.47,
+  "speed": 0.92,
+  "mew": null,
+  "heard": "Now let's see what you remember in the final quiz.",
+  "same": true,
+  "tried": [
+   "Now let's see what you remember in the final quiz."
+  ],
+  "times": [
+   [
+    "Now",
+    0.0
+   ],
+   [
+    "let's",
+    0.36
+   ],
+   [
+    "see",
+    0.84
+   ],
+   [
+    "what",
+    1.02
+   ],
+   [
+    "you",
+    1.4
+   ],
+   [
+    "remember",
+    1.62
+   ],
+   [
+    "in",
+    2.0
+   ],
+   [
+    "the",
+    2.32
+   ],
+   [
+    "final",
+    2.46
+   ],
+   [
+    "quiz.",
+    2.74
+   ]
+  ]
+ },
+ "case1": {
+  "text": "Case one: The Boundary. A cricket ball rolls along the ground and stops before the boundary. What stopped it?",
+  "voice": "hf_alpha",
+  "phonemes": "kˈAs wˈʌn: ðə bˈWndəɹi. ɐ kɹˈɪkɪt bˈɔːl ɹˈQlz əlˈɒŋ ðə ɡɹˈWnd and stˈɒps bɪfˈɔː ðə bˈWndəɹi. wˌɒt stˈɒpt ɪt?",
+  "seconds": 7.73,
+  "speed": 0.87,
+  "mew": null,
+  "heard": "Case 1 The Boundary A cricket ball rolls along the ground and stops before the boundary. What stop did?",
+  "same": false,
+  "tried": [
+   "Case 1 – The Boundary A cricket ball rolls along the ground and stops before the boundary. What stop did?",
+   "Case 1 The Boundary A cricket ball rolls along the ground and stops before the boundary. What stop did?",
+   "Case 1 The Boundary A cricket ball rolls along the ground and stops before the boundary. What stop did?",
+   "Case 1 – The Boundary A cricket ball rolls along the ground and stops before the boundary. What stop did?",
+   "Case 1 The Boundary A cricket ball rolls along the ground and stops before the boundary. What stop did?"
+  ],
+  "times": [
+   [
+    "Case",
+    0.0
+   ],
+   [
+    "1",
+    0.26
+   ],
+   [
+    "The",
+    0.76
+   ],
+   [
+    "Boundary",
+    1.06
+   ],
+   [
+    "A",
+    1.64
+   ],
+   [
+    "cricket",
+    2.2
+   ],
+   [
+    "ball",
+    2.48
+   ],
+   [
+    "rolls",
+    2.98
+   ],
+   [
+    "along",
+    3.58
+   ],
+   [
+    "the",
+    3.9
+   ],
+   [
+    "ground",
+    4.12
+   ],
+   [
+    "and",
+    4.52
+   ],
+   [
+    "stops",
+    4.96
+   ],
+   [
+    "before",
+    5.28
+   ],
+   [
+    "the",
+    5.68
+   ],
+   [
+    "boundary.",
+    5.88
+   ],
+   [
+    "What",
+    6.78
+   ],
+   [
+    "stop",
+    7.08
+   ],
+   [
+    "did?",
+    7.38
+   ]
+  ]
+ },
+ "case1.right": {
+  "text": "Correct. Friction from the ground pushes back against the rolling ball until it stops.",
+  "voice": "hf_alpha",
+  "phonemes": "kəɹˈɛkt. fɹˈɪkʃᵊn fɹɒm ðə ɡɹˈWnd pˈʊʃɪz bˈak əɡˈɛnst ðə ɹˈQlɪŋ bˈɔːl əntˈɪl ɪt stˈɒps.",
+  "seconds": 5.99,
+  "speed": 0.92,
+  "mew": null,
+  "heard": "Correct. Friction from the ground pushes back against the rolling ball until it stops.",
+  "same": true,
+  "tried": [
+   "Correct. Friction from the ground pushes back against the rolling ball until it stops."
+  ],
+  "times": [
+   [
+    "Correct.",
+    0.0
+   ],
+   [
+    "Friction",
+    1.12
+   ],
+   [
+    "from",
+    1.54
+   ],
+   [
+    "the",
+    1.82
+   ],
+   [
+    "ground",
+    2.02
+   ],
+   [
+    "pushes",
+    2.38
+   ],
+   [
+    "back",
+    2.96
+   ],
+   [
+    "against",
+    3.36
+   ],
+   [
+    "the",
+    3.74
+   ],
+   [
+    "rolling",
+    4.0
+   ],
+   [
+    "ball",
+    4.36
+   ],
+   [
+    "until",
+    4.66
+   ],
+   [
+    "it",
+    5.1
+   ],
+   [
+    "stops.",
+    5.3
+   ]
+  ]
+ },
+ "case1.wrong": {
+  "text": "Not quite. Friction from the ground pushes back against the rolling ball until it stops.",
+  "voice": "hf_alpha",
+  "phonemes": "nˌɒt kwˈIt. fɹˈɪkʃᵊn fɹɒm ðə ɡɹˈWnd pˈʊʃɪz bˈak əɡˈɛnst ðə ɹˈQlɪŋ bˈɔːl əntˈɪl ɪt stˈɒps.",
+  "seconds": 6.13,
+  "speed": 0.92,
+  "mew": null,
+  "heard": "Not quite. Friction from the ground pushes back against the rolling ball until it stops.",
+  "same": true,
+  "tried": [
+   "Not quite. Friction from the ground pushes back against the rolling ball until it stops."
+  ],
+  "times": [
+   [
+    "Not",
+    0.0
+   ],
+   [
+    "quite.",
+    0.4
+   ],
+   [
+    "Friction",
+    1.38
+   ],
+   [
+    "from",
+    1.68
+   ],
+   [
+    "the",
+    1.96
+   ],
+   [
+    "ground",
+    2.16
+   ],
+   [
+    "pushes",
+    2.5
+   ],
+   [
+    "back",
+    3.12
+   ],
+   [
+    "against",
+    3.5
+   ],
+   [
+    "the",
+    3.88
+   ],
+   [
+    "rolling",
+    4.14
+   ],
+   [
+    "ball",
+    4.5
+   ],
+   [
+    "until",
+    4.8
+   ],
+   [
+    "it",
+    5.26
+   ],
+   [
+    "stops.",
+    5.44
+   ]
+  ]
+ },
+ "case2": {
+  "text": "Case two: The Smooth Surface. A surface feels perfectly smooth. Does it have friction?",
+  "voice": "hf_alpha",
+  "phonemes": "kˈAs tˈuː: ðə smˈuːð sˈɜːfɪs. ɐ sˈɜːfɪs fˈiːlz pˈɜːfɪktli smˈuːð. dˈʌz ɪt hav fɹˈɪkʃᵊn?",
+  "seconds": 6.42,
+  "speed": 0.92,
+  "mew": null,
+  "heard": "Case two, the smooth surface. A surface feels perfectly smooth. Does it have friction?",
+  "same": true,
+  "tried": [
+   "Case two, the smooth surface. A surface feels perfectly smooth. Does it have friction?"
+  ],
+  "times": [
+   [
+    "Case",
+    0.0
+   ],
+   [
+    "two,",
+    0.3
+   ],
+   [
+    "the",
+    0.84
+   ],
+   [
+    "smooth",
+    0.84
+   ],
+   [
+    "surface.",
+    1.14
+   ],
+   [
+    "A",
+    2.26
+   ],
+   [
+    "surface",
+    2.36
+   ],
+   [
+    "feels",
+    2.76
+   ],
+   [
+    "perfectly",
+    3.26
+   ],
+   [
+    "smooth.",
+    3.88
+   ],
+   [
+    "Does",
+    4.94
+   ],
+   [
+    "it",
+    5.14
+   ],
+   [
+    "have",
+    5.32
+   ],
+   [
+    "friction?",
+    5.54
+   ]
+  ]
+ },
+ "case2.right": {
+  "text": "Correct. Even smooth-looking surfaces have tiny bumps that lock into each other.",
+  "voice": "hf_alpha",
+  "phonemes": "kəɹˈɛkt. ˈiːvᵊn smˌuːðlˈʊkɪŋ sˈɜːfɪsɪz hav tˈIni bˈʌmps ðat lˈɒk ˈɪntuː ˈiːʧ ˈʌðə.",
+  "seconds": 5.96,
+  "speed": 0.92,
+  "mew": null,
+  "heard": "Correct! Even smooth-looking surfaces have tiny bumps that lock into each other.",
+  "same": true,
+  "tried": [
+   "Correct! Even smooth-looking surfaces have tiny bumps that lock into each other."
+  ],
+  "times": [
+   [
+    "Correct!",
+    0.0
+   ],
+   [
+    "Even",
+    1.2
+   ],
+   [
+    "smooth",
+    1.52
+   ],
+   [
+    "-looking",
+    1.94
+   ],
+   [
+    "surfaces",
+    2.28
+   ],
+   [
+    "have",
+    2.92
+   ],
+   [
+    "tiny",
+    3.54
+   ],
+   [
+    "bumps",
+    4.0
+   ],
+   [
+    "that",
+    4.4
+   ],
+   [
+    "lock",
+    4.66
+   ],
+   [
+    "into",
+    4.92
+   ],
+   [
+    "each",
+    5.18
+   ],
+   [
+    "other.",
+    5.46
+   ]
+  ]
+ },
+ "case2.wrong": {
+  "text": "Not quite. Even smooth-looking surfaces have tiny bumps that lock into each other.",
+  "voice": "hf_alpha",
+  "phonemes": "nˌɒt kwˈIt. ˈiːvᵊn smˌuːðlˈʊkɪŋ sˈɜːfɪsɪz hav tˈIni bˈʌmps ðat lˈɒk ˈɪntuː ˈiːʧ ˈʌðə.",
+  "seconds": 6.1,
+  "speed": 0.92,
+  "mew": null,
+  "heard": "Not quite. Even smooth looking surfaces have tiny bumps that lock into each other.",
+  "same": true,
+  "tried": [
+   "Not quite. Even smooth looking surfaces have tiny bumps that lock into each other."
+  ],
+  "times": [
+   [
+    "Not",
+    0.0
+   ],
+   [
+    "quite.",
+    0.38
+   ],
+   [
+    "Even",
+    1.36
+   ],
+   [
+    "smooth",
+    1.66
+   ],
+   [
+    "looking",
+    2.08
+   ],
+   [
+    "surfaces",
+    2.44
+   ],
+   [
+    "have",
+    3.04
+   ],
+   [
+    "tiny",
+    3.7
+   ],
+   [
+    "bumps",
+    4.14
+   ],
+   [
+    "that",
+    4.54
+   ],
+   [
+    "lock",
+    4.8
+   ],
+   [
+    "into",
+    5.06
+   ],
+   [
+    "each",
+    5.36
+   ],
+   [
+    "other.",
+    5.6
+   ]
+  ]
+ },
+ "case3": {
+  "text": "Case three: The Numbers. Slide A has friction value zero point two and Slide B has zero point eight. The same ball starts from the same height on each. Which ball takes longer to reach the bottom?",
+  "voice": "hf_alpha",
+  "phonemes": "kˈAs θɹˈiː: ðə nˈʌmbəz. slˈId ˈA haz fɹˈɪkʃᵊn vˈaljuː zˈɪəɹQ pˈYnt tˈuː and slˈId bˈiː haz zˈɪəɹQ pˈYnt ˈAt. ðə sˈAm bˈɔːl stˈɑːts fɹɒm ðə sˈAm hˈIt ˌɒn ˈiːʧ. wˌɪʧ bˈɔːl tˈAks lˈɒŋɡə tə ɹˈiːʧ ðə bˈɒtəm?",
+  "seconds": 13.97,
+  "speed": 0.92,
+  "mew": null,
+  "heard": "Case 3, the numbers. Slide A has friction value 0.2 and Slide B has 0.8. The same ball starts from the same height on each. Which ball takes longer to reach the bottom?",
+  "same": true,
+  "tried": [
+   "Case 3, the numbers. Slide A has friction value 0.2 and Slide B has 0.8. The same ball starts from the same height on each. Which ball takes longer to reach the bottom?"
+  ],
+  "times": [
+   [
+    "Case",
+    0.0
+   ],
+   [
+    "3,",
+    0.32
+   ],
+   [
+    "the",
+    0.94
+   ],
+   [
+    "numbers.",
+    0.94
+   ],
+   [
+    "Slide",
+    2.26
+   ],
+   [
+    "A",
+    2.26
+   ],
+   [
+    "has",
+    2.58
+   ],
+   [
+    "friction",
+    2.8
+   ],
+   [
+    "value",
+    3.2
+   ],
+   [
+    "0",
+    3.76
+   ],
+   [
+    ".2",
+    4.26
+   ],
+   [
+    "and",
+    4.88
+   ],
+   [
+    "Slide",
+    5.36
+   ],
+   [
+    "B",
+    5.7
+   ],
+   [
+    "has",
+    5.98
+   ],
+   [
+    "0",
+    6.22
+   ],
+   [
+    ".8.",
+    6.68
+   ],
+   [
+    "The",
+    7.74
+   ],
+   [
+    "same",
+    7.84
+   ],
+   [
+    "ball",
+    8.18
+   ],
+   [
+    "starts",
+    8.48
+   ],
+   [
+    "from",
+    8.86
+   ],
+   [
+    "the",
+    9.12
+   ],
+   [
+    "same",
+    9.28
+   ],
+   [
+    "height",
+    9.52
+   ],
+   [
+    "on",
+    9.82
+   ],
+   [
+    "each.",
+    10.12
+   ],
+   [
+    "Which",
+    11.02
+   ],
+   [
+    "ball",
+    11.28
+   ],
+   [
+    "takes",
+    11.66
+   ],
+   [
+    "longer",
+    12.0
+   ],
+   [
+    "to",
+    12.5
+   ],
+   [
+    "reach",
+    12.9
+   ],
+   [
+    "the",
+    13.08
+   ],
+   [
+    "bottom?",
+    13.32
+   ]
+  ]
+ },
+ "case3.right": {
+  "text": "Correct. A higher friction value means a stronger pull back, so the ball on Slide B is slower than the ball on Slide A.",
+  "voice": "hf_alpha",
+  "phonemes": "kəɹˈɛkt. ɐ hˈIə fɹˈɪkʃᵊn vˈaljuː mˈiːnz ɐ stɹˈɒŋɡə pˈʊl bˈak, sˌQ ðə bˈɔːl ˌɒn slˈId bˈiː ɪz slˈQə ðən ðə bˈɔːl ˌɒn slˈId ˈA",
+  "seconds": 8.68,
+  "speed": 0.87,
+  "mew": null,
+  "heard": "Incorrect. A higher friction value means a stronger pullback, so the ball on slide B is slower than the ball on slide A.",
+  "same": false,
+  "tried": [
+   "Correct. A higher friction value means a stronger pullback, so the ball on slide B is slower than the ball on slide A.",
+   "Correct! A higher friction value means a stronger pullback, so the ball on slide B is slower than the ball on slide A.",
+   "Correct. A higher friction value means a stronger pullback, so the ball on slide B is slower than the ball on slide A.",
+   "Correct! A higher friction value means a stronger pullback, so the ball on slide B is slower than the ball on slide A.",
+   "Incorrect. A higher friction value means a stronger pullback, so the ball on slide B is slower than the ball on slide A."
+  ],
+  "times": [
+   [
+    "Incorrect.",
+    0.0
+   ],
+   [
+    "A",
+    1.22
+   ],
+   [
+    "higher",
+    1.36
+   ],
+   [
+    "friction",
+    1.68
+   ],
+   [
+    "value",
+    2.08
+   ],
+   [
+    "means",
+    2.58
+   ],
+   [
+    "a",
+    3.12
+   ],
+   [
+    "stronger",
+    3.34
+   ],
+   [
+    "pullback,",
+    3.68
+   ],
+   [
+    "so",
+    4.66
+   ],
+   [
+    "the",
+    4.9
+   ],
+   [
+    "ball",
+    5.1
+   ],
+   [
+    "on",
+    5.32
+   ],
+   [
+    "slide",
+    5.54
+   ],
+   [
+    "B",
+    5.88
+   ],
+   [
+    "is",
+    6.18
+   ],
+   [
+    "slower",
+    6.68
+   ],
+   [
+    "than",
+    7.04
+   ],
+   [
+    "the",
+    7.36
+   ],
+   [
+    "ball",
+    7.5
+   ],
+   [
+    "on",
+    7.74
+   ],
+   [
+    "slide",
+    8.02
+   ],
+   [
+    "A.",
+    8.38
+   ]
+  ]
+ },
+ "case3.wrong": {
+  "text": "Not quite. A higher friction value means a stronger pull back, so the ball on Slide B is slower than the ball on Slide A.",
+  "voice": "hf_alpha",
+  "phonemes": "nˌɒt kwˈIt. ɐ hˈIə fɹˈɪkʃᵊn vˈaljuː mˈiːnz ɐ stɹˈɒŋɡə pˈʊl bˈak, sˌQ ðə bˈɔːl ˌɒn slˈId bˈiː ɪz slˈQə ðən ðə bˈɔːl ˌɒn slˈId ˈA",
+  "seconds": 8.82,
+  "speed": 0.87,
+  "mew": null,
+  "heard": "Not quite. A higher friction value means a stronger pullback, so the ball on slide B is slower than the ball on slide A.",
+  "same": false,
+  "tried": [
+   "Not quite. A higher friction value means a stronger pullback, so the ball on slide B is slower than the ball on slide A.",
+   "Not quite. A higher friction value means a stronger pullback, so the ball on slide B is slower than the ball on slide A.",
+   "Not quite. A higher friction value means a stronger pullback, so the ball on slide B is slower than the ball on slide A.",
+   "Not quite. A higher friction value means a stronger pullback, so the ball on slide B is slower than the ball on slide A.",
+   "Not quite. A higher friction value means a stronger pullback, so the ball on slide B is slower than the ball on slide A."
+  ],
+  "times": [
+   [
+    "Not",
+    0.0
+   ],
+   [
+    "quite.",
+    0.42
+   ],
+   [
+    "A",
+    1.4
+   ],
+   [
+    "higher",
+    1.54
+   ],
+   [
+    "friction",
+    1.86
+   ],
+   [
+    "value",
+    2.26
+   ],
+   [
+    "means",
+    2.78
+   ],
+   [
+    "a",
+    3.3
+   ],
+   [
+    "stronger",
+    3.52
+   ],
+   [
+    "pullback,",
+    3.88
+   ],
+   [
+    "so",
+    4.84
+   ],
+   [
+    "the",
+    5.06
+   ],
+   [
+    "ball",
+    5.26
+   ],
+   [
+    "on",
+    5.5
+   ],
+   [
+    "slide",
+    5.72
+   ],
+   [
+    "B",
+    6.04
+   ],
+   [
+    "is",
+    6.36
+   ],
+   [
+    "slower",
+    6.86
+   ],
+   [
+    "than",
+    7.22
+   ],
+   [
+    "the",
+    7.54
+   ],
+   [
+    "ball",
+    7.68
+   ],
+   [
+    "on",
+    7.92
+   ],
+   [
+    "slide",
+    8.18
+   ],
+   [
+    "A.",
+    8.56
+   ]
+  ]
+ },
+ "case4": {
+  "text": "Case four: The Icy Step. Why is it so easy to slip on ice or a polished floor?",
+  "voice": "hf_alpha",
+  "phonemes": "kˈAs fˈɔː: ði ˈIsi stˈɛp. wˌI ɪz ɪt sˌQ ˈiːzi tə slˈɪp ˌɒn ˈIs ɔː ɐ pˈɒlɪʃt flˈɔː?",
+  "seconds": 5.92,
+  "speed": 0.87,
+  "mew": null,
+  "heard": "Gaze for the icy step. Why is it so easy to slip on ice or a polished floor?",
+  "same": false,
+  "tried": [
+   "Gaze for the icy step. Why is it so easy to slip on ice or a polished floor?",
+   "Gaze 4, the icy step. Why is it so easy to slip on ice or a polished floor?",
+   "Gaze for the icy step. Why is it so easy to slip on ice or a polished floor?",
+   "Gaze for the icy step. Why is it so easy to slip on ice or a polished floor?",
+   "Gaze for the icy step. Why is it so easy to slip on ice or a polished floor?"
+  ],
+  "times": [
+   [
+    "Gaze",
+    0.0
+   ],
+   [
+    "for",
+    0.44
+   ],
+   [
+    "the",
+    0.78
+   ],
+   [
+    "icy",
+    0.98
+   ],
+   [
+    "step.",
+    1.36
+   ],
+   [
+    "Why",
+    2.4
+   ],
+   [
+    "is",
+    2.56
+   ],
+   [
+    "it",
+    2.78
+   ],
+   [
+    "so",
+    2.92
+   ],
+   [
+    "easy",
+    3.22
+   ],
+   [
+    "to",
+    3.66
+   ],
+   [
+    "slip",
+    4.04
+   ],
+   [
+    "on",
+    4.3
+   ],
+   [
+    "ice",
+    4.52
+   ],
+   [
+    "or",
+    4.82
+   ],
+   [
+    "a",
+    5.16
+   ],
+   [
+    "polished",
+    5.28
+   ],
+   [
+    "floor?",
+    5.62
+   ]
+  ]
+ },
+ "case4.right": {
+  "text": "Correct. Very smooth surfaces give your feet very little friction to grip.",
+  "voice": "hf_alpha",
+  "phonemes": "kəɹˈɛkt. vˈɛɹi smˈuːð sˈɜːfɪsɪz ɡˈɪv jɔː fˈiːt vˈɛɹi lˈɪtᵊl fɹˈɪkʃᵊn tə ɡɹˈɪp.",
+  "seconds": 5.78,
+  "speed": 0.92,
+  "mew": null,
+  "heard": "Correct. Very smooth surfaces give your feet very little friction to grip.",
+  "same": true,
+  "tried": [
+   "Correct. Very smooth surfaces give your feet very little friction to grip."
+  ],
+  "times": [
+   [
+    "Correct.",
+    0.0
+   ],
+   [
+    "Very",
+    1.18
+   ],
+   [
+    "smooth",
+    1.58
+   ],
+   [
+    "surfaces",
+    1.98
+   ],
+   [
+    "give",
+    2.56
+   ],
+   [
+    "your",
+    3.16
+   ],
+   [
+    "feet",
+    3.38
+   ],
+   [
+    "very",
+    3.7
+   ],
+   [
+    "little",
+    4.18
+   ],
+   [
+    "friction",
+    4.48
+   ],
+   [
+    "to",
+    4.88
+   ],
+   [
+    "grip.",
+    5.2
+   ]
+  ]
+ },
+ "case4.wrong": {
+  "text": "Not quite. Very smooth surfaces give your feet very little friction to grip.",
+  "voice": "hf_alpha",
+  "phonemes": "nˌɒt kwˈIt. vˈɛɹi smˈuːð sˈɜːfɪsɪz ɡˈɪv jɔː fˈiːt vˈɛɹi lˈɪtᵊl fɹˈɪkʃᵊn tə ɡɹˈɪp.",
+  "seconds": 5.92,
+  "speed": 0.92,
+  "mew": null,
+  "heard": "Not quite. Very smooth surfaces give your feet very little friction to grip.",
+  "same": true,
+  "tried": [
+   "Not quite. Very smooth surfaces give your feet very little friction to grip."
+  ],
+  "times": [
+   [
+    "Not",
+    0.0
+   ],
+   [
+    "quite.",
+    0.38
+   ],
+   [
+    "Very",
+    1.3
+   ],
+   [
+    "smooth",
+    1.72
+   ],
+   [
+    "surfaces",
+    2.12
+   ],
+   [
+    "give",
+    2.72
+   ],
+   [
+    "your",
+    3.3
+   ],
+   [
+    "feet",
+    3.52
+   ],
+   [
+    "very",
+    3.84
+   ],
+   [
+    "little",
+    4.32
+   ],
+   [
+    "friction",
+    4.64
+   ],
+   [
+    "to",
+    5.02
+   ],
+   [
+    "grip.",
+    5.34
+   ]
+  ]
+ },
+ "case5": {
+  "text": "Case five: The Astronaut. An astronaut pushes a ball once in deep space, where there is almost no friction. What does the ball do?",
+  "voice": "hf_alpha",
+  "phonemes": "kˈAs fˈIv: ði ˈastɹənɔːt. ɐn ˈastɹənɔːt pˈʊʃɪz ɐ bˈɔːl wˈʌns ɪn dˈiːp spˈAs, wˌɛː ðɛː ɪz ˈɔːlmQst nˈQ fɹˈɪkʃᵊn. wˌɒt dˈʌz ðə bˈɔːl dˈuː?",
+  "seconds": 8.89,
+  "speed": 0.95,
+  "mew": null,
+  "heard": "Case 5, the astronaut. An astronaut pushes a ball once in deep space where there is almost no friction. What does the ball do?",
+  "same": true,
+  "tried": [
+   "Gaze 5, the astronaut. An astronaut pushes a ball once in deep space where there is almost no friction. What does the ball do?",
+   "Case 5, the astronaut. An astronaut pushes a ball once in deep space where there is almost no friction. What does the ball do?"
+  ],
+  "times": [
+   [
+    "Case",
+    0.0
+   ],
+   [
+    "5,",
+    0.26
+   ],
+   [
+    "the",
+    0.94
+   ],
+   [
+    "astronaut.",
+    0.94
+   ],
+   [
+    "An",
+    2.1
+   ],
+   [
+    "astronaut",
+    2.2
+   ],
+   [
+    "pushes",
+    2.78
+   ],
+   [
+    "a",
+    3.24
+   ],
+   [
+    "ball",
+    3.48
+   ],
+   [
+    "once",
+    3.72
+   ],
+   [
+    "in",
+    4.06
+   ],
+   [
+    "deep",
+    4.32
+   ],
+   [
+    "space",
+    4.54
+   ],
+   [
+    "where",
+    4.98
+   ],
+   [
+    "there",
+    5.42
+   ],
+   [
+    "is",
+    5.58
+   ],
+   [
+    "almost",
+    5.72
+   ],
+   [
+    "no",
+    6.06
+   ],
+   [
+    "friction.",
+    6.38
+   ],
+   [
+    "What",
+    7.28
+   ],
+   [
+    "does",
+    7.5
+   ],
+   [
+    "the",
+    7.72
+   ],
+   [
+    "ball",
+    7.94
+   ],
+   [
+    "do?",
+    8.22
+   ]
+  ]
+ },
+ "case5.right": {
+  "text": "Correct. With almost no friction, nothing slows the ball, so it keeps going.",
+  "voice": "hf_alpha",
+  "phonemes": "kəɹˈɛkt. wˌɪð ˈɔːlmQst nˈQ fɹˈɪkʃᵊn, nˈʌθɪŋ slˈQz ðə bˈɔːl, sˌQ ɪt kˈiːps ɡˈQɪŋ.",
+  "seconds": 5.68,
+  "speed": 0.92,
+  "mew": null,
+  "heard": "Correct! With almost no friction, nothing slows the ball so it keeps going.",
+  "same": true,
+  "tried": [
+   "Correct! With almost no friction, nothing slows the ball so it keeps going."
+  ],
+  "times": [
+   [
+    "Correct!",
+    0.0
+   ],
+   [
+    "With",
+    1.12
+   ],
+   [
+    "almost",
+    1.36
+   ],
+   [
+    "no",
+    1.7
+   ],
+   [
+    "friction,",
+    2.08
+   ],
+   [
+    "nothing",
+    3.0
+   ],
+   [
+    "slows",
+    3.24
+   ],
+   [
+    "the",
+    3.64
+   ],
+   [
+    "ball",
+    3.94
+   ],
+   [
+    "so",
+    4.2
+   ],
+   [
+    "it",
+    4.54
+   ],
+   [
+    "keeps",
+    4.74
+   ],
+   [
+    "going.",
+    4.94
+   ]
+  ]
+ },
+ "case5.wrong": {
+  "text": "Not quite. With almost no friction, nothing slows the ball, so it keeps going.",
+  "voice": "hf_alpha",
+  "phonemes": "nˌɒt kwˈIt. wˌɪð ˈɔːlmQst nˈQ fɹˈɪkʃᵊn, nˈʌθɪŋ slˈQz ðə bˈɔːl, sˌQ ɪt kˈiːps ɡˈQɪŋ.",
+  "seconds": 5.82,
+  "speed": 0.92,
+  "mew": null,
+  "heard": "Not quite. With almost no friction, nothing slows the ball so it keeps going.",
+  "same": true,
+  "tried": [
+   "Not quite. With almost no friction, nothing slows the ball so it keeps going."
+  ],
+  "times": [
+   [
+    "Not",
+    0.0
+   ],
+   [
+    "quite.",
+    0.4
+   ],
+   [
+    "With",
+    1.34
+   ],
+   [
+    "almost",
+    1.5
+   ],
+   [
+    "no",
+    1.84
+   ],
+   [
+    "friction,",
+    2.22
+   ],
+   [
+    "nothing",
+    3.14
+   ],
+   [
+    "slows",
+    3.38
+   ],
+   [
+    "the",
+    3.78
+   ],
+   [
+    "ball",
+    4.08
+   ],
+   [
+    "so",
+    4.34
+   ],
+   [
+    "it",
+    4.68
+   ],
+   [
+    "keeps",
+    4.88
+   ],
+   [
+    "going.",
+    5.1
+   ]
+  ]
+ },
+ "lens1": {
+  "text": "Pick up the Friction Lens, and look through it at the first slide.",
+  "voice": "hf_alpha",
+  "phonemes": "pˈɪk ˌʌp ðə fɹˈɪkʃᵊn lˈɛnz, and lˈʊk θɹuː ɪt at ðə fˈɜːst slˈId.",
+  "seconds": 3.8,
+  "speed": 0.92,
+  "mew": null,
+  "heard": "Pick up the friction lens and look through it at the first slide.",
+  "same": true,
+  "tried": [
+   "Pick up the friction lens and look through it at the first slide."
+  ],
+  "times": [
+   [
+    "Pick",
+    0.0
+   ],
+   [
+    "up",
+    0.2
+   ],
+   [
+    "the",
+    0.38
+   ],
+   [
+    "friction",
+    0.54
+   ],
+   [
+    "lens",
+    0.88
+   ],
+   [
+    "and",
+    1.4
+   ],
+   [
+    "look",
+    1.84
+   ],
+   [
+    "through",
+    2.02
+   ],
+   [
+    "it",
+    2.3
+   ],
+   [
+    "at",
+    2.48
+   ],
+   [
+    "the",
+    2.64
+   ],
+   [
+    "first",
+    2.78
+   ],
+   [
+    "slide.",
+    3.02
+   ]
+  ]
+ },
+ "lens2": {
+  "text": "Now look through it at the last slide.",
+  "voice": "hf_alpha",
+  "phonemes": "nˈW lˈʊk θɹuː ɪt at ðə lˈɑːst slˈId.",
+  "seconds": 2.41,
+  "speed": 0.92,
+  "mew": null,
+  "heard": "Now look through it at the last slide.",
+  "same": true,
+  "tried": [
+   "Now look through it at the last slide."
+  ],
+  "times": [
+   [
+    "Now",
+    0.0
+   ],
+   [
+    "look",
+    0.36
+   ],
+   [
+    "through",
+    0.58
+   ],
+   [
+    "it",
+    0.84
+   ],
+   [
+    "at",
+    1.02
+   ],
+   [
+    "the",
+    1.24
+   ],
+   [
+    "last",
+    1.38
+   ],
+   [
+    "slide.",
+    1.62
+   ]
+  ]
+ },
+ "finish": {
+  "text": "Well done, Investigator. Your results are on the card.",
+  "voice": "hf_alpha",
+  "phonemes": "wˈɛl dˈʌn, ɪnvˈɛstɪɡAtə. jˌɔː ɹɪzˈʌlts ɑː ˌɒn ðə kˈɑːd.",
+  "seconds": 4.63,
+  "speed": 0.92,
+  "mew": null,
+  "heard": "Well done, investigator. Your results are on the card.",
+  "same": true,
+  "tried": [
+   "Well done, investigator. Your results are on the card."
+  ],
+  "times": [
+   [
+    "Well",
+    0.0
+   ],
+   [
+    "done,",
+    0.38
+   ],
+   [
+    "investigator.",
+    1.12
+   ],
+   [
+    "Your",
+    2.3
+   ],
+   [
+    "results",
+    2.58
+   ],
+   [
+    "are",
+    3.04
+   ],
+   [
+    "on",
+    3.5
+   ],
+   [
+    "the",
+    3.72
+   ],
+   [
+    "card.",
+    3.92
+   ]
+  ]
+ }
+}
