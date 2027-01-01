@@ -244,17 +244,16 @@
   "text": "Your mission: release the balls and see what each surface does.",
   "voice": "hf_alpha",
   "phonemes": "jˌɔː mˈɪʃᵊn: ɹɪlˈiːs ðə bˈɔːlz and sˈiː wˌɒt ˈiːʧ sˈɜːfɪs dˈʌz.",
-  "seconds": 4.2,
-  "speed": 0.87,
+  "seconds": 4.01,
+  "speed": 0.98,
   "mew": null,
-  "heard": "Your mission, release the bowls and see what each surface does.",
-  "same": false,
+  "heard": "Your mission, release the balls and see what each surface does.",
+  "same": true,
   "tried": [
    "Your mission, release the bowls and see what each surface does.",
    "Your mission, release the bowls and see what each surface does.",
    "Your mission, release the bowls and see what each surface does.",
-   "Your mission, release the bowls and see what each surface does.",
-   "Your mission, release the bowls and see what each surface does."
+   "Your mission, release the balls and see what each surface does."
   ],
   "times": [
    [
@@ -263,43 +262,43 @@
    ],
    [
     "mission,",
-    0.32
+    0.28
    ],
    [
     "release",
-    1.18
+    1.04
    ],
    [
     "the",
-    1.38
+    1.18
    ],
    [
-    "bowls",
-    1.64
+    "balls",
+    1.44
    ],
    [
     "and",
-    2.02
+    1.74
    ],
    [
     "see",
-    2.56
+    2.2
    ],
    [
     "what",
-    2.8
+    2.42
    ],
    [
     "each",
-    3.04
+    2.64
    ],
    [
     "surface",
-    3.32
+    2.92
    ],
    [
     "does.",
-    3.78
+    3.3
    ]
   ]
  },
@@ -1164,16 +1163,12 @@
   "text": "The last ball is on the roughest slide: the most friction, the strongest pull back, the longest time.",
   "voice": "hf_alpha",
   "phonemes": "ðə lˈɑːst bˈɔːl ɪz ˌɒn ðə ɹˈʌfɪst slˈId: ðə mˈQst fɹˈɪkʃᵊn, ðə stɹˈɒŋɡɪst pˈʊl bˈak, ðə lˈɒŋɡɪst tˈIm.",
-  "seconds": 6.37,
-  "speed": 0.87,
+  "seconds": 6.44,
+  "speed": 0.92,
   "mew": null,
   "heard": "The last ball is on the roughest slide, the most friction, the strongest pullback, the longest time.",
-  "same": false,
+  "same": true,
   "tried": [
-   "The last ball is on the roughest slide, the most friction, the strongest pullback, the longest time.",
-   "The last pole is on the roughest slide, the most friction, the strongest pullback, the longest time.",
-   "The last ball is on the roughest slide, the most friction, the strongest pullback, the longest time.",
-   "The last pole is on the roughest slide, the most friction, the strongest pullback, the longest time.",
    "The last ball is on the roughest slide, the most friction, the strongest pullback, the longest time."
   ],
   "times": [
@@ -1183,7 +1178,7 @@
    ],
    [
     "last",
-    0.22
+    0.24
    ],
    [
     "ball",
@@ -1191,77 +1186,78 @@
    ],
    [
     "is",
-    0.96
+    0.9
    ],
    [
     "on",
-    1.24
+    1.18
    ],
    [
     "the",
-    1.44
+    1.36
    ],
    [
     "roughest",
-    1.6
+    1.5
    ],
    [
     "slide,",
-    1.96
+    1.86
    ],
    [
     "the",
-    2.84
+    2.64
    ],
    [
     "most",
-    2.94
+    2.74
    ],
    [
     "friction,",
-    3.18
+    2.98
    ],
    [
     "the",
-    4.08
+    3.86
    ],
    [
     "strongest",
-    4.18
+    3.96
    ],
    [
     "pullback,",
-    4.66
+    4.44
    ],
    [
     "the",
-    5.58
+    5.34
    ],
    [
     "longest",
-    5.62
+    5.34
    ],
    [
     "time.",
-    5.96
+    5.68
    ]
   ]
  },
  "race6": {
   "text": "Same ball, same height, five different times. The higher the friction value, the longer the ball takes. Friction was the culprit!",
   "voice": "hf_alpha",
-  "phonemes": "sˈAm bˈɔːl, sˈAm hˈIt, fˈIv dˈɪfəɹənt tˈImz. ðə hˈIə ðə fɹˈɪkʃᵊn vˈaljuː, ðə lˈɒŋɡə ðə bˈɔːl tˈAks. fɹˈɪkʃᵊn wɒz ðə kˈʌlpɹɪt!",
-  "seconds": 8.78,
-  "speed": 0.87,
+  "phonemes": "sˈAm bˈɔl, sˈAm hˈIt, fˈIv dˈɪfəɹənt tˈImz. ðə hˈIə ðə fɹˈɪkʃᵊn vˈaljuː, ðə lˈɒŋɡə ðə bˈɔl tˈAks. fɹˈɪkʃᵊn wɒz ðə kˈʌlpɹɪt!",
+  "seconds": 8.9,
+  "speed": 0.92,
   "mew": null,
-  "heard": "Same bowl, same height, five different times. The higher the friction value, the longer the ball takes. Friction was the culprit.",
-  "same": false,
+  "heard": "Same ball, same height, five different times. The higher the friction value, the longer the ball takes. Friction was the culprit.",
+  "same": true,
   "tried": [
    "Same bowl, same height, five different times. The higher the friction value, the longer the ball takes. Friction was the culprit.",
    "Same bowl, same height, five different times. The higher the friction value, the longer the ball takes. Friction was the culprit.",
    "Same bowl, same height, five different times. The higher the friction value, the longer the ball takes. Friction was the culprit.",
    "Same bowl, same height, five different times. The higher the friction value, the longer the ball takes. Friction was the culprit.",
-   "Same bowl, same height, five different times. The higher the friction value, the longer the ball takes. Friction was the culprit."
+   "Same bowl, same height, five different times. The higher the friction value, the longer the ball takes. Friction was the culprit.",
+   "Same ball, same height, five different times. The higher the friction value, the longer the ball takes. Friction was the culprit."
   ],
   "times": [
    [
@@ -1269,84 +1265,84 @@
     0.0
    ],
    [
-    "bowl,",
+    "ball,",
     0.44
    ],
    [
     "same",
-    1.08
+    1.02
    ],
    [
     "height,",
-    1.2
+    1.16
    ],
    [
     "five",
-    1.88
+    1.8
    ],
    [
     "different",
-    2.1
+    2.0
    ],
    [
     "times.",
-    2.46
+    2.34
    ],
    [
     "The",
-    3.5
+    3.42
    ],
    [
     "higher",
-    3.64
+    3.54
    ],
    [
     "the",
-    3.94
+    3.84
    ],
    [
     "friction",
-    4.22
+    4.08
    ],
    [
     "value,",
-    4.54
+    4.38
    ],
    [
     "the",
-    5.4
+    5.2
    ],
    [
     "longer",
-    5.52
+    5.32
    ],
    [
     "the",
-    5.8
+    5.6
    ],
    [
     "ball",
-    6.06
+    5.84
    ],
    [
     "takes.",
-    6.3
+    6.06
    ],
    [
     "Friction",
-    7.34
+    7.12
    ],
    [
     "was",
-    7.68
+    7.42
    ],
    [
     "the",
-    8.1
+    7.82
    ],
    [
     "culprit.",
-    8.34
+    8.06
    ]
   ]
  },
@@ -1354,16 +1350,12 @@
   "text": "Even air is a brake! Aeroplanes, ships and high-speed trains have smooth, streamlined shapes so that air or water drags on them less.",
   "voice": "hf_alpha",
   "phonemes": "ˈiːvᵊn ˈɛː ɪz ɐ bɹˈAk! ˈɛːɹəplAnz, ʃˈɪps and hˈIspˌiːd tɹˈAnz hav smˈuːð, stɹˈiːmlInd ʃˈAps sˌQ ðat ˈɛː ɔː wˈɔːtə dɹˈaɡz ˌɒn ðˌɛm lˈɛs.",
-  "seconds": 9.22,
-  "speed": 0.87,
+  "seconds": 9.31,
+  "speed": 0.92,
   "mew": null,
   "heard": "Even air is a break. Airplanes, ships and high-speed trains have smooth, streamlined shapes so that air or water drags on them less.",
-  "same": false,
+  "same": true,
   "tried": [
-   "Even air is a break. Aeroplanes, ships and high-speed trains have smooth, streamlined shapes so that air or water drags on them less.",
-   "Even air is a break. Aeroplanes, ships and high-speed trains have smooth, streamlined shapes so that air or water drags on them less.",
-   "Even air is a break. Aeroplanes, ships and high-speed trains have smooth, streamlined shapes so that air or water drags on them less.",
-   "Even air is a break. Aeroplanes, ships and high-speed trains have smooth, streamlined shapes so that air or water drags on them less.",
    "Even air is a break. Airplanes, ships and high-speed trains have smooth, streamlined shapes so that air or water drags on them less."
   ],
   "times": [
@@ -1373,19 +1365,19 @@
    ],
    [
     "air",
-    0.44
+    0.46
    ],
    [
     "is",
-    0.92
+    0.9
    ],
    [
     "a",
-    1.2
+    1.18
    ],
    [
     "break.",
-    1.36
+    1.34
    ],
    [
     "Airplanes,",
@@ -1393,75 +1385,75 @@
    ],
    [
     "ships",
-    3.4
+    3.28
    ],
    [
     "and",
-    3.46
+    3.34
    ],
    [
     "high",
-    3.7
+    3.6
    ],
    [
     "-speed",
-    3.9
+    3.8
    ],
    [
     "trains",
-    4.16
+    4.02
    ],
    [
     "have",
-    4.62
+    4.42
    ],
    [
     "smooth,",
-    5.02
+    4.82
    ],
    [
     "streamlined",
-    5.72
+    5.52
    ],
    [
     "shapes",
-    6.22
+    6.0
    ],
    [
     "so",
-    6.74
+    6.44
    ],
    [
     "that",
-    7.16
+    6.84
    ],
    [
     "air",
-    7.38
+    7.04
    ],
    [
     "or",
-    7.78
+    7.42
    ],
    [
     "water",
-    8.06
+    7.68
    ],
    [
     "drags",
-    8.34
+    8.0
    ],
    [
     "on",
-    8.8
+    8.42
    ],
    [
     "them",
-    8.96
+    8.58
    ],
    [
     "less.",
-    9.08
+    8.7
    ]
   ]
  },
@@ -1763,13 +1755,28 @@
   "text": "We swap the roughest slide for ice. What happens to its ball's time?",
   "voice": "hf_alpha",
   "phonemes": "wˌiː swˈɒp ðə ɹˈʌfɪst slˈId fɔː ˈIs. wˌɒt hˈapᵊnz tʊ ɪts bˈɔːlz tˈIm?",
-  "seconds": 4.8,
+  "seconds": 4.93,
   "speed": 0.87,
   "mew": null,
   "heard": "We swapped the roughest slide for ice. What happens to its balls time?",
   "same": false,
   "tried": [
-   "We swap the roughest slide for ice. What happens to its balls time?",
+   "We swapped the roughest slide for ice. What happens to its balls time?",
+   "We swapped the roughest slide for ice. What happens to its balls time?",
+   "We swapped the roughest slide for ice. What happens to its balls time?",
+   "We swapped the roughest slide for ice. What happens to its balls time?",
+   "We swapped the roughest slide for ice. What happens to its balls time?",
+   "We swapped the roughest slide for ice. What happens to its balls time?",
+   "We swapped the roughest slide for ice. What happens to its balls time?",
+   "We swapped the roughest slide for ice. What happens to its balls time?",
+   "We swapped the roughest slide for ice. What happens to its balls time?",
+   "We swapped the roughest slide for ice. What happens to its balls time?",
+   "We swapped the roughest slide for ice. What happens to its balls time?",
+   "We swapped the roughest slide for ice. What happens to its balls time?",
+   "We swapped the roughest slide for ice. What happens to its balls time?",
+   "We swapped the roughest slide for ice. What happens to its balls time?",
+   "We swapped the roughest slide for ice. What happens to its balls time?",
+   "We swapped the roughest slide for ice. What happens to its balls time?",
    "We swapped the roughest slide for ice. What happens to its balls time?",
    "We swapped the roughest slide for ice. What happens to its balls time?",
    "We swapped the roughest slide for ice. What happens to its balls time?",
@@ -1782,51 +1789,51 @@
    ],
    [
     "swapped",
-    0.26
+    0.3
    ],
    [
     "the",
-    0.62
+    0.68
    ],
    [
     "roughest",
-    0.88
+    0.9
    ],
    [
     "slide",
-    1.32
+    1.34
    ],
    [
     "for",
-    1.7
+    1.74
    ],
    [
     "ice.",
-    1.96
+    1.98
    ],
    [
     "What",
-    2.84
+    2.92
    ],
    [
     "happens",
-    3.06
+    3.14
    ],
    [
     "to",
-    3.4
+    3.48
    ],
    [
     "its",
-    3.74
+    3.82
    ],
    [
     "balls",
-    3.92
+    4.0
    ],
    [
     "time?",
-    4.22
+    4.32
    ]
   ]
  },
@@ -1901,16 +1908,12 @@
   "text": "Not quite. Less friction means a weaker pull back, so the ball speeds down. Watch!",
   "voice": "hf_alpha",
   "phonemes": "nˌɒt kwˈIt. lˈɛs fɹˈɪkʃᵊn mˈiːnz ɐ wˈiːkə pˈʊl bˈak, sˌQ ðə bˈɔːl spˈiːdz dˌWn. wˈɒʧ!",
-  "seconds": 6.5,
-  "speed": 0.87,
+  "seconds": 6.66,
+  "speed": 0.92,
   "mew": null,
   "heard": "Not quite. Less friction means a weaker pullback, so the ball speeds down. Watch!",
-  "same": false,
+  "same": true,
   "tried": [
-   "Not quite. Less friction means a weaker pullback, so the ball speeds down. Watch!",
-   "Not quite. Less friction means a weaker pullback, so the ball speeds down. Watch!",
-   "Not quite. Less friction means a weaker pullback, so the ball speeds down. Watch!",
-   "Not quite. Less friction means a weaker pullback, so the ball speeds down. Watch!",
    "Not quite. Less friction means a weaker pullback, so the ball speeds down. Watch!"
   ],
   "times": [
@@ -1924,51 +1927,51 @@
    ],
    [
     "Less",
-    1.56
+    1.52
    ],
    [
     "friction",
-    1.7
+    1.66
    ],
    [
     "means",
-    2.12
+    2.08
    ],
    [
     "a",
-    2.6
+    2.54
    ],
    [
     "weaker",
-    2.82
+    2.76
    ],
    [
     "pullback,",
-    3.08
+    3.0
    ],
    [
     "so",
-    4.02
+    3.88
    ],
    [
     "the",
-    4.24
+    4.06
    ],
    [
     "ball",
-    4.42
+    4.22
    ],
    [
     "speeds",
-    4.66
+    4.44
    ],
    [
     "down.",
-    5.04
+    4.82
    ],
    [
     "Watch!",
-    6.04
+    5.84
    ]
   ]
  },
@@ -1976,82 +1979,78 @@
   "text": "Case closed, Investigator! The culprit was friction, the invisible brake behind every time on those stopwatches.",
   "voice": "hf_alpha",
   "phonemes": "kˈAs klˈQzd, ɪnvˈɛstɪɡAtə! ðə kˈʌlpɹɪt wɒz fɹˈɪkʃᵊn, ði ɪnvˈɪzɪbᵊl bɹˈAk bɪhˈInd ˈɛvəɹi tˈIm ˌɒn ðQz stˈɒpwɒʧɪz.",
-  "seconds": 7.96,
-  "speed": 0.87,
+  "seconds": 8.06,
+  "speed": 0.92,
   "mew": null,
-  "heard": "Gaze closed, investigator. The culprit was friction, the invisible break behind every time on those stopwatches.",
-  "same": false,
+  "heard": "Case closed, investigator. The culprit was friction. The invisible break behind every time on those stopwatches.",
+  "same": true,
   "tried": [
-   "Case closed, investigator. The culprit was friction, the invisible break behind every time on those stopwatches.",
-   "Case closed, investigator. The culprit was friction. The invisible break behind every time on those stopwatches.",
-   "Gaze closed, investigator. The culprit was friction, the invisible break behind every time on those stopwatches.",
-   "Case closed, investigator. The culprit was friction, the invisible break behind every time on those stopwatches.",
-   "Gaze closed, investigator. The culprit was friction, the invisible break behind every time on those stopwatches."
+   "Case closed, investigator. The culprit was friction. The invisible break behind every time on those stopwatches."
   ],
   "times": [
    [
-    "Gaze",
+    "Case",
     0.0
    ],
    [
     "closed,",
-    0.44
+    0.34
    ],
    [
     "investigator.",
-    1.3
+    1.24
    ],
    [
     "The",
-    2.56
+    2.5
    ],
    [
     "culprit",
-    2.76
+    2.66
    ],
    [
     "was",
-    3.08
+    2.98
    ],
    [
-    "friction,",
-    3.46
+    "friction.",
+    3.34
    ],
    [
-    "the",
-    4.44
+    "The",
+    4.3
    ],
    [
     "invisible",
-    4.54
+    4.38
    ],
    [
     "break",
-    5.0
+    4.8
    ],
    [
     "behind",
-    5.46
+    5.28
    ],
    [
     "every",
-    5.96
+    5.76
    ],
    [
     "time",
-    6.56
+    6.34
    ],
    [
     "on",
-    6.92
+    6.68
    ],
    [
     "those",
-    7.16
+    6.88
    ],
    [
     "stopwatches.",
-    7.4
+    7.12
    ]
   ]
  },
@@ -2059,17 +2058,13 @@
   "text": "Is friction a friend or a foe? It slows the ball, yet it lets you walk, write and brake your bicycle. It is both.",
   "voice": "hf_alpha",
   "phonemes": "ˌɪz fɹˈɪkʃᵊn ɐ fɹˈɛnd ɔː ɐ fˈQ? ˌɪt slˈQz ðə bˈɔːl, jˈɛt ɪt lˈɛts juː wˈɔːk, ɹˈIt and bɹˈAk jɔː bˈIsɪkᵊl. ˌɪt ɪz bˈQθ.",
-  "seconds": 8.56,
-  "speed": 0.87,
+  "seconds": 8.71,
+  "speed": 0.92,
   "mew": null,
-  "heard": "Is friction a friend or a foe? It slows the ball, yet it lets you walk right and break your bicycle. It is both.",
-  "same": false,
+  "heard": "Is friction a friend or a foe? It slows the ball, yet it lets you walk, right and break your bicycle. It is both.",
+  "same": true,
   "tried": [
-   "Is friction a friend or a foe? It slows the ball, yet it lets you walk, write and break your bicycle. It is both.",
-   "Is friction a friend or a foe? It slows the ball, yet it lets you walk right and break your bicycle. It is both.",
-   "friction a friend or foe it slows the ball yet it lets you walk right and break your bicycle it is both",
-   "Is friction a friend or a foe? It slows the ball, yet it lets you walk, write and break your bicycle. It is both.",
-   "Is friction a friend or a foe? It slows the ball, yet it lets you walk right and break your bicycle. It is both."
+   "Is friction a friend or a foe? It slows the ball, yet it lets you walk, right and break your bicycle. It is both."
   ],
   "times": [
    [
@@ -2078,95 +2073,95 @@
    ],
    [
     "friction",
-    0.3
+    0.26
    ],
    [
     "a",
-    0.66
+    0.6
    ],
    [
     "friend",
-    1.14
+    1.02
    ],
    [
     "or",
-    1.42
+    1.3
    ],
    [
     "a",
-    1.86
+    1.7
    ],
    [
     "foe?",
-    2.1
+    1.96
    ],
    [
     "It",
-    2.76
+    2.62
    ],
    [
     "slows",
-    2.92
+    2.76
    ],
    [
     "the",
-    3.26
+    3.1
    ],
    [
     "ball,",
-    3.58
+    3.4
    ],
    [
     "yet",
-    4.2
+    3.96
    ],
    [
     "it",
-    4.42
+    4.2
    ],
    [
     "lets",
-    4.62
+    4.38
    ],
    [
     "you",
-    4.78
+    4.58
    ],
    [
-    "walk",
-    5.04
+    "walk,",
+    4.82
    ],
    [
     "right",
-    5.4
+    5.64
    ],
    [
     "and",
-    5.94
+    5.66
    ],
    [
     "break",
-    6.26
+    5.98
    ],
    [
     "your",
-    6.5
+    6.2
    ],
    [
     "bicycle.",
-    6.74
+    6.44
    ],
    [
     "It",
-    7.78
+    7.52
    ],
    [
     "is",
-    7.96
+    7.7
    ],
    [
     "both.",
-    8.2
+    7.92
    ]
   ]
  },
@@ -2339,18 +2334,14 @@
  "case1": {
   "text": "Case one: The Boundary. A cricket ball rolls along the ground and stops before the boundary. What stopped it?",
   "voice": "hf_alpha",
-  "phonemes": "kˈAs wˈʌn: ðə bˈWndəɹi. ɐ kɹˈɪkɪt bˈɔːl ɹˈQlz əlˈɒŋ ðə ɡɹˈWnd and stˈɒps bɪfˈɔː ðə bˈWndəɹi. wˌɒt stˈɒpt ɪt?",
-  "seconds": 7.73,
-  "speed": 0.87,
+  "phonemes": "kˈAs wˈʌn: ðə bˈWndəɹi. ɐ kɹˈɪkɪt bˈɔːl ɹˈQlz əlˈɒŋ ðə ɡɹˈWnd and stˈɒps bɪfˈɔː ðə bˈWndəɹi. wˌɒt stˈɒpt ˈɪt?",
+  "seconds": 8.03,
+  "speed": 0.92,
   "mew": null,
-  "heard": "Case 1 The Boundary A cricket ball rolls along the ground and stops before the boundary. What stop did?",
-  "same": false,
+  "heard": "Case 1 The Boundary A cricket ball rolls along the ground and stops before the boundary. What stopped it?",
+  "same": true,
   "tried": [
-   "Case 1 – The Boundary A cricket ball rolls along the ground and stops before the boundary. What stop did?",
-   "Case 1 The Boundary A cricket ball rolls along the ground and stops before the boundary. What stop did?",
-   "Case 1 The Boundary A cricket ball rolls along the ground and stops before the boundary. What stop did?",
-   "Case 1 – The Boundary A cricket ball rolls along the ground and stops before the boundary. What stop did?",
-   "Case 1 The Boundary A cricket ball rolls along the ground and stops before the boundary. What stop did?"
+   "Case 1 The Boundary A cricket ball rolls along the ground and stops before the boundary. What stopped it?"
   ],
   "times": [
    [
@@ -2363,15 +2354,15 @@
    ],
    [
     "The",
-    0.76
+    0.74
    ],
    [
     "Boundary",
-    1.06
+    1.04
    ],
    [
     "A",
-    1.64
+    1.62
    ],
    [
     "cricket",
@@ -2379,55 +2370,55 @@
    ],
    [
     "ball",
-    2.48
+    2.5
    ],
    [
     "rolls",
-    2.98
+    2.96
    ],
    [
     "along",
-    3.58
+    3.54
    ],
    [
     "the",
-    3.9
+    3.86
    ],
    [
     "ground",
-    4.12
+    4.06
    ],
    [
     "and",
-    4.52
+    4.4
    ],
    [
     "stops",
-    4.96
+    4.84
    ],
    [
     "before",
-    5.28
+    5.16
    ],
    [
     "the",
-    5.68
+    5.48
    ],
    [
     "boundary.",
-    5.88
+    5.72
    ],
    [
     "What",
-    6.78
+    6.62
    ],
    [
-    "stop",
-    7.08
+    "stopped",
+    6.88
    ],
    [
-    "did?",
-    7.38
+    "it?",
+    7.32
    ]
   ]
  },
@@ -2945,21 +2936,17 @@
   "text": "Correct. A higher friction value means a stronger pull back, so the ball on Slide B is slower than the ball on Slide A.",
   "voice": "hf_alpha",
   "phonemes": "kəɹˈɛkt. ɐ hˈIə fɹˈɪkʃᵊn vˈaljuː mˈiːnz ɐ stɹˈɒŋɡə pˈʊl bˈak, sˌQ ðə bˈɔːl ˌɒn slˈId bˈiː ɪz slˈQə ðən ðə bˈɔːl ˌɒn slˈId ˈA",
-  "seconds": 8.68,
-  "speed": 0.87,
+  "seconds": 8.77,
+  "speed": 0.92,
   "mew": null,
-  "heard": "Incorrect. A higher friction value means a stronger pullback, so the ball on slide B is slower than the ball on slide A.",
-  "same": false,
+  "heard": "Correct! A higher friction value means a stronger pullback, so the ball on slide B is slower than the ball on slide A.",
+  "same": true,
   "tried": [
-   "Correct. A higher friction value means a stronger pullback, so the ball on slide B is slower than the ball on slide A.",
-   "Correct! A higher friction value means a stronger pullback, so the ball on slide B is slower than the ball on slide A.",
-   "Correct. A higher friction value means a stronger pullback, so the ball on slide B is slower than the ball on slide A.",
-   "Correct! A higher friction value means a stronger pullback, so the ball on slide B is slower than the ball on slide A.",
-   "Incorrect. A higher friction value means a stronger pullback, so the ball on slide B is slower than the ball on slide A."
+   "Correct! A higher friction value means a stronger pullback, so the ball on slide B is slower than the ball on slide A."
   ],
   "times": [
    [
-    "Incorrect.",
+    "Correct!",
     0.0
    ],
    [
@@ -2968,7 +2955,7 @@
    ],
    [
     "higher",
-    1.36
+    1.38
    ],
    [
     "friction",
@@ -2980,75 +2967,75 @@
    ],
    [
     "means",
-    2.58
+    2.56
    ],
    [
     "a",
-    3.12
+    3.06
    ],
    [
     "stronger",
-    3.34
+    3.28
    ],
    [
     "pullback,",
-    3.68
+    3.62
    ],
    [
     "so",
-    4.66
+    4.56
    ],
    [
     "the",
-    4.9
+    4.78
    ],
    [
     "ball",
-    5.1
+    4.98
    ],
    [
     "on",
-    5.32
+    5.2
    ],
    [
     "slide",
-    5.54
+    5.42
    ],
    [
     "B",
-    5.88
+    5.76
    ],
    [
     "is",
-    6.18
+    6.06
    ],
    [
     "slower",
-    6.68
+    6.54
    ],
    [
     "than",
-    7.04
+    6.9
    ],
    [
     "the",
-    7.36
+    7.16
    ],
    [
     "ball",
-    7.5
+    7.32
    ],
    [
     "on",
-    7.74
+    7.56
    ],
    [
     "slide",
-    8.02
+    7.8
    ],
    [
     "A.",
-    8.38
+    8.18
    ]
   ]
  },
@@ -3056,16 +3043,12 @@
   "text": "Not quite. A higher friction value means a stronger pull back, so the ball on Slide B is slower than the ball on Slide A.",
   "voice": "hf_alpha",
   "phonemes": "nˌɒt kwˈIt. ɐ hˈIə fɹˈɪkʃᵊn vˈaljuː mˈiːnz ɐ stɹˈɒŋɡə pˈʊl bˈak, sˌQ ðə bˈɔːl ˌɒn slˈId bˈiː ɪz slˈQə ðən ðə bˈɔːl ˌɒn slˈId ˈA",
-  "seconds": 8.82,
-  "speed": 0.87,
+  "seconds": 8.92,
+  "speed": 0.92,
   "mew": null,
   "heard": "Not quite. A higher friction value means a stronger pullback, so the ball on slide B is slower than the ball on slide A.",
-  "same": false,
+  "same": true,
   "tried": [
-   "Not quite. A higher friction value means a stronger pullback, so the ball on slide B is slower than the ball on slide A.",
-   "Not quite. A higher friction value means a stronger pullback, so the ball on slide B is slower than the ball on slide A.",
-   "Not quite. A higher friction value means a stronger pullback, so the ball on slide B is slower than the ball on slide A.",
-   "Not quite. A higher friction value means a stronger pullback, so the ball on slide B is slower than the ball on slide A.",
    "Not quite. A higher friction value means a stronger pullback, so the ball on slide B is slower than the ball on slide A."
   ],
   "times": [
@@ -3087,83 +3070,83 @@
    ],
    [
     "friction",
-    1.86
+    1.84
    ],
    [
     "value",
-    2.26
+    2.24
    ],
    [
     "means",
-    2.78
+    2.74
    ],
    [
     "a",
-    3.3
+    3.24
    ],
    [
     "stronger",
-    3.52
+    3.44
    ],
    [
     "pullback,",
-    3.88
+    3.8
    ],
    [
     "so",
-    4.84
+    4.72
    ],
    [
     "the",
-    5.06
+    4.94
    ],
    [
     "ball",
-    5.26
+    5.14
    ],
    [
     "on",
-    5.5
+    5.36
    ],
    [
     "slide",
-    5.72
+    5.6
    ],
    [
     "B",
-    6.04
+    5.92
    ],
    [
     "is",
-    6.36
+    6.22
    ],
    [
     "slower",
-    6.86
+    6.7
    ],
    [
     "than",
-    7.22
+    7.06
    ],
    [
     "the",
-    7.54
+    7.32
    ],
    [
     "ball",
-    7.68
+    7.48
    ],
    [
     "on",
-    7.92
+    7.72
    ],
    [
     "slide",
-    8.18
+    7.96
    ],
    [
     "A.",
-    8.56
+    8.34
    ]
   ]
  },
@@ -3171,13 +3154,13 @@
   "text": "Case four: The Icy Step. Why is it so easy to slip on ice or a polished floor?",
   "voice": "hf_alpha",
   "phonemes": "kˈAs fˈɔː: ði ˈIsi stˈɛp. wˌI ɪz ɪt sˌQ ˈiːzi tə slˈɪp ˌɒn ˈIs ɔː ɐ pˈɒlɪʃt flˈɔː?",
-  "seconds": 5.92,
+  "seconds": 6.03,
   "speed": 0.87,
   "mew": null,
   "heard": "Gaze for the icy step. Why is it so easy to slip on ice or a polished floor?",
   "same": false,
   "tried": [
-   "Gaze for the icy step. Why is it so easy to slip on ice or a polished floor?",
+   "Gaze 4 the icy step. Why is it so easy to slip on ice or a polished floor?",
    "Gaze 4, the icy step. Why is it so easy to slip on ice or a polished floor?",
    "Gaze for the icy step. Why is it so easy to slip on ice or a polished floor?",
    "Gaze for the icy step. Why is it so easy to slip on ice or a polished floor?",
@@ -3190,71 +3173,71 @@
    ],
    [
     "for",
-    0.44
+    0.46
    ],
    [
     "the",
-    0.78
+    0.82
    ],
    [
     "icy",
-    0.98
+    1.04
    ],
    [
     "step.",
-    1.36
+    1.38
    ],
    [
     "Why",
-    2.4
+    2.48
    ],
    [
     "is",
-    2.56
+    2.64
    ],
    [
     "it",
-    2.78
+    2.86
    ],
    [
     "so",
-    2.92
+    3.0
    ],
    [
     "easy",
-    3.22
+    3.3
    ],
    [
     "to",
-    3.66
+    3.74
    ],
    [
     "slip",
-    4.04
+    4.12
    ],
    [
     "on",
-    4.3
+    4.38
    ],
    [
     "ice",
-    4.52
+    4.62
    ],
    [
     "or",
-    4.82
+    4.9
    ],
    [
     "a",
-    5.16
+    5.24
    ],
    [
     "polished",
-    5.28
+    5.38
    ],
    [
     "floor?",
-    5.62
+    5.7
    ]
   ]
  },
