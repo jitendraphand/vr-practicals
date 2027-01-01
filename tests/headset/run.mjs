@@ -82,10 +82,11 @@ async function perform(r, way) {
     await way.lower();
     if (bench.block.where === 'used') await way.carry(bench.block, () => r.world(r.V(0.1, 0.8, 0.18)));
     await until(() => bench.block.where === 'home', 'the block back on the table');
-    await frame(12);
+    // Long enough to glance at the card, so that the next line has time to start.
+    await frame(24);
     if (n === 5) {
       for (const w of bench.weights) await way.carry(w, () => r.world(r.V(0.3, 0.8, 0.12)));
-      await frame(12);
+      await frame(24);
       await way.carry(bench.sand, () => r.world(r.V(0, 0.83, 0)));
       await until(() => bench.sand.where === 'used', 'sandpaper on the plane');
     }
