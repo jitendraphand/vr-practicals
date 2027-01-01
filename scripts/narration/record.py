@@ -1,6 +1,6 @@
 # Records the narration with Kokoro, an open voice model (Apache 2.0). It runs on GitHub: see .github/workflows/narration.yml.
 #   python scripts/narration/record.py src/practicals/friction/narration.en.json out/
-# Afterwards every clip is transcribed by a second model and compared with the script, so a wrong or lost word is found.
+# Afterwards every clip is transcribed by a second model and compared with the script. A line with a wrong or lost word is said again a little differently.
 import json
 import pathlib
 import re
@@ -12,22 +12,36 @@ import soundfile as sf
 from kokoro import KPipeline
 
 SCRIPT, OUT = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
-VOICE, SPEED, RATE = 'af_heart', 0.92, 24000
-# Letters are written out the way a teacher says them.
-SAY = {'{mu}': '[mew](/mjˈu/)', '{theta}': '[theta](/θˈATə/)'}
+# The Indian voice, chosen by the teacher from three samples.
+VOICE, SPEED, RATE = 'hf_alpha', 0.92, 24000
+# Letters are written out the way a teacher says them. Indian and British voices use British sounds.
+SAY = {
+    'a': {'{mu}': '[mew](/mjˈu/)', '{theta}': '[theta](/θˈATə/)'},
+    'b': {'{mu}': '[mew](/mjˈuː/)', '{theta}': '[theta](/θˈiːtə/)'},
+}
 PLAIN = {'{mu}': 'mew', '{theta}': 'theta'}
 OUT.mkdir(parents=True, exist_ok=True)
 pipes = {k: KPipeline(lang_code=k, repo_id='hexgrad/Kokoro-82M') for k in 'ab'}
 
 
-def speak(text, voice=VOICE, speed=SPEED):
-    for k, v in SAY.items():
+# Said again in these ways, in turn, until the second model hears every word of the script.
+SPEEDS = [SPEED, 0.95, 0.9, 0.98, 0.87]
+MEW = [None, 'mjˈu', 'mjˈuːʰ', 'mjuː']
+# The moment of the slip cannot wait for a slow sentence.
+QUICK = {'slipped': 1.06}
+# Words that this voice blurs when they are left to the dictionary.
+CLEAR = {'b': {'Lower it': '[Lower](/lˈQəɹ/) it'}, 'a': {}}
+
+
+def speak(text, voice=VOICE, speed=SPEED, mew=None):
+    accent = 'b' if voice[0] in 'bh' else 'a'
+    for k, v in (SAY[accent] | ({'{mu}': f'[mew](/{mew}/)'} if mew else {}) | CLEAR[accent]).items():
         text = text.replace(k, v)
     # A breath between sentences keeps a soft voice easy to follow.
     parts = re.split(r'(?<=[.!?])\s+', text)
     out, heard = [np.zeros(int(RATE * 0.04))], []
     for i, p in enumerate(parts):
-        for r in pipes['b' if voice[0] in 'bh' else 'a'](p, voice=voice, speed=speed):
+        for r in pipes[accent](p, voice=voice, speed=speed):
             a = r.audio.numpy()
             loud = np.flatnonzero(np.abs(a) > 0.004)
             a = a[max(0, loud[0] - 480) : loud[-1] + 2400] if len(loud) else a
@@ -50,17 +64,6 @@ def save(name, audio, folder=OUT, bits='40k'):
     wav.unlink()
 
 
-lines = json.loads(SCRIPT.read_text())
-report = {}
-for name, text in lines.items():
-    audio, phonemes = speak(text)
-    save(name, audio)
-    report[name] = {'text': text, 'phonemes': phonemes, 'seconds': round(len(audio) / RATE, 2)}
-
-sample = 'Raise the plane slowly, and keep watching the block. It slipped! Now read the height h, and work out {mu}.'
-for v in ['af_heart', 'bf_emma', 'hf_alpha']:
-    save(f'sample-{v}', speak(sample, v)[0], OUT.parent / 'samples', '64k')
-
 from faster_whisper import WhisperModel  # noqa: E402
 
 ears = WhisperModel('small.en', device='cpu', compute_type='int8')
@@ -71,22 +74,42 @@ def words(t):
     t = t.lower().replace('%', ' percent').replace('-', ' ')
     t = re.sub(r"[^a-z0-9' ]", ' ', t)
     out = ' '.join(ONES.get(w, w) for w in t.split())
-    return out.split()
+    return out.replace('setup', 'set up').split()
 
 
-bad = 0
-for name, r in report.items():
-    text = r['text']
-    for k, v in PLAIN.items():
-        text = text.replace(k, v)
+def listen(name):
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', OUT / f'{name}.mp3', '-f', 'f32le', '-ac', '1', '-ar', '16000', '-'], check=True, capture_output=True).stdout
     # No hints are given, so that this is an honest listen.
     segs, _ = ears.transcribe(np.frombuffer(raw, np.float32), beam_size=5)
-    heard = ' '.join(s.text.strip() for s in segs)
-    a, b = words(text), words(heard)
-    r['heard'] = heard
-    r['same'] = a == b
-    bad += a != b
-    print('ok  ' if a == b else 'LOOK', name, r['seconds'], '|', heard)
+    return ' '.join(s.text.strip() for s in segs)
+
+
+lines = json.loads(SCRIPT.read_text())
+report = {}
+for name, text in lines.items():
+    plain = text
+    for k, v in PLAIN.items():
+        plain = plain.replace(k, v)
+    takes = [(QUICK.get(name, s) + (s - SPEED if name in QUICK else 0), m) for m in (MEW if '{mu}' in text else [None]) for s in SPEEDS]
+    tried = []
+    for speed, mew in takes:
+        audio, phonemes = speak(text, speed=speed, mew=mew)
+        save(name, audio)
+        heard = listen(name)
+        tried.append(heard)
+        if words(heard) == words(plain):
+            break
+    same = words(heard) == words(plain)
+    if not same:
+        # None was perfect, so the usual way of saying it stays, and a person should listen.
+        audio, phonemes = speak(text, speed=takes[0][0])
+        save(name, audio)
+    report[name] = {'text': text, 'phonemes': phonemes, 'seconds': round(len(audio) / RATE, 2), 'speed': round(speed, 2), 'mew': mew, 'heard': heard, 'same': same, 'tried': tried}
+    print('ok  ' if same else 'LOOK', name, len(tried), report[name]['seconds'], '|', heard, flush=True)
+
 (OUT.parent / 'report.json').write_text(json.dumps(report, indent=1, ensure_ascii=False))
-print(bad, 'of', len(report), 'need a look;', round(sum(r['seconds'] for r in report.values())), 'seconds in all')
+print(sum(not r['same'] for r in report.values()), 'of', len(report), 'need a look;', round(sum(r['seconds'] for r in report.values())), 'seconds in all')
+
+sample = 'Raise the plane slowly, and keep watching the block. It slipped! Now read the height h, and work out {mu}.'
+for v in ['af_heart', 'bf_emma', 'hf_alpha']:
+    save(f'sample-{v}', speak(sample, v)[0], OUT.parent / 'samples', '64k')

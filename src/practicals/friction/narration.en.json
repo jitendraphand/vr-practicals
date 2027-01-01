@@ -1,6 +1,6 @@
 {
   "welcome.controller": "Welcome to the lab. Tilt the plane until the block just starts to slide. The height at that moment gives you the coefficient of static friction. You can walk with the left stick, and turn with the right. When you are ready, press Begin.",
-  "welcome.hand": "Welcome to the lab. Tilt the plane until the block just starts to slide. The height at that moment gives you the coefficient of static friction. To walk about, point at the floor and pinch. When you are ready, press Begin.",
+  "welcome.hand": "Welcome to the lab. Tilt the plane until the block just starts to slide. The height at that moment gives you the coefficient of static friction. You can also walk about. Point at the floor, and pinch. When you are ready, press Begin.",
   "flat.hand": "Lower the plane. Pinch the red handle, and bring it down flat.",
   "flat.controller": "Lower the plane. Hold the trigger on the red handle, and bring it down flat.",
   "flat.pointer": "Lower the plane. Drag the red handle down, until the plane is flat.",
@@ -41,11 +41,11 @@
   "question2": "Question two. Which surface had the larger coefficient of static friction?",
   "question3": "Question three. When the block just begins to slip, limiting friction is equal to which force?",
   "right1": "Correct. Load raises the normal reaction and the limiting friction in the same proportion, so their ratio does not change.",
-  "wrong1": "Not this one. Load raises the normal reaction and the limiting friction in the same proportion, so their ratio does not change.",
+  "wrong1": "Not quite. Load raises the normal reaction and the limiting friction in the same proportion, so their ratio does not change.",
   "right2": "Correct. The rougher surface needed a steeper plane before the block slipped.",
-  "wrong2": "Not this one. The rougher surface needed a steeper plane before the block slipped, so it was the sandpaper.",
+  "wrong2": "Not quite. The rougher surface needed a steeper plane before the block slipped, so it was the sandpaper.",
   "right3": "Correct. At that angle, the part of the weight along the plane has just reached the limiting friction. That is why {mu} equals tan {theta}.",
-  "wrong3": "Not this one. At that angle, the part of the weight along the plane has just reached the limiting friction. That is why {mu} equals tan {theta}.",
+  "wrong3": "Not quite. At that angle, the part of the weight along the plane has just reached the limiting friction. That is why {mu} equals tan {theta}.",
   "result.superb": "Practical complete. Superb measuring! Your mean is very close to the true value.",
   "result.careful": "Practical complete. Careful work! Your mean is within five percent of the true value.",
   "result.start": "Practical complete. That is a good start. Next time, raise the plane more slowly, and you will come closer to the true value."

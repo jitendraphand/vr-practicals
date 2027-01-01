@@ -230,7 +230,8 @@ export class Bench {
         // Opening the fingers always moves the hand a little, so go back to where it was just before.
         const before = [...this.trail].reverse().find((p) => this.clock - p.t > 0.1);
         const a = i.kind !== 'pointer' && before && Math.abs(before.a - this.model.theta) < 0.02 ? before.a : this.model.theta;
-        this.model.target = a;
+        // Let go within two centimetres of the bottom, the plane drops the rest of the way and lies flat.
+        this.model.target = Math.min(a, this.model.theta) < 0.04 ? 0 : a;
       },
     };
   }

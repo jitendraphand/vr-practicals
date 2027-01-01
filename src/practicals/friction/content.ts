@@ -135,7 +135,7 @@ export const TEXT = {
     },
   ],
   right: 'Correct',
-  wrong: 'Not this one',
+  wrong: 'Not quite',
   next: 'Next',
   finish: 'See my result',
 

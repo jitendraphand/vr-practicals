@@ -56,7 +56,7 @@ function robot() {
     await window.snap(name);
     stage.test.draw = false;
   };
-  return { picture, stage, practical, panels, device, THREE, bench, V, frame, until, world, centre, facing, at: V(0.2, 1.1, 0.4) };
+  return { now: () => frames, picture, stage, practical, panels, device, THREE, bench, V, frame, until, world, centre, facing, at: V(0.2, 1.1, 0.4) };
 }
 
 /** The steps of the practical, written once. `way` supplies the hands. */
@@ -67,8 +67,12 @@ async function perform(r, way) {
   // Every line of narration that is asked for, in order.
   const said = [];
   const { clips } = window.lab;
-  const play = clips.play;
-  clips.play = (n) => (said.push(n), play(n));
+  const { play, stop } = clips;
+  // The pretend student lives faster than real time, so here a line lasts a set number of frames and not its real length.
+  let ends = 0;
+  clips.play = (n) => (said.push(n), (ends = r.now() + 60), play(n));
+  clips.stop = () => ((ends = 0), stop());
+  clips.playing = () => r.now() < ends;
   const start = () => r.world(r.V(-0.36 + 0.42, 0.76 + 0.045 + 0.03, 0));
   const top = () => bench.block.group.localToWorld(r.V(0, 0.05, 0));
   const plan = [0, 0, 0, 50, 100, 0];
@@ -103,6 +107,7 @@ async function perform(r, way) {
     const raised = await way.raise();
     say('slipped');
     await until(() => bench.model.block === 'stopped', 'the block at the stop');
+    await frame(80);
     if (!session().canRead) throw new Error(`reading ${n + 1} was not accepted: ${practical.sheet().now.title}`);
     const h = Math.round(bench.hCm * 10) / 10;
     if (way.picture) await way.picture(n);
