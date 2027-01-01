@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Static friction practical</title>
+    <meta name="description" content="A hands-on practical for Class 9: find the coefficient of static friction with an inclined plane, in a VR headset or on a phone." />
+    <meta name="theme-color" content="#24463a" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon-192.png" />
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>Coefficient of static friction</h1>
+        <p id="hint">Loading the bench</p>
+      </div>
+      <button id="enter" type="button" hidden>Enter VR</button>
+    </header>
+    <main>
+      <div id="view">
+        <div class="looks">
+          <button type="button" data-look="bench">Whole bench</button>
+          <button type="button" data-look="scale">Scale close up</button>
+        </div>
+      </div>
+      <div id="sheet"></div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

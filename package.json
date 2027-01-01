@@ -1,0 +1,22 @@
+{
+  "name": "vr-practicals",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host",
+    "test": "node --test tests/unit/*.test.ts",
+    "test:headset": "node tests/headset/run.mjs"
+  },
+  "dependencies": { "three": "0.187.0" },
+  "devDependencies": {
+    "@types/three": "0.187.0",
+    "iwer": "2.9.2",
+    "playwright-core": "1.66.0",
+    "typescript": "6.0.3",
+    "vite": "8.4.3"
+  }
+}
